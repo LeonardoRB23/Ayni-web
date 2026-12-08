@@ -1,14 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
+  CheckCircle2,
   Clock,
   Flame,
+  Inbox,
+  Mail,
   PackageCheck,
   PackagePlus,
+  Phone,
   Plus,
   RefreshCw,
   Send,
-  Truck
+  Truck,
+  XCircle
 } from 'lucide-react';
 import CatalogSelect from './CatalogSelect';
 import ConfirmationModal from './ConfirmationModal';
@@ -30,6 +35,13 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
   const [donorSearch, setDonorSearch] = useState('');
   const [needs, setNeeds] = useState([]);
   const [recent, setRecent] = useState([]);
+  const [pendingRequests, setPendingRequests] = useState([]);
+  const [reviewReq, setReviewReq] = useState(null);
+  const [reviewOpen, setReviewOpen] = useState(0);
+  const [reviewClose, setReviewClose] = useState(0);
+  const [reviewLots, setReviewLots] = useState([]);
+  const [reviewObs, setReviewObs] = useState('');
+  const [busyReqId, setBusyReqId] = useState(null);
   const [guideKey, setGuideKey] = useState(() => crypto.randomUUID());
   const [donationKey, setDonationKey] = useState(() => crypto.randomUUID());
   const [alertasFefo, setAlertasFefo] = useState([]);
@@ -87,10 +99,14 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
         api.get('/views/alertas-vencimiento'),
         api.get('/catalogs/guias-despacho')
       ]);
-      const donations = access.logistics
-        ? await api.get('/transactions/logistica/donaciones')
-        : { data: [] };
-      setRecent(donations.data);
+      const [donations, reqRes] = access.logistics
+        ? await Promise.all([
+            api.get('/transactions/logistica/donaciones'),
+            api.get('/transactions/logistica/solicitudes-donacion')
+          ])
+        : [{ data: [] }, { data: [] }];
+      setRecent(donations.data || []);
+      setPendingRequests(reqRes.data || []);
       if (access.logistics) {
         setNeeds(
           (await api.get('/views/tablero-semaforo')).data.filter((row) =>
@@ -238,6 +254,98 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
     }
   };
 
+  const openReviewModal = (reqItem) => {
+    setFeedback(null);
+    setReviewReq(reqItem);
+    setReviewLots(
+      (reqItem.lotes || []).map((l) => ({
+        ...l,
+        cantidad_real: String(l.cantidad),
+        fecha_vencimiento_real: l.fecha_vencimiento || ''
+      }))
+    );
+    setReviewObs(reqItem.observaciones || '');
+    setReviewOpen((v) => v + 1);
+  };
+
+  const handleAcceptRequest = async (e) => {
+    e.preventDefault();
+    if (!reviewReq) return;
+    setBusyReqId(reviewReq.id_donacion);
+    setFeedback(null);
+    try {
+      const res = await api.post(
+        `/transactions/logistica/solicitudes-donacion/${reviewReq.id_donacion}/aceptar`,
+        {
+          observaciones: reviewObs,
+          lotes_recibidos: reviewLots.map((l) => ({
+            id_det_donacion: l.id_det_donacion,
+            cantidad: Number(l.cantidad_real),
+            fecha_vencimiento: l.es_perecible ? l.fecha_vencimiento_real || null : null
+          }))
+        }
+      );
+      const acceptedDonante = reviewReq.donante_nombre;
+      setReviewClose((v) => v + 1);
+      setReviewReq(null);
+      setConfirmModal({
+        title: 'Recepción física confirmada',
+        detail: `Acta ${res.codigo_acta}`,
+        message: res.message,
+        details: [
+          { label: 'Donante', value: acceptedDonante },
+          { label: 'Código de acta', value: res.codigo_acta, mono: true },
+          {
+            label: 'Lotes ingresados a stock',
+            value: (res.lotes_aceptados || []).join(', '),
+            mono: true
+          }
+        ]
+      });
+      depotStock.reload();
+      await cargarDatosLogistica();
+      if (onGlobalRefresh) await onGlobalRefresh();
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        oraCode: err.oraCode,
+        title: err.title || 'No se pudo confirmar la recepción',
+        message: err.message
+      });
+    } finally {
+      setBusyReqId(null);
+    }
+  };
+
+  const handleRejectRequest = async (reqItem) => {
+    setBusyReqId(reqItem.id_donacion);
+    setFeedback(null);
+    try {
+      const res = await api.post(
+        `/transactions/logistica/solicitudes-donacion/${reqItem.id_donacion}/rechazar`,
+        { motivo: 'No recibida / cancelada por el centro de acopio' }
+      );
+      setConfirmModal({
+        title: 'Solicitud cancelada',
+        detail: `Código ${res.codigo_acta}`,
+        message: res.message,
+        details: [
+          { label: 'Donante', value: reqItem.donante_nombre },
+          { label: 'Impacto en inventario', value: 'Ninguno (0 unidades ingresadas)' }
+        ]
+      });
+      await cargarDatosLogistica();
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        title: err.title || 'No se pudo cancelar la solicitud',
+        message: err.message
+      });
+    } finally {
+      setBusyReqId(null);
+    }
+  };
+
   const inTransitCount = guias.filter((g) => g.estado === 'EN_TRANSITO').length;
 
   const needsTone = needs.some((n) => n.nivel_semaforo === 'ROJO') ? 'danger' : needs.length ? 'warning' : '';
@@ -247,10 +355,17 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
     ? 'warning'
     : '';
 
-  // Gestor de acopio: recibir donaciones, despachar (viendo qué falta) y seguir sus envíos.
+  // Gestor de acopio: solicitudes web pendientes, recibir donaciones presenciales, despachar y seguir envíos.
   // Jefe de albergue: una sola página para recibir guías y donaciones directas.
   const tabs = access.logistics
     ? [
+        {
+          id: 'solicitudes',
+          label: 'Solicitudes web',
+          icon: Inbox,
+          badge: pendingRequests.length ? formatInteger(pendingRequests.length) : undefined,
+          badgeTone: pendingRequests.length ? 'warning' : ''
+        },
         {
           id: 'donaciones',
           label: 'Recibir donaciones',
@@ -321,6 +436,269 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
         }}
       >
         {(current) => {
+          if (current === 'solicitudes' && access.logistics) {
+            return (
+              <div className="card panel-card">
+                <div className="card-header">
+                  <div>
+                    <div className="card-title">
+                      <Inbox size={18} color="var(--accent)" />
+                      Solicitudes de donación recibidas desde la web
+                    </div>
+                    <div className="card-subtitle">
+                      Contacta al donante y confirma la recepción física cuando entregue los bienes. Recién al aceptar se suman al inventario y al Kardex.
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={cargarDatosLogistica}
+                    disabled={initialLoading}
+                  >
+                    <RefreshCw size={15} /> Actualizar
+                  </button>
+                </div>
+
+                {feedbackBanner}
+
+                {initialLoading && !pendingRequests.length ? (
+                  <TableSkeleton rows={4} cols={5} />
+                ) : !pendingRequests.length ? (
+                  <div className="inline-note" style={{ textAlign: 'center', padding: '1.5rem' }}>
+                    No hay solicitudes de donación pendientes de entrega física en tu centro de acopio.
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gap: '0.9rem' }}>
+                    {pendingRequests.map((req) => (
+                      <article
+                        key={req.id_donacion}
+                        style={{
+                          border: '1px solid var(--border)',
+                          borderRadius: 14,
+                          padding: '1rem 1.1rem',
+                          background: '#fffcf9'
+                        }}
+                      >
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'flex-start',
+                            gap: '0.75rem',
+                            flexWrap: 'wrap',
+                            marginBottom: '0.7rem'
+                          }}
+                        >
+                          <div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                              <strong className="mono" style={{ fontSize: '0.95rem', color: 'var(--accent)' }}>
+                                {req.codigo_acta}
+                              </strong>
+                              <span className="badge badge-naranja">PENDIENTE DE ENTREGA FÍSICA</span>
+                              <span className="badge badge-info">
+                                {req.modalidad_entrega === 'RECOJO' ? 'Solicita recojo' : 'Entrega en acopio'}
+                              </span>
+                            </div>
+                            <div style={{ fontWeight: 700, fontSize: '1rem', marginTop: '0.35rem' }}>
+                              {req.donante_nombre}{' '}
+                              <span className="mono" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                                ({req.tipo_documento} {req.num_documento})
+                              </span>
+                            </div>
+                            <div
+                              style={{
+                                display: 'flex',
+                                gap: '0.9rem',
+                                flexWrap: 'wrap',
+                                marginTop: '0.3rem',
+                                fontSize: '0.84rem'
+                              }}
+                            >
+                              {req.donante_telefono && (
+                                <a
+                                  href={`tel:${req.donante_telefono}`}
+                                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#166b50', fontWeight: 700 }}
+                                >
+                                  <Phone size={14} /> {req.donante_telefono}
+                                </a>
+                              )}
+                              {req.donante_email && (
+                                <a
+                                  href={`mailto:${req.donante_email}`}
+                                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#2563eb', fontWeight: 600 }}
+                                >
+                                  <Mail size={14} /> {req.donante_email}
+                                </a>
+                              )}
+                              {req.fecha_estimada_llegada && (
+                                <span style={{ color: 'var(--text-secondary)' }}>
+                                  Entrega estimada: <strong className="mono">{req.fecha_estimada_llegada}</strong>
+                                </span>
+                              )}
+                            </div>
+                            {req.observaciones && (
+                              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                                Nota: {req.observaciones}
+                              </div>
+                            )}
+                          </div>
+
+                          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              className="btn btn-success"
+                              disabled={busyReqId === req.id_donacion}
+                              onClick={() => openReviewModal(req)}
+                            >
+                              <CheckCircle2 size={15} /> Confirmar recepción física
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-danger"
+                              disabled={busyReqId === req.id_donacion}
+                              onClick={() => handleRejectRequest(req)}
+                            >
+                              <XCircle size={15} /> Cancelar
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="table-wrap" style={{ marginTop: '0.5rem' }}>
+                          <table>
+                            <thead>
+                              <tr>
+                                <th>Lote asignado</th>
+                                <th>Insumo ofrecido</th>
+                                <th>Cantidad ofrecida</th>
+                                <th>Vencimiento</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {(req.lotes || []).map((l) => (
+                                <tr key={l.id_det_donacion}>
+                                  <td className="mono">{l.nro_lote}</td>
+                                  <td>
+                                    <strong>{l.nombre_insumo}</strong>{' '}
+                                    <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                                      ({l.presentacion})
+                                    </span>
+                                  </td>
+                                  <td className="mono">
+                                    {formatNumber(l.cantidad)} {l.unidad_medida}
+                                  </td>
+                                  <td className="mono">{l.fecha_vencimiento || 'No perecible'}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                <OperationModal
+                  trigger={false}
+                  openSignal={reviewOpen}
+                  closeSignal={reviewClose}
+                  title={reviewReq ? `Confirmar recepción física · ${reviewReq.codigo_acta}` : 'Confirmar recepción física'}
+                  feedback={feedback}
+                  busy={Boolean(busyReqId)}
+                >
+                  {reviewReq && (
+                    <form onSubmit={handleAcceptRequest}>
+                      <div className="inline-note" style={{ marginBottom: '0.9rem' }}>
+                        <strong>Donante:</strong> {reviewReq.donante_nombre} ({reviewReq.donante_telefono || 'Sin teléfono'}).<br />
+                        Verifica las cantidades que llegaron físicamente (pon <strong>0</strong> si un insumo no llegó). Solo los montos confirmados aquí ingresarán al inventario y al Kardex.
+                      </div>
+
+                      <div style={{ display: 'grid', gap: '0.7rem', marginBottom: '0.9rem' }}>
+                        {reviewLots.map((l, idx) => (
+                          <div
+                            key={l.id_det_donacion}
+                            className="form-grid"
+                            style={{
+                              padding: '0.75rem',
+                              border: '1px solid var(--border)',
+                              borderRadius: 10,
+                              background: '#fffaf7',
+                              marginBottom: 0
+                            }}
+                          >
+                            <div className="form-field-wide">
+                              <div style={{ fontWeight: 700 }}>{l.nombre_insumo}</div>
+                              <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+                                Lote {l.nro_lote} · Ofrecido: {formatNumber(l.cantidad)} {l.unidad_medida}
+                              </div>
+                            </div>
+                            <label>
+                              <span className="field-label-row">Cantidad recibida ({l.unidad_medida})</span>
+                              <input
+                                type="number"
+                                required
+                                min="0"
+                                step={l.permite_fraccion ? '0.01' : '1'}
+                                value={l.cantidad_real}
+                                onChange={(e) =>
+                                  setReviewLots((rows) =>
+                                    rows.map((r, i) =>
+                                      i === idx ? { ...r, cantidad_real: e.target.value } : r
+                                    )
+                                  )
+                                }
+                              />
+                            </label>
+                            {l.es_perecible === 1 && (
+                              <label>
+                                <span className="field-label-row">Vencimiento verificado</span>
+                                <input
+                                  type="date"
+                                  required={Number(l.cantidad_real) > 0}
+                                  value={l.fecha_vencimiento_real}
+                                  onChange={(e) =>
+                                    setReviewLots((rows) =>
+                                      rows.map((r, i) =>
+                                        i === idx ? { ...r, fecha_vencimiento_real: e.target.value } : r
+                                      )
+                                    )
+                                  }
+                                />
+                              </label>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+
+                      <label style={{ display: 'block', marginBottom: '1rem' }}>
+                        <span className="field-label-row">Observaciones de recepción (opcional)</span>
+                        <input
+                          type="text"
+                          maxLength={255}
+                          value={reviewObs}
+                          onChange={(e) => setReviewObs(e.target.value)}
+                          placeholder="Ej. Verificado en buen estado sanitario…"
+                        />
+                      </label>
+
+                      <div className="form-footer-actions">
+                        <button
+                          type="submit"
+                          className="btn btn-success"
+                          disabled={busyReqId === reviewReq.id_donacion}
+                        >
+                          <CheckCircle2 size={16} />
+                          {busyReqId === reviewReq.id_donacion
+                            ? 'Confirmando ingreso…'
+                            : 'Aceptar y sumar al inventario'}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </OperationModal>
+              </div>
+            );
+          }
+
           if (current === 'donaciones' && (access.logistics || access.directShelterDonation)) {
             return (
               <div className="card panel-card">

@@ -16,11 +16,332 @@ router.get('/logistica/donaciones', async (req, res, next) => {
       SELECT d.id_donacion, d.codigo_acta, d.fecha_registro, d.estado, n.nombre AS donante, a.nombre AS acopio
       FROM donacion d JOIN donante n ON n.id_donante = d.id_donante
       JOIN punto_acopio a ON a.id_acopio = d.id_acopio
-      WHERE ${depotFilter(req, 'd.id_acopio')}
+      WHERE d.estado <> 'REGISTRADA' AND d.estado <> 'CANCELADA'
+        AND ${depotFilter(req, 'd.id_acopio')}
       ORDER BY d.id_donacion DESC FETCH FIRST 4 ROWS ONLY
     `);
     res.json({ ok: true, data: result.rows });
   } catch (error) { next(error); }
+});
+
+// =============================================================================
+// BANDEJA DE SOLICITUDES DE DONACIÓN PENDIENTES (ESTADO = 'REGISTRADA')
+// El gestor del centro de acopio revisa los datos de contacto y confirma la
+// recepción física para que los insumos recién pasen a APTO y sumen inventario.
+// =============================================================================
+router.get('/logistica/solicitudes-donacion', async (req, res, next) => {
+  try {
+    const [headRes, detRes] = await Promise.all([
+      query(`
+        SELECT d.id_donacion,
+               d.codigo_acta,
+               d.id_acopio,
+               a.nombre AS nombre_acopio,
+               d.modalidad_entrega,
+               d.estado,
+               d.fecha_registro,
+               TO_CHAR(d.fecha_estimada_llegada, 'YYYY-MM-DD') AS fecha_estimada_llegada,
+               d.observaciones,
+               n.id_donante,
+               n.tipo_donante,
+               n.tipo_documento,
+               n.num_documento,
+               n.nombre AS donante_nombre,
+               n.telefono AS donante_telefono,
+               n.email AS donante_email,
+               em.nombre AS emergencia_sugerida,
+               al.nombre AS albergue_sugerido
+          FROM donacion d
+          JOIN donante n ON n.id_donante = d.id_donante
+          JOIN punto_acopio a ON a.id_acopio = d.id_acopio
+          LEFT JOIN emergencia em ON em.id_emergencia = d.id_emergencia_destino
+          LEFT JOIN albergue al ON al.id_albergue = d.id_albergue_destino
+         WHERE d.estado = 'REGISTRADA'
+           AND ${depotFilter(req, 'd.id_acopio')}
+         ORDER BY d.fecha_registro ASC
+      `),
+      query(`
+        SELECT dd.id_det_donacion,
+               dd.id_donacion,
+               dd.id_insumo,
+               dd.nro_lote,
+               dd.cantidad,
+               TO_CHAR(dd.fecha_vencimiento, 'YYYY-MM-DD') AS fecha_vencimiento,
+               ins.sku,
+               ins.nombre AS nombre_insumo,
+               ins.presentacion,
+               ins.es_perecible,
+               um.codigo AS unidad_medida,
+               um.permite_fraccion
+          FROM detalle_donacion dd
+          JOIN donacion d ON d.id_donacion = dd.id_donacion
+          JOIN insumo ins ON ins.id_insumo = dd.id_insumo
+          JOIN unidad_medida um ON um.id_unidad = ins.id_unidad
+         WHERE d.estado = 'REGISTRADA'
+           AND ${depotFilter(req, 'd.id_acopio')}
+         ORDER BY dd.id_det_donacion ASC
+      `)
+    ]);
+
+    const itemsByDon = new Map();
+    for (const item of detRes.rows) {
+      if (!itemsByDon.has(item.id_donacion)) itemsByDon.set(item.id_donacion, []);
+      itemsByDon.get(item.id_donacion).push(item);
+    }
+
+    const data = headRes.rows.map((row) => ({
+      ...row,
+      lotes: itemsByDon.get(row.id_donacion) || []
+    }));
+
+    res.json({ ok: true, total: data.length, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/logistica/solicitudes-donacion/:id/aceptar', async (req, res, next) => {
+  try {
+    const idDonacion = Number(req.params.id);
+    if (!Number.isSafeInteger(idDonacion) || idDonacion < 1) {
+      return res.status(400).json({ ok: false, error: { title: 'Solicitud inválida', message: 'Identificador inválido.' } });
+    }
+    const idUsuarioOp = Number(req.user.id_usuario);
+    const { lotes_recibidos = null, observaciones = null } = req.body || {};
+
+    const result = await withTransaction(async (conn) => {
+      const headRes = await conn.execute(
+        `SELECT id_donacion, codigo_acta, id_acopio, estado, observaciones
+           FROM donacion
+          WHERE id_donacion = :id
+          FOR UPDATE WAIT 5`,
+        { id: idDonacion }
+      );
+      if (!headRes.rows.length || headRes.rows[0].ESTADO !== 'REGISTRADA') {
+        const err = new Error('Esta solicitud ya fue atendida o no existe.');
+        err.status = 404;
+        throw err;
+      }
+      const head = headRes.rows[0];
+      const idAcopio = Number(head.ID_ACOPIO);
+
+      const detRes = await conn.execute(
+        `SELECT dd.id_det_donacion,
+                dd.id_insumo,
+                dd.nro_lote,
+                dd.cantidad,
+                TO_CHAR(dd.fecha_vencimiento, 'YYYY-MM-DD') AS fecha_vencimiento,
+                ins.nombre AS nombre_insumo,
+                ins.es_perecible,
+                ins.volumen_m3,
+                ins.stock_max_def,
+                um.factor_peso_kg,
+                um.permite_fraccion
+           FROM detalle_donacion dd
+           JOIN insumo ins ON ins.id_insumo = dd.id_insumo
+           JOIN unidad_medida um ON um.id_unidad = ins.id_unidad
+          WHERE dd.id_donacion = :id
+          ORDER BY dd.id_det_donacion ASC
+          FOR UPDATE WAIT 5`,
+        { id: idDonacion }
+      );
+      if (!detRes.rows.length) {
+        const err = new Error('La solicitud no tiene insumos asociados.');
+        err.status = 400;
+        throw err;
+      }
+
+      const overrides = new Map();
+      if (Array.isArray(lotes_recibidos)) {
+        for (const row of lotes_recibidos) {
+          overrides.set(Number(row.id_det_donacion), row);
+        }
+      }
+
+      const acceptedLines = [];
+      let totalPesoKg = 0;
+      let totalVolM3 = 0;
+
+      for (const row of detRes.rows) {
+        const detId = Number(row.ID_DET_DONACION);
+        const ov = overrides.get(detId);
+        const qty = ov != null ? Number(ov.cantidad) : Number(row.CANTIDAD);
+        const fec = ov != null ? (ov.fecha_vencimiento ? String(ov.fecha_vencimiento).slice(0, 10) : null) : row.FECHA_VENCIMIENTO;
+
+        if (!Number.isFinite(qty) || qty < 0) {
+          const err = new Error(`Cantidad inválida para "${row.NOMBRE_INSUMO}".`);
+          err.status = 400;
+          throw err;
+        }
+        if (qty === 0) {
+          // Línea no entregada físicamente
+          acceptedLines.push({ row, qty: 0, fec: null });
+          continue;
+        }
+        if (Number(qty.toFixed(2)) !== qty || (!row.PERMITE_FRACCION && !Number.isInteger(qty))) {
+          const err = new Error(`La cantidad de "${row.NOMBRE_INSUMO}" debe coincidir con su unidad de medida.`);
+          err.status = 400;
+          throw err;
+        }
+        if (row.ES_PERECIBLE === 1 && !fec) {
+          const err = new Error(`Indica la fecha de vencimiento vigente para "${row.NOMBRE_INSUMO}".`);
+          err.status = 400;
+          throw err;
+        }
+        totalPesoKg += qty * Number(row.FACTOR_PESO_KG || 0);
+        totalVolM3 += qty * Number(row.VOLUMEN_M3 || 0);
+        acceptedLines.push({ row, qty, fec: row.ES_PERECIBLE === 1 ? fec : null });
+      }
+
+      const nonZero = acceptedLines.filter((x) => x.qty > 0);
+      if (!nonZero.length) {
+        const err = new Error('Debes confirmar al menos un insumo con cantidad mayor a cero (o rechaza la solicitud).');
+        err.status = 400;
+        throw err;
+      }
+
+      // Validar capacidad física real en el punto de acopio
+      const capRes = await conn.execute(
+        `SELECT fn_disponibilidad_fisica_almacen('ACOPIO', :aco, :peso, :vol) AS ok_cap FROM dual`,
+        { aco: idAcopio, peso: totalPesoKg, vol: totalVolM3 }
+      );
+      if (Number(capRes.rows[0]?.OK_CAP || 0) === 0) {
+        const err = new Error(
+          `Capacidad física insuficiente en el centro de acopio para recibir ${totalPesoKg.toFixed(1)} kg y ${totalVolM3.toFixed(3)} m³.`
+        );
+        err.status = 400;
+        throw err;
+      }
+
+      // 1. Marcar la donación como RECIBIDA oficialmente
+      const finalObs = observaciones
+        ? String(observaciones).trim().slice(0, 255)
+        : head.OBSERVACIONES;
+      await conn.execute(
+        `UPDATE donacion
+            SET estado = 'RECIBIDA',
+                fecha_recepcion = SYSTIMESTAMP,
+                id_usuario_recibe = :usu,
+                observaciones = :obs,
+                updated_at = SYSTIMESTAMP
+          WHERE id_donacion = :id`,
+        { usu: idUsuarioOp, obs: finalObs, id: idDonacion }
+      );
+
+      // 2. Activar cada lote recibido, sumar stock_acopio y registrar Kardex (+1 INGRESO_ACOPIO)
+      const lotesAceptados = [];
+      for (const item of acceptedLines) {
+        const detId = Number(item.row.ID_DET_DONACION);
+        if (item.qty === 0) {
+          await conn.execute('DELETE FROM detalle_donacion WHERE id_det_donacion = :id', { id: detId });
+          continue;
+        }
+        const idInsumo = Number(item.row.ID_INSUMO);
+        const stockMaxDef = Number(item.row.STOCK_MAX_DEF || 100);
+
+        await conn.execute(
+          `UPDATE detalle_donacion
+              SET cantidad = :qty,
+                  cantidad_disponible = :qty,
+                  fecha_vencimiento = CASE WHEN :fec IS NOT NULL THEN TO_DATE(:fec, 'YYYY-MM-DD') ELSE NULL END,
+                  estado_lote = 'APTO',
+                  updated_at = SYSTIMESTAMP
+            WHERE id_det_donacion = :id`,
+          { qty: item.qty, fec: item.fec, id: detId }
+        );
+
+        await conn.execute(
+          `MERGE INTO stock_acopio sa
+           USING (SELECT :aco AS id_acopio, :ins AS id_insumo, :qty AS cantidad FROM dual) src
+              ON (sa.id_acopio = src.id_acopio AND sa.id_insumo = src.id_insumo)
+            WHEN MATCHED THEN
+              UPDATE SET
+                sa.stock_maximo = GREATEST(sa.stock_maximo, sa.stock_actual + src.cantidad),
+                sa.stock_actual = sa.stock_actual + src.cantidad,
+                sa.updated_at   = SYSTIMESTAMP
+            WHEN NOT MATCHED THEN
+              INSERT (id_acopio, id_insumo, stock_actual, stock_maximo, created_by)
+              VALUES (src.id_acopio, src.id_insumo, src.cantidad, GREATEST(:smax * 5, src.cantidad * 3), :usu)`,
+          { aco: idAcopio, ins: idInsumo, qty: item.qty, smax: stockMaxDef, usu: idUsuarioOp }
+        );
+
+        await conn.execute(
+          `INSERT INTO movimiento_inventario (
+             tipo_mov, id_insumo, id_acopio, id_albergue, cantidad, signo, id_det_donacion, id_usuario, created_by
+           ) VALUES (
+             'INGRESO_ACOPIO', :ins, :aco, NULL, :qty, 1, :det, :usu, :usu
+           )`,
+          { ins: idInsumo, aco: idAcopio, qty: item.qty, det: detId, usu: idUsuarioOp }
+        );
+
+        lotesAceptados.push(`${item.row.NRO_LOTE} (${item.qty})`);
+      }
+
+      // 3. Actualizar peso y volumen ocupados en el punto de acopio
+      await conn.execute(
+        `UPDATE punto_acopio
+            SET peso_actual_kg = peso_actual_kg + :peso,
+                volumen_actual_m3 = volumen_actual_m3 + :vol,
+                updated_at = SYSTIMESTAMP
+          WHERE id_acopio = :aco`,
+        { peso: totalPesoKg, vol: totalVolM3, aco: idAcopio }
+      );
+
+      return {
+        id_donacion: idDonacion,
+        codigo_acta: head.CODIGO_ACTA,
+        lotes_aceptados: lotesAceptados
+      };
+    });
+
+    res.json({
+      ok: true,
+      ...result,
+      message: `Recepción física confirmada (${result.codigo_acta}). Los insumos ya ingresaron al inventario del centro de acopio y al Kardex.`
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/logistica/solicitudes-donacion/:id/rechazar', async (req, res, next) => {
+  try {
+    const idDonacion = Number(req.params.id);
+    if (!Number.isSafeInteger(idDonacion) || idDonacion < 1) {
+      return res.status(400).json({ ok: false, error: { title: 'Solicitud inválida', message: 'Identificador inválido.' } });
+    }
+    const motivo = String(req.body?.motivo || '').trim().slice(0, 200);
+
+    const acta = await withTransaction(async (conn) => {
+      const check = await conn.execute(
+        `SELECT codigo_acta, estado FROM donacion WHERE id_donacion = :id FOR UPDATE WAIT 5`,
+        { id: idDonacion }
+      );
+      if (!check.rows.length || check.rows[0].ESTADO !== 'REGISTRADA') {
+        const err = new Error('Esta solicitud ya fue atendida o no existe.');
+        err.status = 404;
+        throw err;
+      }
+      await conn.execute(
+        `UPDATE donacion
+            SET estado = 'CANCELADA',
+                observaciones = CASE WHEN :mot IS NOT NULL AND LENGTH(:mot) > 0 THEN 'Cancelada: ' || :mot ELSE 'Solicitud cancelada por centro de acopio' END,
+                updated_at = SYSTIMESTAMP
+          WHERE id_donacion = :id`,
+        { mot: motivo || null, id: idDonacion }
+      );
+      return check.rows[0].CODIGO_ACTA;
+    });
+
+    res.json({
+      ok: true,
+      id_donacion: idDonacion,
+      codigo_acta: acta,
+      message: `Solicitud ${acta} cancelada. No se sumó ningún insumo al inventario.`
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.post('/insumos',async(req,res,next)=>{

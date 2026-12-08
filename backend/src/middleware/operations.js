@@ -10,6 +10,7 @@ async function authorizeOperation(req, res, next) {
 
     if (
       path.startsWith('/logistica/donaciones') ||
+      path.startsWith('/logistica/solicitudes-donacion') ||
       path.startsWith('/logistica/despachos') ||
       ['/donantes', '/insumos'].includes(path)
     ) {
@@ -19,7 +20,19 @@ async function authorizeOperation(req, res, next) {
         req.body?.modalidad_entrega === 'DIRECTA_ALBERGUE' &&
         req.body?.id_albergue_destino;
 
-      if (isDirectShelterDonation && (orgAdmin || (role === 'JEFE_ALBERGUE' && albergues.length > 0))) {
+      if (path.startsWith('/logistica/solicitudes-donacion')) {
+        allowed ||= (orgAdmin && acopios.length > 0) || (orgAdmin && req.method === 'GET') || (role === 'GESTOR_ACOPIO' && acopios.length > 0);
+        if (!global && req.method !== 'GET') {
+          const match = path.match(/^\/logistica\/solicitudes-donacion\/(\d+)\/(aceptar|rechazar)$/);
+          if (!match) return deny(res);
+          const donRes = await query(
+            'SELECT id_acopio FROM donacion WHERE id_donacion = :id',
+            { id: Number(match[1]) }
+          );
+          const targetAcopio = donRes.rows[0]?.id_acopio;
+          allowed = allowed && Boolean(targetAcopio) && acopios.includes(Number(targetAcopio));
+        }
+      } else if (isDirectShelterDonation && (orgAdmin || (role === 'JEFE_ALBERGUE' && albergues.length > 0))) {
         const targetShelter = Number(req.body.id_albergue_destino);
         const albRes = await query(
           'SELECT id_albergue, id_organizacion FROM albergue WHERE id_albergue = :id AND eliminado = 0',

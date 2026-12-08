@@ -29,6 +29,8 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
     email: ''
   });
   const [idAcopio, setIdAcopio] = useState(initialSelection?.id_acopio ? String(initialSelection.id_acopio) : '');
+  const [modalidad, setModalidad] = useState('DEJA_EN_ACOPIO');
+  const [fechaEstimada, setFechaEstimada] = useState('');
   const [idEmergencia, setIdEmergencia] = useState(
     initialSelection?.id_emergencia ? String(initialSelection.id_emergencia) : ''
   );
@@ -40,6 +42,7 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
   const [busy, setBusy] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [receipt, setReceipt] = useState(null);
+  const todayIso = new Date().toISOString().slice(0, 10);
 
   useEffect(() => {
     setLoading(true);
@@ -69,21 +72,23 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
       const res = await api.post('/public/donaciones', {
         donante: donor,
         id_acopio: Number(idAcopio),
+        modalidad_entrega: modalidad,
+        fecha_estimada_llegada: fechaEstimada || null,
         id_emergencia_destino: idEmergencia ? Number(idEmergencia) : null,
         id_albergue_destino: idAlbergue ? Number(idAlbergue) : null,
         observaciones,
         lotes: lotes.map((l) => ({
           id_insumo: Number(l.id_insumo),
           cantidad: Number(l.cantidad),
-          nro_lote: l.nro_lote || undefined,
           fecha_vencimiento: l.fecha_vencimiento || null
         }))
       });
       setReceipt(res);
       setLotes([{ id_insumo: '', cantidad: '', nro_lote: '', fecha_vencimiento: '' }]);
       setObservaciones('');
+      setFechaEstimada('');
     } catch (err) {
-      setSubmitError({ title: err.title || 'No se pudo registrar la donación', message: err.message });
+      setSubmitError({ title: err.title || 'No se pudo enviar la solicitud', message: err.message });
     } finally {
       setBusy(false);
     }
@@ -120,12 +125,12 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
       </div>
 
       <header style={{ marginBottom: '1.25rem' }}>
-        <span className="delivery-eyebrow">PORTAL PÚBLICO DE DONANTES · SIN LOGIN</span>
+        <span className="delivery-eyebrow">SOLICITUD DE DONACIÓN · PORTAL PÚBLICO</span>
         <h1 style={{ fontSize: '1.8rem', fontWeight: 800, marginTop: '0.25rem' }}>
-          Dona ayuda humanitaria con trazabilidad FEFO
+          Solicita la entrega de tu donación humanitaria
         </h1>
         <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
-          Ubica el Punto de Acopio más cercano, consulta las necesidades reales de los albergues y registra tu aporte.
+          Ubica el Punto de Acopio más cercano y envía tu solicitud con tus datos de contacto. El gestor del centro coordinará contigo y los insumos recién ingresarán al inventario cuando se verifiquen físicamente.
         </p>
       </header>
 
@@ -141,9 +146,7 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
       >
         <Info size={20} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <strong>¿Dónde se entregan físicamente los bienes?</strong> Las entregas físicas se realizan en los{' '}
-          <strong>Puntos de Acopio autorizados</strong> para garantizar el control logístico, clasificación sanitaria y
-          trazabilidad de vencimientos (FEFO). Opcionalmente puedes sugerir una emergencia o albergue destino.
+          <strong>¿Cómo funciona?</strong> Tu formulario genera una <strong>solicitud pendiente de recepción física</strong> que llega directamente al gestor del Centro de Acopio elegido. Ningún insumo se suma al inventario ni al Kardex hasta que entregues los bienes y pasen verificación sanitaria y FEFO.
         </div>
       </div>
 
@@ -166,7 +169,7 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
           }}
         >
           <PackagePlus size={15} />
-          <span>Registrar mi donación</span>
+          <span>Enviar solicitud de donación</span>
         </button>
       </div>
 
@@ -349,9 +352,9 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
           <div className="confirm-modal-icon" style={{ marginBottom: '1rem' }}>
             <CheckCircle2 size={40} />
           </div>
-          <h2 style={{ fontSize: '1.5rem', marginBottom: '0.4rem' }}>¡Donación registrada!</h2>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '0.4rem' }}>¡Solicitud de donación enviada!</h2>
           <p className="confirm-modal-detail mono" style={{ fontSize: '1.2rem' }}>
-            Acta {receipt.codigo_acta}
+            Código {receipt.codigo_acta}
           </p>
           <p style={{ color: 'var(--text-secondary)', maxWidth: 560, margin: '0 auto 1.25rem' }}>
             {receipt.message}
@@ -359,7 +362,11 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
 
           <dl className="confirm-modal-details" style={{ maxWidth: 520, margin: '0 auto 1.5rem' }}>
             <div className="confirm-detail-row">
-              <dt>Código de Acta</dt>
+              <dt>Estado actual</dt>
+              <dd><span className="badge badge-naranja">PENDIENTE DE RECEPCIÓN FÍSICA</span></dd>
+            </div>
+            <div className="confirm-detail-row">
+              <dt>Código de solicitud</dt>
               <dd className="mono">{receipt.codigo_acta}</dd>
             </div>
             <div className="confirm-detail-row">
@@ -378,10 +385,10 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-primary" onClick={go('transparencia')}>
-              Ver trazabilidad pública
+              Seguir estado de mi código
             </button>
             <button type="button" className="btn btn-secondary" onClick={() => setReceipt(null)}>
-              Registrar otra donación
+              Enviar otra solicitud
             </button>
           </div>
         </section>
@@ -461,8 +468,10 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
                 </label>
 
                 <label>
-                  <span className="field-label-row">Teléfono (opcional)</span>
+                  <span className="field-label-row">Teléfono / WhatsApp de contacto *</span>
                   <input
+                    required
+                    minLength={6}
                     maxLength={20}
                     placeholder="Ej. 987 654 321"
                     value={donor.telefono}
@@ -486,11 +495,11 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
             <div className="form-section">
               <div className="form-section-title">
                 <span className="form-step-badge">2</span>
-                <span>Punto de Acopio (entrega física obligatoria) y destino sugerido</span>
+                <span>Punto de Acopio y coordinación de entrega</span>
               </div>
               <div className="form-grid" style={{ marginBottom: 0 }}>
                 <label className="form-field-wide">
-                  <span className="field-label-row">Punto de Acopio donde entregarás los bienes *</span>
+                  <span className="field-label-row">Punto de Acopio destinatario *</span>
                   <select required value={idAcopio} onChange={(e) => setIdAcopio(e.target.value)}>
                     <option value="">Selecciona un Punto de Acopio…</option>
                     {acopios.map((ac) => (
@@ -499,6 +508,24 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
                       </option>
                     ))}
                   </select>
+                </label>
+
+                <label>
+                  <span className="field-label-row">Modalidad de entrega</span>
+                  <select value={modalidad} onChange={(e) => setModalidad(e.target.value)}>
+                    <option value="DEJA_EN_ACOPIO">Llevaré los bienes al punto de acopio</option>
+                    <option value="RECOJO">Solicito coordinar recojo</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span className="field-label-row">Fecha estimada de entrega (opcional)</span>
+                  <input
+                    type="date"
+                    min={todayIso}
+                    value={fechaEstimada}
+                    onChange={(e) => setFechaEstimada(e.target.value)}
+                  />
                 </label>
 
                 <label>
@@ -595,9 +622,11 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
 
                     {selectedIns?.es_perecible === 1 && (
                       <label>
-                        <span className="field-label-row">Fecha de vencimiento aprox.</span>
+                        <span className="field-label-row">Fecha de vencimiento *</span>
                         <input
                           type="date"
+                          required
+                          min={todayIso}
                           value={lot.fecha_vencimiento}
                           onChange={(e) => updateLot(idx, { fecha_vencimiento: e.target.value })}
                         />
@@ -647,7 +676,7 @@ export default function PublicDonorPortal({ onNavigate, initialSelection = null 
               </button>
               <button type="submit" className="btn btn-primary" disabled={busy || !acopios.length}>
                 <HeartHandshake size={16} />
-                {busy ? 'Registrando…' : 'Registrar mi donación'}
+                {busy ? 'Enviando solicitud…' : 'Enviar solicitud de donación'}
               </button>
             </div>
           </form>

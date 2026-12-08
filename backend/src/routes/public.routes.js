@@ -274,6 +274,8 @@ router.post('/donaciones', async (req, res, next) => {
     const {
       donante = {},
       id_acopio,
+      modalidad_entrega = 'DEJA_EN_ACOPIO',
+      fecha_estimada_llegada = null,
       id_emergencia_destino = null,
       id_albergue_destino = null,
       observaciones = null,
@@ -284,14 +286,14 @@ router.post('/donaciones', async (req, res, next) => {
     const tipoDoc = String(donante.tipo_documento || 'DNI').trim();
     const numDoc = String(donante.num_documento || '').trim();
     const nombreDonante = String(donante.nombre || '').trim();
-    const telDonante = donante.telefono ? String(donante.telefono).trim() : null;
+    const telDonante = donante.telefono ? String(donante.telefono).trim() : '';
     const emailDonante = donante.email ? String(donante.email).trim().toLowerCase() : null;
 
     if (!['PERSONA', 'EMPRESA', 'ONG', 'ESTADO', 'COOPERACION_INT'].includes(tipoDonante)) {
       return badRequest(res, 'Tipo de donante inválido', 'Selecciona un tipo de donante válido.');
     }
     if (!['DNI', 'RUC', 'CE', 'PASAPORTE', 'CODIGO_INT'].includes(tipoDoc) || !numDoc) {
-      return badRequest(res, 'Documento requerido', 'Ingresa un documento válido para emitir tu acta.');
+      return badRequest(res, 'Documento requerido', 'Ingresa un documento válido para emitir tu solicitud.');
     }
     if (tipoDoc === 'DNI' && !/^\d{8}$/.test(numDoc)) {
       return badRequest(res, 'DNI inválido', 'El DNI debe tener 8 dígitos.');
@@ -302,6 +304,23 @@ router.post('/donaciones', async (req, res, next) => {
     if (!nombreDonante || nombreDonante.length > 150) {
       return badRequest(res, 'Nombre requerido', 'Ingresa tu nombre completo o razón social.');
     }
+    if (!telDonante || telDonante.length < 6 || telDonante.length > 20) {
+      return badRequest(
+        res,
+        'Teléfono de contacto obligatorio',
+        'Ingresa un número de teléfono o celular para que el gestor del centro de acopio pueda coordinar contigo.'
+      );
+    }
+    if (emailDonante && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDonante)) {
+      return badRequest(res, 'Correo inválido', 'Ingresa un correo electrónico válido o déjalo vacío.');
+    }
+    const reqModalidad = ['DEJA_EN_ACOPIO', 'RECOJO'].includes(String(modalidad_entrega))
+      ? String(modalidad_entrega)
+      : 'DEJA_EN_ACOPIO';
+    const estDateStr =
+      fecha_estimada_llegada && /^\d{4}-\d{2}-\d{2}$/.test(String(fecha_estimada_llegada))
+        ? String(fecha_estimada_llegada)
+        : null;
     if (!Number.isSafeInteger(Number(id_acopio)) || Number(id_acopio) < 1) {
       return badRequest(
         res,
@@ -332,7 +351,7 @@ router.post('/donaciones', async (req, res, next) => {
       // Resolver destino sugerido (si eligió albergue, sincronizamos su emergencia y modalidad)
       let emergId = id_emergencia_destino ? Number(id_emergencia_destino) : null;
       let albergueId = id_albergue_destino ? Number(id_albergue_destino) : null;
-      let modalidad = 'DEJA_EN_ACOPIO';
+      let modalidad = reqModalidad;
 
       if (albergueId) {
         const albRes = await conn.execute(
@@ -348,7 +367,7 @@ router.post('/donaciones', async (req, res, next) => {
         modalidad = 'DIRECTA_ALBERGUE';
       }
 
-      // Buscar o crear donante
+      // Buscar o crear donante (y actualizar sus datos de contacto si ya existía)
       await conn.execute('LOCK TABLE donante IN EXCLUSIVE MODE WAIT 5');
       const existingDon = await conn.execute(
         'SELECT id_donante FROM donante WHERE tipo_documento = :td AND num_documento = :nd AND eliminado = 0',
@@ -357,6 +376,15 @@ router.post('/donaciones', async (req, res, next) => {
       let idDonante;
       if (existingDon.rows.length) {
         idDonante = existingDon.rows[0].ID_DONANTE;
+        await conn.execute(
+          `UPDATE donante
+              SET nombre = :nom,
+                  telefono = :tel,
+                  email = NVL(:em, email),
+                  updated_at = SYSTIMESTAMP
+            WHERE id_donante = :id`,
+          { nom: nombreDonante, tel: telDonante, em: emailDonante, id: idDonante }
+        );
       } else {
         const newDon = await conn.execute(
           `INSERT INTO donante (tipo_donante, tipo_documento, num_documento, nombre, telefono, email)
@@ -384,7 +412,7 @@ router.post('/donaciones', async (req, res, next) => {
           throw err;
         }
         const insCheck = await conn.execute(
-          `SELECT i.es_perecible, u.permite_fraccion
+          `SELECT i.nombre, i.es_perecible, u.permite_fraccion
              FROM insumo i JOIN unidad_medida u ON u.id_unidad = i.id_unidad
             WHERE i.id_insumo = :id AND i.activo = 1`,
           { id: Number(lot.id_insumo) }
@@ -399,17 +427,28 @@ router.post('/donaciones', async (req, res, next) => {
           err.status = 400;
           throw err;
         }
+        if (insCheck.rows[0].ES_PERECIBLE === 1) {
+          if (!lot.fecha_vencimiento || !/^\d{4}-\d{2}-\d{2}$/.test(String(lot.fecha_vencimiento))) {
+            const err = new Error(`Indica una fecha de vencimiento vigente para "${insCheck.rows[0].NOMBRE}".`);
+            err.status = 400;
+            throw err;
+          }
+        } else {
+          lot.fecha_vencimiento = null;
+        }
       }
 
-      // Crear donación en estado REGISTRADA (pendiente de recepción física y control FEFO en acopio)
+      // Crear SOLICITUD de donación en estado REGISTRADA (NO suma stock ni Kardex hasta recepción física)
       const codigoActa = await nextCode(conn, 'donacion', 'codigo_acta', 'ACT');
       const donIns = await conn.execute(
         `INSERT INTO donacion (
            codigo_acta, id_donante, id_acopio, id_emergencia_destino, id_albergue_destino,
-           modalidad_entrega, estado, observaciones
+           modalidad_entrega, estado, fecha_estimada_llegada, observaciones
          ) VALUES (
            :acta, :donante, :acopio, :emerg, :albergue,
-           :modalidad, 'REGISTRADA', :obs
+           :modalidad, 'REGISTRADA',
+           CASE WHEN :fecEst IS NOT NULL THEN TO_DATE(:fecEst, 'YYYY-MM-DD') ELSE NULL END,
+           :obs
          ) RETURNING id_donacion INTO :id`,
         {
           acta: codigoActa,
@@ -418,13 +457,15 @@ router.post('/donaciones', async (req, res, next) => {
           emerg: emergId,
           albergue: albergueId,
           modalidad,
-          obs: observaciones ? String(observaciones).slice(0, 255) : 'Pre-registro desde Portal Público de Donantes',
+          fecEst: estDateStr,
+          obs: observaciones ? String(observaciones).slice(0, 255) : 'Solicitud enviada desde Portal Público de Donantes',
           id: { dir: oracle.BIND_OUT, type: oracle.NUMBER }
         }
       );
       const idDonacion = donIns.outBinds.id[0];
 
-      // Registrar detalle de insumos anunciados con número de lote automático
+      // Registrar detalle ofrecido con cantidad_disponible = 0 y estado CUARENTENA
+      // (solo pasa a APTO y suma al inventario cuando el gestor del centro de acopio confirma la recepción física)
       const loteBase = codigoActa.replace(/^ACT/, 'LOT');
       for (let i = 0; i < lotes.length; i++) {
         const lot = lotes[i];
@@ -437,7 +478,7 @@ router.post('/donaciones', async (req, res, next) => {
            ) VALUES (
              :dnc, :aco, :ins, :lote,
              CASE WHEN :fec IS NOT NULL THEN TO_DATE(:fec, 'YYYY-MM-DD') ELSE NULL END,
-             :cant, :cant, 'APTO'
+             :cant, 0, 'CUARENTENA'
            )`,
           {
             dnc: idDonacion,
@@ -453,6 +494,7 @@ router.post('/donaciones', async (req, res, next) => {
       return {
         id_donacion: idDonacion,
         codigo_acta: codigoActa,
+        estado: 'REGISTRADA',
         nombre_acopio: acoInfo.NOMBRE,
         direccion_acopio: acoInfo.DIRECCION,
         organizacion_acopio: acoInfo.ORGANIZACION
@@ -462,7 +504,7 @@ router.post('/donaciones', async (req, res, next) => {
     return res.status(201).json({
       ok: true,
       ...result,
-      message: `Tu donación fue registrada con el código ${result.codigo_acta}. Preséntalo al entregar tus bienes en el Punto de Acopio para su validación sanitaria y trazabilidad FEFO.`
+      message: `Tu solicitud de donación (${result.codigo_acta}) fue enviada al Centro de Acopio. El gestor se pondrá en contacto contigo y los insumos recién ingresarán al inventario cuando los entregues físicamente.`
     });
   } catch (err) {
     return next(err);
