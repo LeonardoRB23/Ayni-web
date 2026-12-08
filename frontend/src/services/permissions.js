@@ -14,6 +14,7 @@ export function permissions(user) {
     superAdmin,
     orgAdmin,
     admin,
+    manageEmpadronadores: shelter,
     logistics: depot,
     distribute: shelter,
     directShelterDonation: shelter,

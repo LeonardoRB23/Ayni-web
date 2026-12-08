@@ -57,14 +57,36 @@ async function loadScope(user) {
     { id: user.id_usuario }
   );
 
+  let asignaciones = assignments.rows;
+  let albergues = asignaciones.map((a) => a.id_albergue).filter(Boolean);
+  const acopios = asignaciones.map((a) => a.id_acopio).filter(Boolean);
+
+  // Si un EMPADRONADOR aún no tiene un turno vigente explícito, puede empadronar en los albergues activos de su organización
+  if (rol === 'EMPADRONADOR' && albergues.length === 0) {
+    const orgShelters = await query(
+      "SELECT id_albergue, nombre AS nombre_albergue FROM albergue WHERE id_organizacion = :org AND eliminado = 0 AND estado <> 'CERRADO' ORDER BY id_albergue",
+      { org: orgId }
+    );
+    if (orgShelters.rows.length > 0) {
+      albergues = orgShelters.rows.map((s) => s.id_albergue);
+      asignaciones = orgShelters.rows.map((s) => ({
+        id_asig_operador: null,
+        id_albergue: s.id_albergue,
+        id_acopio: null,
+        nombre_albergue: s.nombre_albergue,
+        nombre_acopio: null
+      }));
+    }
+  }
+
   return {
     global,
     orgAdmin: false,
     orgId,
     rol,
-    asignaciones: assignments.rows,
-    albergues: assignments.rows.map((a) => a.id_albergue).filter(Boolean),
-    acopios: assignments.rows.map((a) => a.id_acopio).filter(Boolean)
+    asignaciones,
+    albergues,
+    acopios
   };
 }
 

@@ -6,7 +6,7 @@ const { allowRoles, orgFilter, deny } = require('../middleware/scope');
 const { searchAddress } = require('../services/geocoding');
 
 const router = express.Router();
-router.use(requireAuthStrict, allowRoles('SUPER_ADMIN', 'ADMIN_ORG'));
+router.use(requireAuthStrict, allowRoles('SUPER_ADMIN', 'ADMIN_ORG', 'JEFE_ALBERGUE'));
 
 const allRoles = [
   'SUPER_ADMIN',
@@ -21,6 +21,7 @@ const orgAdminRoles = [
   'GESTOR_ACOPIO',
   'JEFE_ALBERGUE'
 ];
+const shelterChiefRoles = ['EMPADRONADOR'];
 const orgTypes = [
   'PLATAFORMA',
   'ESTADO_CENTRAL',
@@ -256,7 +257,15 @@ router.post('/solicitudes/:id/rechazar', allowRoles('SUPER_ADMIN'), async (req, 
 // =============================================================================
 router.get('/catalogos', async (req, res, next) => {
   try {
+    const isShelterChief = req.user.rol === 'JEFE_ALBERGUE';
     const orgClause = orgFilter(req, 'id_organizacion');
+    const chiefShelterIds = (req.scope.albergues || []).map(Number).filter(Number.isSafeInteger);
+    const shelterClause = isShelterChief
+      ? chiefShelterIds.length
+        ? `id_albergue IN (${chiefShelterIds.join(',')})`
+        : '1 = 0'
+      : orgClause;
+
     const results = await Promise.all([
       query(
         `SELECT id_organizacion, ruc, nombre, tipo, plan_servicio
@@ -271,21 +280,24 @@ router.get('/catalogos', async (req, res, next) => {
       query(
         `SELECT id_albergue, id_organizacion, nombre
            FROM albergue
-          WHERE eliminado = 0 AND estado <> 'CERRADO' AND ${orgClause}
+          WHERE eliminado = 0 AND estado <> 'CERRADO' AND ${shelterClause}
           ORDER BY nombre`
       ),
-      query(
-        `SELECT id_acopio, id_organizacion, nombre, tipo_punto
-           FROM punto_acopio
-          WHERE eliminado = 0 AND estado <> 'CERRADO' AND ${orgClause}
-          ORDER BY nombre`
-      ),
+      isShelterChief
+        ? Promise.resolve({ rows: [] })
+        : query(
+            `SELECT id_acopio, id_organizacion, nombre, tipo_punto
+               FROM punto_acopio
+              WHERE eliminado = 0 AND estado <> 'CERRADO' AND ${orgClause}
+              ORDER BY nombre`
+          ),
       query(
         `SELECT u.id_usuario, u.id_organizacion, o.nombre AS organizacion,
                 u.tipo_documento, u.num_documento, u.nombres, u.apellidos, u.email, u.rol, u.activo
            FROM usuario u
            JOIN organizacion o ON o.id_organizacion = u.id_organizacion
           WHERE u.eliminado = 0 AND u.activo = 1 AND ${orgFilter(req, 'u.id_organizacion')}
+            ${isShelterChief ? "AND u.rol = 'EMPADRONADOR'" : ''}
           ORDER BY u.id_usuario DESC`
       ),
       req.scope.global
@@ -296,11 +308,12 @@ router.get('/catalogos', async (req, res, next) => {
     res.json({
       ok: true,
       es_super_admin: Boolean(req.scope.global),
+      es_jefe_albergue: isShelterChief,
       mi_organizacion: {
         id_organizacion: Number(req.user.id_organizacion),
         nombre: req.user.nombre_organizacion || ''
       },
-      roles: req.scope.global ? allRoles : orgAdminRoles,
+      roles: req.scope.global ? allRoles : isShelterChief ? shelterChiefRoles : orgAdminRoles,
       organizaciones: results[0].rows,
       departamentos: results[1].rows,
       emergencias: results[2].rows,
@@ -350,48 +363,84 @@ router.post('/organizaciones', allowRoles('SUPER_ADMIN'), async (req, res, next)
 router.post('/usuarios', async (req, res, next) => {
   try {
     const b = req.body;
+    const isShelterChief = req.user.rol === 'JEFE_ALBERGUE';
+    if (isShelterChief && !(req.scope.albergues || []).length) {
+      return deny(res, 'Debes tener un albergue asignado para crear empadronadores.');
+    }
+
     const document = required(b.num_documento, 'documento', 25);
     const type = choice(b.tipo_documento, ['DNI', 'CE', 'PASAPORTE'], 'tipo de documento');
     if (type === 'DNI' && !/^\d{8}$/.test(document)) invalid('El DNI debe tener 8 dígitos.');
     const email = required(b.email, 'correo', 100);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid('Ingrese un correo válido.');
 
-    const allowedRoleList = req.scope.global ? allRoles : orgAdminRoles;
-    const rol = choice(b.rol, allowedRoleList, 'rol');
+    const allowedRoleList = req.scope.global
+      ? allRoles
+      : isShelterChief
+      ? shelterChiefRoles
+      : orgAdminRoles;
+    const rol = choice(isShelterChief ? 'EMPADRONADOR' : b.rol, allowedRoleList, 'rol');
 
     // Aislamiento estricto: nunca confiar en id_organizacion del cliente salvo SUPER_ADMIN
     const targetOrgId = req.scope.global
       ? number(b.id_organizacion, 'organización', 1)
       : Number(req.user.id_organizacion);
 
-    const id = await insert(
-      'usuario',
-      {
-        id_organizacion: targetOrgId,
-        tipo_documento: type,
-        num_documento: document,
-        nombres: required(b.nombres, 'nombres', 100),
-        apellidos: required(b.apellidos, 'apellidos', 100),
-        email: email.toLowerCase(),
-        rol,
-        password_hash: await bcrypt.hash('Ayni' + document, 12),
-        requiere_cambio_clave: 1,
-        created_by: req.user.id_usuario
-      },
-      'id_usuario'
-    );
+    const passwordHash = await bcrypt.hash('Ayni' + document, 12);
+    const chiefShelters = isShelterChief
+      ? (req.scope.albergues || []).map(Number).filter(Number.isSafeInteger)
+      : [];
+
+    const id = await withTransaction(async (conn, oracle) => {
+      const ins = await conn.execute(
+        `INSERT INTO usuario (
+           id_organizacion, tipo_documento, num_documento, nombres, apellidos,
+           email, rol, password_hash, requiere_cambio_clave, created_by
+         ) VALUES (
+           :id_organizacion, :tipo_documento, :num_documento, :nombres, :apellidos,
+           :email, :rol, :password_hash, 1, :created_by
+         ) RETURNING id_usuario INTO :generated`,
+        {
+          id_organizacion: targetOrgId,
+          tipo_documento: type,
+          num_documento: document,
+          nombres: required(b.nombres, 'nombres', 100),
+          apellidos: required(b.apellidos, 'apellidos', 100),
+          email: email.toLowerCase(),
+          rol,
+          password_hash: passwordHash,
+          created_by: req.user.id_usuario,
+          generated: { dir: oracle.BIND_OUT, type: oracle.NUMBER }
+        }
+      );
+      const newUserId = ins.outBinds.generated[0];
+
+      // Si lo crea un Jefe de Albergue, lo asigna automáticamente a su(s) albergue(s) con turno activo inmediato
+      for (const shelterId of chiefShelters) {
+        await conn.execute(
+          `INSERT INTO asignacion_operador (id_usuario, id_albergue, id_acopio, fecha_desde, fecha_hasta, created_by)
+           VALUES (:usuario, :albergue, NULL, SYSDATE, NULL, :creador)`,
+          { usuario: newUserId, albergue: shelterId, creador: req.user.id_usuario }
+        );
+      }
+
+      return newUserId;
+    });
+
     res.status(201).json({
       ok: true,
       id,
-      message:
-        'Usuario creado. La contraseña inicial es Ayni seguida de su documento. Debe cambiarla al ingresar.'
+      auto_asignado: chiefShelters.length > 0,
+      message: chiefShelters.length
+        ? 'Empadronador creado y asignado automáticamente a tu albergue. La contraseña inicial es Ayni seguida de su documento.'
+        : 'Usuario creado. La contraseña inicial es Ayni seguida de su documento. Debe cambiarla al ingresar.'
     });
   } catch (error) {
     next(error);
   }
 });
 
-router.post('/emergencias', async (req, res, next) => {
+router.post('/emergencias', allowRoles('SUPER_ADMIN', 'ADMIN_ORG'), async (req, res, next) => {
   try {
     const b = req.body;
     const id = await insert(
@@ -423,7 +472,7 @@ router.post('/emergencias', async (req, res, next) => {
   }
 });
 
-router.post('/albergues', async (req, res, next) => {
+router.post('/albergues', allowRoles('SUPER_ADMIN', 'ADMIN_ORG'), async (req, res, next) => {
   try {
     const b = req.body;
     if (!Number.isSafeInteger(Number(b.capacidad_maxima))) {
@@ -456,7 +505,7 @@ router.post('/albergues', async (req, res, next) => {
   }
 });
 
-router.post('/acopios', async (req, res, next) => {
+router.post('/acopios', allowRoles('SUPER_ADMIN', 'ADMIN_ORG'), async (req, res, next) => {
   try {
     const b = req.body;
     const targetOrgId = req.scope.global
@@ -488,6 +537,7 @@ router.get('/buscar-operativos', async (req, res, next) => {
   try {
     const q = String(req.query.q || '').trim();
     if (q.length < 3) return res.json({ ok: true, usuarios: [] });
+    const isShelterChief = req.user.rol === 'JEFE_ALBERGUE';
     const result = await query(
       `SELECT u.id_usuario, u.id_organizacion, u.num_documento, u.nombres, u.apellidos, u.rol, o.nombre AS organizacion
          FROM usuario u
@@ -496,7 +546,7 @@ router.get('/buscar-operativos', async (req, res, next) => {
           AND u.eliminado = 0
           AND o.activo = 1
           AND o.eliminado = 0
-          AND u.rol IN ('EMPADRONADOR','GESTOR_ACOPIO','JEFE_ALBERGUE')
+          AND ${isShelterChief ? "u.rol = 'EMPADRONADOR'" : "u.rol IN ('EMPADRONADOR','GESTOR_ACOPIO','JEFE_ALBERGUE')"}
           AND ${orgFilter(req, 'u.id_organizacion')}
           AND (INSTR(UPPER(u.num_documento), UPPER(:q)) > 0 OR INSTR(UPPER(u.nombres || ' ' || u.apellidos), UPPER(:q)) > 0)
         ORDER BY u.nombres, u.apellidos
@@ -540,6 +590,14 @@ router.post('/asignaciones', async (req, res, next) => {
         const err = new Error('No puedes asignar operadores de otra organización.');
         err.status = 403;
         throw err;
+      }
+
+      if (req.user.rol === 'JEFE_ALBERGUE') {
+        if (role !== 'EMPADRONADOR' || !shelter || !(req.scope.albergues || []).includes(shelter)) {
+          const err = new Error('Como jefe de albergue solo puedes asignar empadronadores a tu albergue.');
+          err.status = 403;
+          throw err;
+        }
       }
 
       if (shelter) {

@@ -200,7 +200,10 @@ export default function App() {
         access.superAdmin ||
         access.logistics ||
         (access.orgAdmin && a.id_organizacion === user.id_organizacion) ||
-        user.asignaciones?.some((s) => s.id_albergue === a.id_albergue)
+        user.asignaciones?.some((s) => s.id_albergue === a.id_albergue) ||
+        (user.rol === 'EMPADRONADOR' &&
+          !user.asignaciones?.some((s) => s.id_albergue) &&
+          a.id_organizacion === user.id_organizacion)
     )
   };
 
@@ -225,7 +228,7 @@ export default function App() {
 
         <div className="nav-section-label">Menú de trabajo</div>
 
-        {access.admin && (
+        {(access.admin || access.manageEmpadronadores) && (
           <button
             className={`nav-btn ${activeTab === 'admin' ? 'active' : ''}`}
             onClick={() => {
@@ -234,7 +237,13 @@ export default function App() {
             }}
             style={{ justifyContent: 'space-between' }}
           >
-            <span>{access.superAdmin ? 'Gobernanza y Administración' : 'Mi Organización'}</span>
+            <span>
+              {access.superAdmin
+                ? 'Gobernanza y Administración'
+                : access.orgAdmin
+                ? 'Mi Organización'
+                : 'Empadronadores'}
+            </span>
             {access.superAdmin && pendingOrgsCount > 0 && (
               <span className="badge badge-rojo mono" title="Solicitudes de organizaciones pendientes">
                 {formatInteger(pendingOrgsCount)}
@@ -323,7 +332,11 @@ export default function App() {
           <div>
             <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>
               {activeTab === 'admin' &&
-                (access.superAdmin ? 'Gobernanza y Administración General' : `Administración · ${user.nombre_organizacion}`)}
+                (access.superAdmin
+                  ? 'Gobernanza y Administración General'
+                  : access.orgAdmin
+                  ? `Administración · ${user.nombre_organizacion}`
+                  : `Empadronadores · ${user.nombre_organizacion}`)}
               {maestros && activeTab === 'dashboard' && 'Resumen de la ayuda humanitaria'}
               {maestros && (access.logistics || access.distribute) && activeTab === 'logistica' && 'Donaciones y distribución'}
               {maestros && (access.register || access.distribute || access.merge) && activeTab === 'atencion' && 'Atención y registro de familias'}
@@ -352,7 +365,7 @@ export default function App() {
               Mientras tanto solo puedes ver el resumen general.
             </p>
           )}
-          {access.admin && activeTab === 'admin' && (
+          {(access.admin || access.manageEmpadronadores) && activeTab === 'admin' && (
             <AdminView
               user={user}
               onRefresh={cargarMaestrosYHealth}

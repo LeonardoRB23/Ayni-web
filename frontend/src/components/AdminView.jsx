@@ -207,7 +207,7 @@ function buildConfirmationPayload(entity, submitted, response, data, currentUser
       message: response.message || 'El operador ya puede iniciar sesión con su clave inicial.',
       autoClose: false,
       entity: 'usuarios',
-      created: { ...submitted, id: response.id, entity },
+      created: { ...submitted, id: response.id, entity, auto_asignado: Boolean(response.auto_asignado) },
       details: [
         { label: 'Organización', value: orgName },
         { label: 'Documento', value: `${submitted.tipo_documento} ${submitted.num_documento}`, mono: true },
@@ -364,32 +364,38 @@ function EntityTabForm({
   data,
   currentUser,
   isSuperAdmin,
+  isShelterChief,
   refresh,
   prefill,
   onClearPrefill,
   onConfirmed
 }) {
   const config = forms[entity];
-  const [values, setValues] = useState(() => prefill || {});
+  const singleRole = entity === 'usuarios' && data?.roles?.length === 1 ? data.roles[0] : '';
+  const initialValues = () => ({
+    ...(singleRole ? { rol: singleRole } : {}),
+    ...(prefill || {})
+  });
+  const [values, setValues] = useState(initialValues);
   const [feedback, setFeedback] = useState(null);
   const [busy, setBusy] = useState(false);
   const [resetKey, setResetKey] = useState(0);
   const [mapFocus, setMapFocus] = useState(null);
 
   useEffect(() => {
-    setValues(prefill || {});
+    setValues(initialValues());
     setFeedback(null);
     setMapFocus(null);
-  }, [entity, prefill]);
+  }, [entity, prefill, singleRole]);
 
   async function save(event) {
     event.preventDefault();
     setBusy(true);
     setFeedback(null);
-    const submitted = { ...values };
+    const submitted = { ...values, ...(singleRole ? { rol: singleRole } : {}) };
     try {
       const response = await api.post('/admin/' + entity, submitted);
-      setValues({});
+      setValues(singleRole ? { rol: singleRole } : {});
       onClearPrefill?.();
       setResetKey((k) => k + 1);
       await refresh();
@@ -504,6 +510,9 @@ function EntityTabForm({
       {!isSuperAdmin && ['usuarios', 'albergues', 'acopios'].includes(entity) && (
         <div className="inline-note" style={{ marginBottom: '0.85rem' }}>
           Organización asignada automáticamente: <strong>{currentOrgName || 'Tu organización'}</strong>
+          {isShelterChief && entity === 'usuarios' && (
+            <> · El nuevo empadronador quedará asignado automáticamente a tu albergue.</>
+          )}
         </div>
       )}
       {config.sections.map((section, idx) => (
@@ -874,6 +883,7 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
   const [busyReqId, setBusyReqId] = useState(null);
 
   const isSuperAdmin = data?.es_super_admin ?? access.superAdmin;
+  const isShelterChief = Boolean(data?.es_jefe_albergue) || resolvedUser?.rol === 'JEFE_ALBERGUE';
 
   async function loadPending(forceSuper = isSuperAdmin) {
     if (!forceSuper) return;
@@ -963,6 +973,7 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
 
   // Super admin: organizaciones (con solicitudes), emergencias y usuarios.
   // Admin de organización: su personal (crear y asignar sede) y sus sedes (albergues y acopios).
+  // Jefe de albergue: crear y asignar empadronadores para su albergue.
   const tabs = isSuperAdmin
     ? [
         {
@@ -976,6 +987,8 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
         { id: 'emergencias', label: 'Emergencias', icon: AlertTriangle },
         { id: 'usuarios', label: 'Usuarios', icon: UserPlus }
       ]
+    : isShelterChief
+    ? [{ id: 'usuarios', sections: ['usuarios', 'asignaciones'], label: 'Empadronadores', icon: UserCheck }]
     : [
         { id: 'usuarios', sections: ['usuarios', 'asignaciones'], label: 'Personal', icon: UserCheck },
         { id: 'albergues', sections: ['albergues', 'acopios'], label: 'Sedes', icon: Home }
@@ -1007,7 +1020,7 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
     if (c.entity === 'usuarios') {
       return (
         <>
-          {!isSuperAdmin && !['SUPER_ADMIN', 'ADMIN_ORG'].includes(c.rol) && (
+          {!isSuperAdmin && !c.auto_asignado && !['SUPER_ADMIN', 'ADMIN_ORG'].includes(c.rol) && (
             <button
               type="button"
               className="btn btn-primary"
@@ -1072,6 +1085,7 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
               data={data}
               currentUser={resolvedUser}
               isSuperAdmin={isSuperAdmin}
+              isShelterChief={isShelterChief}
               refresh={refresh}
               prefill={current === 'usuarios' ? userPrefill : null}
               onClearPrefill={() => setUserPrefill(null)}

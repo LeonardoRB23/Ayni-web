@@ -113,10 +113,20 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
     condicion_vivienda: 'DESTRUIDA',
     telefono: '',
     estado_familia: 'CONSOLIDADA',
-    id_albergue: maestros?.albergues?.[0]?.id_albergue || 1,
+    id_albergue: maestros?.albergues?.[0]?.id_albergue || '',
     tipo_registro: 'FAMILIAR',
     numero_carpa: ''
   });
+
+  useEffect(() => {
+    const shelters = (maestros?.albergues || []).filter((a) => a.estado !== 'CERRADO');
+    if (
+      shelters.length > 0 &&
+      !shelters.some((a) => Number(a.id_albergue) === Number(empForm.id_albergue))
+    ) {
+      setEmpForm((prev) => ({ ...prev, id_albergue: shelters[0].id_albergue }));
+    }
+  }, [maestros?.albergues]);
   const [integrantesEmp, setIntegrantesEmp] = useState([blankMember(true)]);
 
   const [fusForm, setFusForm] = useState({
@@ -284,6 +294,14 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
 
   const handleEmpadronarFamilia = async (e) => {
     e.preventDefault();
+    if (!empForm.id_albergue) {
+      setFeedback({
+        type: 'error',
+        title: 'Albergue requerido',
+        message: 'No hay un albergue activo disponible para registrar la familia. Solicita a tu organización habilitar o asignarte un albergue.'
+      });
+      return;
+    }
     setLoading(true);
     setFeedback(null);
     const albergueObj = (maestros?.albergues || []).find(
@@ -559,7 +577,7 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
                           <CatalogSelect
                             label="Albergue"
                             placeholder="Seleccionar albergue…"
-                            disabled={!access.all}
+                            disabled={(maestros?.albergues || []).filter((a) => a.estado !== 'CERRADO').length <= 1}
                             value={empForm.id_albergue}
                             onChange={(e) =>
                               setEmpForm({ ...empForm, id_albergue: Number(e.target.value) })
