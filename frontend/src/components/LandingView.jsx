@@ -47,11 +47,6 @@ export default function LandingView({ onNavigate }) {
       <header className="landing-nav">
         <a className="landing-brand" href="#inicio" onClick={() => select('bienvenida')}>Ayni<span aria-hidden="true">✳</span></a>
         <nav aria-label="Navegación principal" className={menuOpen ? 'landing-links is-open' : 'landing-links'}>
-          {['logistica', 'atencion'].map((id) => (
-            <button type="button" key={id} onClick={() => select(id)} aria-pressed={topic === id}>
-              {{ logistica: 'Logística', atencion: 'Atención', transparencia: 'Transparencia' }[id]}
-            </button>
-          ))}
           <a href="#transparencia">Transparencia</a>
           <a href="/donar" onClick={(e) => { e.preventDefault(); onNavigate?.('donar'); }}>Quiero donar</a>
           <a href="/solicitar-acceso" onClick={(e) => { e.preventDefault(); onNavigate?.('solicitar-acceso'); }}>Registrar organización</a>
