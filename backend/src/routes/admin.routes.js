@@ -298,6 +298,11 @@ router.get('/catalogos', async (req, res, next) => {
 
     res.json({
       ok: true,
+      es_super_admin: Boolean(req.scope.global),
+      mi_organizacion: {
+        id_organizacion: Number(req.user.id_organizacion),
+        nombre: req.user.nombre_organizacion || ''
+      },
       roles: req.scope.global ? allRoles : orgAdminRoles,
       organizaciones: results[0].rows,
       departamentos: results[1].rows,

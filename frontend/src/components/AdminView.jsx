@@ -493,11 +493,17 @@ function EntityTabForm({
     );
   };
 
+  const currentOrgName =
+    currentUser?.nombre_organizacion ||
+    data?.mi_organizacion?.nombre ||
+    data?.organizaciones?.[0]?.nombre ||
+    '';
+
   const renderSections = () => (
     <>
       {!isSuperAdmin && ['usuarios', 'albergues', 'acopios'].includes(entity) && (
         <div className="inline-note" style={{ marginBottom: '0.85rem' }}>
-          Organización asignada automáticamente: <strong>{currentUser?.nombre_organizacion}</strong>
+          Organización asignada automáticamente: <strong>{currentOrgName || 'Tu organización'}</strong>
         </div>
       )}
       {config.sections.map((section, idx) => (
@@ -845,7 +851,17 @@ function AssignmentTabForm({ data, initialUser = null, onClearInitialUser, onCon
 }
 
 export default function AdminView({ user, onRefresh, onPendingChange }) {
-  const access = permissions(user);
+  const resolvedUser =
+    user ||
+    (() => {
+      try {
+        const saved = localStorage.getItem('ayni_user');
+        return saved ? JSON.parse(saved) : null;
+      } catch (_) {
+        return null;
+      }
+    })();
+  const access = permissions(resolvedUser);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState(() => (access.superAdmin ? 'solicitudes' : 'usuarios'));
@@ -857,8 +873,10 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
   const [loadingPending, setLoadingPending] = useState(false);
   const [busyReqId, setBusyReqId] = useState(null);
 
-  async function loadPending() {
-    if (!access.superAdmin) return;
+  const isSuperAdmin = data?.es_super_admin ?? access.superAdmin;
+
+  async function loadPending(forceSuper = isSuperAdmin) {
+    if (!forceSuper) return;
     setLoadingPending(true);
     try {
       const res = await api.get('/admin/solicitudes-pendientes');
@@ -872,8 +890,12 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
 
   async function load() {
     try {
-      setData(await api.get('/admin/catalogos'));
+      const res = await api.get('/admin/catalogos');
+      setData(res);
       setError('');
+      if (res.es_super_admin) {
+        loadPending(true);
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -881,7 +903,6 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
 
   useEffect(() => {
     load();
-    loadPending();
   }, []);
 
   if (error) return <p role="alert" className="alert-banner alert-error">{error}</p>;
@@ -941,14 +962,14 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
   }
 
   const tabs = [
-    access.superAdmin && {
+    isSuperAdmin && {
       id: 'solicitudes',
       label: 'Solicitudes pendientes',
       icon: Bell,
       badge: pending.length ? formatInteger(pending.length) : undefined,
       badgeTone: pending.length ? 'danger' : ''
     },
-    access.superAdmin && { id: 'organizaciones', label: 'Organizaciones', icon: Building2 },
+    isSuperAdmin && { id: 'organizaciones', label: 'Organizaciones', icon: Building2 },
     { id: 'usuarios', label: 'Usuarios', icon: UserPlus },
     { id: 'asignaciones', label: 'Asignar personal', icon: UserCheck },
     { id: 'emergencias', label: 'Emergencias', icon: AlertTriangle },
@@ -1018,12 +1039,12 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
     <>
       <ModuleTabs tabs={tabs} activeTab={tab} onChange={setTab}>
         {(current) => {
-          if (current === 'solicitudes' && access.superAdmin) {
+          if (current === 'solicitudes' && isSuperAdmin) {
             return (
               <PendingRequestsTab
                 requests={pending}
                 loading={loadingPending}
-                onReload={loadPending}
+                onReload={() => loadPending(true)}
                 onApprove={handleApprove}
                 onReject={handleReject}
                 busyId={busyReqId}
@@ -1045,8 +1066,8 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
               key={current}
               entity={current}
               data={data}
-              currentUser={user}
-              isSuperAdmin={access.superAdmin}
+              currentUser={resolvedUser}
+              isSuperAdmin={isSuperAdmin}
               refresh={refresh}
               prefill={current === 'usuarios' ? userPrefill : null}
               onClearPrefill={() => setUserPrefill(null)}
