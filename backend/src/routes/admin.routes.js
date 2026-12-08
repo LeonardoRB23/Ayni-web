@@ -388,7 +388,7 @@ router.post('/usuarios', async (req, res, next) => {
 
     const passwordHash = await bcrypt.hash('Ayni' + document, 12);
     const chiefShelters = isShelterChief
-      ? (req.scope.albergues || []).map(Number).filter(Number.isSafeInteger)
+      ? [...new Set((req.scope.albergues || []).map(Number).filter(Number.isSafeInteger))]
       : [];
 
     const id = await withTransaction(async (conn, oracle) => {
@@ -569,10 +569,11 @@ router.post('/asignaciones', async (req, res, next) => {
     const until = b.fecha_hasta ? date(b.fecha_hasta, 'fin') : null;
     if (until && until < from) invalid('La fecha final debe ser posterior al inicio.');
 
-    const id = await withTransaction(async (conn, oracle) => {
+    const outcome = await withTransaction(async (conn, oracle) => {
+      const targetUserId = number(b.id_usuario, 'operador', 1);
       const userRes = await conn.execute(
         'SELECT rol, id_organizacion FROM usuario WHERE id_usuario = :id AND activo = 1 AND eliminado = 0 FOR UPDATE',
-        { id: number(b.id_usuario, 'operador', 1) }
+        { id: targetUserId }
       );
       const role = userRes.rows[0]?.ROL;
       const userOrg = Number(userRes.rows[0]?.ID_ORGANIZACION);
@@ -626,24 +627,51 @@ router.post('/asignaciones', async (req, res, next) => {
         }
       }
 
+      // Verificar si ya existe una asignación activa para el mismo operador y la misma sede (evita UQ_ASIGOP_ACTIVA)
+      const sameSite = await conn.execute(
+        `SELECT id_asig_operador
+           FROM asignacion_operador
+          WHERE id_usuario = :id
+            AND activo = 1
+            AND ((:albergue IS NOT NULL AND id_albergue = :albergue)
+              OR (:acopio IS NOT NULL AND id_acopio = :acopio))
+          FETCH FIRST 1 ROWS ONLY`,
+        { id: targetUserId, albergue: shelter, acopio: depot }
+      );
+      const existingId = sameSite.rows[0]?.ID_ASIG_OPERADOR || null;
+
       const overlap = await conn.execute(
         `SELECT COUNT(*) AS total
            FROM asignacion_operador
           WHERE id_usuario = :id
             AND activo = 1
+            AND (:excludeId IS NULL OR id_asig_operador <> :excludeId)
             AND fecha_desde <= NVL(:hasta, DATE '9999-12-31')
             AND NVL(fecha_hasta, DATE '9999-12-31') >= :desde`,
-        { id: b.id_usuario, hasta: until, desde: from }
+        { id: targetUserId, excludeId: existingId, hasta: until, desde: from }
       );
       if (overlap.rows[0].TOTAL) {
-        invalid('El operador ya tiene un turno que coincide con estas fechas.');
+        invalid('El operador ya tiene un turno activo en otra sede que coincide con estas fechas.');
       }
+
+      if (existingId) {
+        await conn.execute(
+          `UPDATE asignacion_operador
+              SET fecha_desde = :desde,
+                  fecha_hasta = :hasta,
+                  updated_at  = SYSTIMESTAMP
+            WHERE id_asig_operador = :id`,
+          { desde: from, hasta: until, id: existingId }
+        );
+        return { id: existingId, updated: true };
+      }
+
       const result = await conn.execute(
         `INSERT INTO asignacion_operador (id_usuario, id_albergue, id_acopio, fecha_desde, fecha_hasta, created_by)
          VALUES (:usuario, :albergue, :acopio, :desde, :hasta, :creador)
          RETURNING id_asig_operador INTO :id`,
         {
-          usuario: b.id_usuario,
+          usuario: targetUserId,
           albergue: shelter,
           acopio: depot,
           desde: from,
@@ -652,9 +680,16 @@ router.post('/asignaciones', async (req, res, next) => {
           id: { dir: oracle.BIND_OUT, type: oracle.NUMBER }
         }
       );
-      return result.outBinds.id[0];
+      return { id: result.outBinds.id[0], updated: false };
     });
-    res.status(201).json({ ok: true, id, message: 'Turno asignado.' });
+    res.status(outcome.updated ? 200 : 201).json({
+      ok: true,
+      id: outcome.id,
+      updated: outcome.updated,
+      message: outcome.updated
+        ? 'Turno actualizado correctamente para esta sede.'
+        : 'Turno asignado.'
+    });
   } catch (error) {
     next(error);
   }
