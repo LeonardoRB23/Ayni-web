@@ -1,6 +1,6 @@
 /**
  * Generador del Diagrama Físico Interactivo y SVG Vectorial — Ayni Web (Oracle 26ai)
- * Lee el diccionario de datos directamente desde Oracle 26ai (o desde scratch/oracle_schema.json)
+ * Lee el diccionario de datos exportado desde Oracle 26ai (oracle_schema.json)
  * y genera:
  *   1. database/diagrama_fisico_ayni_web.svg   (SVG vectorial puro de calidad infinita)
  *   2. database/diagrama_fisico_ayni_web.html  (Visor interactivo con zoom, paneo, búsqueda e inspector)
@@ -8,9 +8,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const schemaPath =
-  'C:\\Users\\Leonardo\\.gemini\\antigravity\\brain\\5f24ad18-773c-42c0-a902-27f06ea08ce8\\scratch\\oracle_schema.json';
-const outDir = 'd:\\UNMSM\\6to CICLO\\BD2\\Ayni-web\\database';
+const schemaPath = process.argv[2] || path.join(__dirname, 'oracle_schema.json');
+const outDir = __dirname;
 
 const raw = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 const tables = {};

@@ -147,7 +147,7 @@ export default function PublicMap({ onNavigate }) {
           aria-live="polite"
         >
           <img
-            src={`${import.meta.env.BASE_URL}assets/aistudio/Mascota_ayni_c957da73.jpeg`}
+            src={`${import.meta.env.BASE_URL}assets/ayni-mascota.jpg`}
             alt="La llamita Ayni"
           />
           {selected ? (

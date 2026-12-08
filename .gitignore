@@ -27,3 +27,7 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Local study notes / presentations
+*.pptx
+docs/Guia_*Tablas_y_FEFO*.pdf

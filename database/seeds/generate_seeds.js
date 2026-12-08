@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const CSV_PATH = path.resolve(
-  'C:/Users/Leonardo/.gemini/antigravity/brain/5f24ad18-773c-42c0-a902-27f06ea08ce8/scratch/ubigeo_distrito.csv'
+  process.argv[2] || path.join(__dirname, 'ubigeo_distrito.csv')
 );
 const OUT_DIR = path.resolve(__dirname);
 
