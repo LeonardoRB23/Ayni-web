@@ -179,8 +179,12 @@ router.post('/logistica/donaciones', async (req, res, next) => {
         if (!item.ES_PERECIBLE) lot.fecha_vencimiento = null;
         else if (!lot.fecha_vencimiento) fail('Indica el vencimiento del producto perecible.');
       }
+      const codigoActa = await nextCode(conn, 'donacion', 'codigo_acta', 'ACT');
+      const loteBase = codigoActa.replace(/^ACT/, 'LOT');
+      const lotesGenerados = [];
+
       const binds = {
-        p_codigo_acta: await nextCode(conn, 'donacion', 'codigo_acta', 'ACT'),
+        p_codigo_acta: codigoActa,
         p_id_donante: Number(id_donante),
         p_id_acopio: resolvedAcopio,
         p_modalidad_entrega: String(modalidad_entrega),
@@ -197,8 +201,10 @@ router.post('/logistica/donaciones', async (req, res, next) => {
         const kLot = `l_lot_${idx}`;
         const kFec = `l_fec_${idx}`;
         const kCan = `l_can_${idx}`;
+        const autoLote = `${loteBase}-${String(idx + 1).padStart(2, '0')}`;
+        lotesGenerados.push(autoLote);
         binds[kIns] = Number(l.id_insumo);
-        binds[kLot] = String(l.nro_lote || 'S/L');
+        binds[kLot] = autoLote;
         binds[kFec] = l.fecha_vencimiento ? String(l.fecha_vencimiento).slice(0, 10) : null;
         binds[kCan] = Number(l.cantidad);
 
@@ -233,15 +239,19 @@ router.post('/logistica/donaciones', async (req, res, next) => {
       `;
 
       const result = await conn.execute(plsql, binds);
-      return result.outBinds.p_id_donacion_out;
+      return {
+        id_donacion: result.outBinds.p_id_donacion_out,
+        lotes_generados: lotesGenerados
+      };
     });
 
-    const receipt = await query('SELECT codigo_acta FROM donacion WHERE id_donacion = :id', { id: id_donacion });
+    const receipt = await query('SELECT codigo_acta FROM donacion WHERE id_donacion = :id', { id: id_donacion.id_donacion });
     return res.status(201).json({
       codigo_acta: receipt.rows[0].codigo_acta,
+      lotes_generados: id_donacion.lotes_generados,
       ok: true,
       message: 'Acta de donación, lotes FEFO y asiento en Kardex (+1) registrados exitosamente.',
-      id_donacion
+      id_donacion: id_donacion.id_donacion
     });
   } catch (err) {
     return next(err);

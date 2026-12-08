@@ -71,15 +71,17 @@ export function donationLine(lot, items = []) {
   return {
     ...product,
     cantidad: Number(cantidad),
-    nro_lote,
     fecha_vencimiento: (existing ?? lot).es_perecible ? fecha_vencimiento : null
   };
 }
 
-export default function DonationLot({ lot, masters, index, update, remove }) {
+export default function DonationLot({ lot, masters, index, actaPreview, update, remove }) {
   const existing = existingProduct(lot, masters?.insumos || []);
   const data = existing ?? lot;
   const unit = masters?.unidades?.find((u) => Number(u.id_unidad) === Number(data.id_unidad));
+  const autoLotPreview = actaPreview
+    ? `${String(actaPreview).replace(/^ACT/, 'LOT')}-${String(index + 1).padStart(2, '0')}`
+    : 'Se asignará al guardar';
 
   const handleSelectCategoria = (catId) => {
     const keepInsumo =
@@ -208,14 +210,13 @@ export default function DonationLot({ lot, masters, index, update, remove }) {
         <label>
           <span className="field-label-row">
             <span>Número de lote</span>
-            <InfoTip text="Código impreso en el empaque para trazabilidad y prioridad FEFO." />
+            <InfoTip text="Código generado automáticamente por el sistema para trazabilidad y prioridad FEFO." />
           </span>
           <input
-            required
-            maxLength={40}
-            placeholder="Ej. LOT-2026-001"
-            value={lot.nro_lote}
-            onChange={(e) => update({ nro_lote: e.target.value })}
+            type="text"
+            className="mono"
+            readOnly
+            value={autoLotPreview}
           />
         </label>
 

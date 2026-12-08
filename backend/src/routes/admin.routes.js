@@ -36,7 +36,7 @@ const orgTypes = [
   'COMUNIDAD',
   'DEFENSA_CIVIL'
 ];
-const depotTypes = ['CENTRAL', 'LOCAL', 'HUB_MUNICIPAL', 'RECEPCION_DIRECTA'];
+const depotTypes = ['CENTRAL', 'LOCAL'];
 
 function invalid(message) {
   const error = new Error(message);

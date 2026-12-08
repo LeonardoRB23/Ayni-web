@@ -147,7 +147,7 @@ const forms = {
           { name: 'id_organizacion', label: 'Organización administradora', type: 'organizaciones', wide: true, superAdminOnly: true, placeholder: 'Buscar o seleccionar organización…' },
           { name: 'nombre', label: 'Nombre del centro de acopio', wide: true, placeholder: 'Ej. Hub Logístico Central - Lima Este' },
           { name: 'direccion', label: 'Dirección exacta', wide: true, placeholder: 'Ej. Carretera Central Km 14.5, Ate' },
-          { name: 'tipo_punto', label: 'Tipo de centro', type: ['CENTRAL', 'LOCAL', 'HUB_MUNICIPAL', 'RECEPCION_DIRECTA'], placeholder: 'Selecciona tipo' },
+          { name: 'tipo_punto', label: 'Tipo de centro', type: ['CENTRAL', 'LOCAL'], placeholder: 'Selecciona tipo' },
           { name: 'capacidad_m3', label: 'Capacidad (m³)', type: 'number', placeholder: 'Ej. 180.0' },
           { name: 'capacidad_max_kg', label: 'Capacidad (kg)', type: 'number', placeholder: 'Ej. 25000' }
         ]

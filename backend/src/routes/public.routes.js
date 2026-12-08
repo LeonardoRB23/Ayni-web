@@ -424,10 +424,11 @@ router.post('/donaciones', async (req, res, next) => {
       );
       const idDonacion = donIns.outBinds.id[0];
 
-      // Registrar detalle de insumos anunciados
+      // Registrar detalle de insumos anunciados con número de lote automático
+      const loteBase = codigoActa.replace(/^ACT/, 'LOT');
       for (let i = 0; i < lotes.length; i++) {
         const lot = lotes[i];
-        const nroLote = String(lot.nro_lote || `PUB-${i + 1}`).trim().slice(0, 40);
+        const nroLote = `${loteBase}-${String(i + 1).padStart(2, '0')}`;
         const fecVenc = lot.fecha_vencimiento ? String(lot.fecha_vencimiento).slice(0, 10) : null;
         const cant = Number(lot.cantidad);
         await conn.execute(

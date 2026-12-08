@@ -150,7 +150,13 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
           { label: 'Donante', value: donanteObj?.nombre || 'Registrado' },
           { label: 'Centro de acopio', value: acopioObj?.nombre || '' },
           { label: 'Modalidad', value: donForm.modalidad_entrega.replaceAll('_', ' ') },
-          { label: 'Lotes ingresados', value: `${formatInteger(lotesDon.length)} lotes (${formatNumber(totalUnidades)} u.)` }
+          {
+            label: 'Lotes ingresados',
+            value: res.lotes_generados?.length
+              ? `${res.lotes_generados.join(', ')} (${formatNumber(totalUnidades)} u.)`
+              : `${formatInteger(lotesDon.length)} lotes (${formatNumber(totalUnidades)} u.)`,
+            mono: Boolean(res.lotes_generados?.length)
+          }
         ]
       });
       setDonationKey(crypto.randomUUID());
@@ -545,6 +551,7 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
                             lot={lot}
                             masters={maestros}
                             index={idx}
+                            actaPreview={maestros?.codes?.codigo_acta}
                             update={(patch) =>
                               setLotesDon((rows) =>
                                 rows.map((row, i) => (i === idx ? { ...row, ...patch } : row))
