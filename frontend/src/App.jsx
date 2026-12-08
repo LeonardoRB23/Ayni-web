@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Building2,
+  ClipboardList,
   Database,
   HeartHandshake,
+  Landmark,
   LayoutDashboard,
   LogOut,
+  MapPin,
+  PackageCheck,
   ShieldCheck,
-  Truck
+  Truck,
+  UserPlus
 } from 'lucide-react';
 import AdminView from './components/AdminView';
 import AtencionHumanitariaView from './components/AtencionHumanitariaView';
@@ -234,95 +240,150 @@ export default function App() {
 
         <div className="nav-section-label">Menú de trabajo</div>
 
-        {(access.admin || access.manageEmpadronadores) && (
-          <button
-            className={`nav-btn ${activeTab === 'admin' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('admin');
-              setMenuOpen(false);
-            }}
-            style={{ justifyContent: 'space-between' }}
-          >
-            <span>
-              {access.superAdmin
-                ? 'Gobernanza y Administración'
-                : access.orgAdmin
-                ? 'Mi Organización'
-                : 'Empadronadores'}
-            </span>
-            {access.superAdmin && pendingOrgsCount > 0 && (
-              <span className="badge badge-rojo mono" title="Solicitudes de organizaciones pendientes">
-                {formatInteger(pendingOrgsCount)}
+        <nav className="sidebar-nav" aria-label="Menú de trabajo">
+          {(access.admin || access.manageEmpadronadores) && (
+            <button
+              className={`nav-btn ${activeTab === 'admin' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('admin');
+                setMenuOpen(false);
+              }}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                {access.superAdmin ? (
+                  <Landmark size={18} />
+                ) : access.orgAdmin ? (
+                  <Building2 size={18} />
+                ) : (
+                  <UserPlus size={18} />
+                )}
               </span>
-            )}
-          </button>
-        )}
+              <span className="nav-copy">
+                <span className="nav-title">
+                  {access.superAdmin
+                    ? 'Gobernanza'
+                    : access.orgAdmin
+                    ? 'Mi Organización'
+                    : 'Empadronadores'}
+                </span>
+                <span className="nav-sub">
+                  {access.superAdmin
+                    ? 'Organizaciones y usuarios'
+                    : access.orgAdmin
+                    ? 'Personal y sedes'
+                    : 'Equipo del albergue'}
+                </span>
+              </span>
+              {access.superAdmin && pendingOrgsCount > 0 && (
+                <span className="badge badge-rojo mono nav-badge" title="Solicitudes de organizaciones pendientes">
+                  {formatInteger(pendingOrgsCount)}
+                </span>
+              )}
+            </button>
+          )}
 
-        <button
-          className={`nav-btn ${maestros && activeTab === 'dashboard' ? 'active' : ''}`}
-          onClick={() => {
-            setActiveTab('dashboard');
-            setMenuOpen(false);
-          }}
-        >
-          <LayoutDashboard size={18} />
-          <span>Resumen general</span>
-        </button>
-
-        {(access.logistics || access.distribute) && (
           <button
-            className={`nav-btn ${maestros && activeTab === 'logistica' ? 'active' : ''}`}
+            className={`nav-btn ${maestros && activeTab === 'dashboard' ? 'active' : ''}`}
             onClick={() => {
-              setActiveTab('logistica');
+              setActiveTab('dashboard');
               setMenuOpen(false);
             }}
           >
-            <Truck size={18} />
-            <span>{access.distribute && !access.logistics ? 'Recibir envíos' : 'Donaciones y envíos'}</span>
+            <span className="nav-icon" aria-hidden="true">
+              <LayoutDashboard size={18} />
+            </span>
+            <span className="nav-copy">
+              <span className="nav-title">Resumen general</span>
+              <span className="nav-sub">Indicadores y mapa</span>
+            </span>
           </button>
-        )}
 
-        {(access.register || access.distribute || access.merge) && (
-          <button
-            className={`nav-btn ${maestros && activeTab === 'atencion' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('atencion');
-              setMenuOpen(false);
-            }}
-          >
-            <HeartHandshake size={18} />
-            <span>Atención a familias</span>
-          </button>
-        )}
+          {(access.logistics || access.distribute) && (
+            <button
+              className={`nav-btn ${maestros && activeTab === 'logistica' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('logistica');
+                setMenuOpen(false);
+              }}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                {access.distribute && !access.logistics ? <PackageCheck size={18} /> : <Truck size={18} />}
+              </span>
+              <span className="nav-copy">
+                <span className="nav-title">
+                  {access.distribute && !access.logistics ? 'Recibir envíos' : 'Donaciones y envíos'}
+                </span>
+                <span className="nav-sub">
+                  {access.distribute && !access.logistics ? 'Guías y entrega directa' : 'Acopio y despachos FEFO'}
+                </span>
+              </span>
+            </button>
+          )}
 
-        {access.audit && (
-          <button
-            className={`nav-btn ${maestros && activeTab === 'auditoria' ? 'active' : ''}`}
-            onClick={() => {
-              setActiveTab('auditoria');
-              setMenuOpen(false);
-            }}
-          >
-            <ShieldCheck size={18} />
-            <span>Historial y auditoría</span>
-          </button>
-        )}
+          {(access.register || access.distribute || access.merge) && (
+            <button
+              className={`nav-btn ${maestros && activeTab === 'atencion' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('atencion');
+                setMenuOpen(false);
+              }}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                {access.register && !access.distribute ? <ClipboardList size={18} /> : <HeartHandshake size={18} />}
+              </span>
+              <span className="nav-copy">
+                <span className="nav-title">
+                  {access.register && !access.distribute ? 'Empadronamiento' : 'Atención a familias'}
+                </span>
+                <span className="nav-sub">
+                  {access.register && !access.distribute
+                    ? 'Registro de familias'
+                    : access.distribute
+                    ? 'Entregas, olla y familias'
+                    : 'Campañas y reunificación'}
+                </span>
+              </span>
+            </button>
+          )}
+
+          {access.audit && (
+            <button
+              className={`nav-btn ${maestros && activeTab === 'auditoria' ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('auditoria');
+                setMenuOpen(false);
+              }}
+            >
+              <span className="nav-icon" aria-hidden="true">
+                <ShieldCheck size={18} />
+              </span>
+              <span className="nav-copy">
+                <span className="nav-title">Historial y auditoría</span>
+                <span className="nav-sub">Kardex y bitácora</span>
+              </span>
+            </button>
+          )}
+        </nav>
 
         <div className="sidebar-footer">
           <div className="user-pill">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem' }}>
               <span className="badge badge-info mono">{roleLabels[user.rol] || user.rol}</span>
               <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                 ID #{user.id_usuario}
               </span>
             </div>
-            <div className="user-name" style={{ marginTop: '0.4rem' }}>
+            <div className="user-name" style={{ marginTop: '0.45rem' }}>
               {user.nombre_completo}
             </div>
-            <div className="user-org">{user.nombre_organizacion}</div>
+            <div className="user-org user-meta-row">
+              <Building2 size={12} />
+              <span>{user.nombre_organizacion}</span>
+            </div>
             {user.asignaciones?.slice(0, 3).map((a, index) => (
-              <div className="user-org" key={index}>
-                {a.nombre_acopio || a.nombre_albergue}
+              <div className="user-org user-meta-row" key={index}>
+                <MapPin size={12} />
+                <span>{a.nombre_acopio || a.nombre_albergue}</span>
               </div>
             ))}
           </div>
