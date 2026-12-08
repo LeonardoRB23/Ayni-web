@@ -187,7 +187,7 @@ router.get('/demo-users', async (req, res, next) => {
           AND u.activo = 1
           AND o.eliminado = 0
           AND o.activo = 1
-        ORDER BY CASE u.rol WHEN 'SUPER_ADMIN' THEN 0 WHEN 'ADMIN' THEN 1 WHEN 'ADMIN_ORG' THEN 2 ELSE 3 END, u.id_usuario`
+        ORDER BY CASE u.rol WHEN 'SUPER_ADMIN' THEN 0 WHEN 'ADMIN_ORG' THEN 1 ELSE 2 END, u.id_usuario`
     );
     return res.json({
       ok: true,

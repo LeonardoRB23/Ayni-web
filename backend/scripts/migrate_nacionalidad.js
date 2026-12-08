@@ -1,10 +1,12 @@
 const db=require('../src/config/db'),fs=require('node:fs'),path=require('node:path');
 async function migrate(){
  const directory=path.join(__dirname,'../../database');
- const statements=fs.readFileSync(path.join(directory,'07_catalogo_nacionalidad.sql'),'utf8').trim().split(/;\s*(?:\n|$)/).filter(Boolean);
- if(!(await db.query("SELECT 1 FROM user_tables WHERE table_name='NACIONALIDAD'")).rows.length)await db.query(statements[0]);
+ const ddl=fs.readFileSync(path.join(directory,'01_schema_ddl.sql'),'utf8');
+ const createTable=ddl.match(/CREATE TABLE nacionalidad \([\s\S]*?\n\)/)[0];
+ const inserts=fs.readFileSync(path.join(directory,'06_catalogo_nacionalidad.sql'),'utf8').split(/;\s*(?:\r?\n|$)/).map(s=>s.trim()).filter(s=>/^INSERT INTO nacionalidad/i.test(s));
+ if(!(await db.query("SELECT 1 FROM user_tables WHERE table_name='NACIONALIDAD'")).rows.length)await db.query(createTable);
  await db.withTransaction(async conn=>{
-   for(const insert of statements.slice(1)){try{await conn.execute(insert);}catch(e){if(e.errorNum!==1)throw e;}}
+   for(const insert of inserts){try{await conn.execute(insert);}catch(e){if(e.errorNum!==1)throw e;}}
    const count=await conn.execute('SELECT COUNT(*) AS N FROM nacionalidad');if(count.rows[0].N!==249)throw Error('Revisar catálogo');
    await conn.execute("UPDATE integrante SET nacionalidad='PE' WHERE UPPER(TRIM(nacionalidad))='PERUANA'");
    const unmatched=await conn.execute('SELECT COUNT(*) AS N FROM integrante i WHERE NOT EXISTS (SELECT 1 FROM nacionalidad n WHERE n.codigo=i.nacionalidad)');if(unmatched.rows[0].N)throw Error('Hay nacionalidades históricas pendientes de identificar');

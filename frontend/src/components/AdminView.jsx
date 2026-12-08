@@ -790,7 +790,7 @@ function AssignmentTabForm({ data, initialUser = null, onClearInitialUser, onCon
                   <select
                     value={form.tipo}
                     onChange={(e) => setForm({ ...form, tipo: e.target.value, sede: '' })}
-                    disabled={user?.rol !== 'COORDINADOR'}
+                    disabled
                   >
                     <option value="albergue">Albergue</option>
                     <option value="acopio">Centro de acopio</option>
@@ -961,21 +961,25 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
     }
   }
 
-  const tabs = [
-    isSuperAdmin && {
-      id: 'solicitudes',
-      label: 'Solicitudes pendientes',
-      icon: Bell,
-      badge: pending.length ? formatInteger(pending.length) : undefined,
-      badgeTone: pending.length ? 'danger' : ''
-    },
-    isSuperAdmin && { id: 'organizaciones', label: 'Organizaciones', icon: Building2 },
-    { id: 'usuarios', label: 'Usuarios', icon: UserPlus },
-    { id: 'asignaciones', label: 'Asignar personal', icon: UserCheck },
-    { id: 'emergencias', label: 'Emergencias', icon: AlertTriangle },
-    { id: 'albergues', label: 'Albergues', icon: Home },
-    { id: 'acopios', label: 'Centros de acopio', icon: Warehouse }
-  ];
+  // Super admin: organizaciones (con solicitudes), emergencias y usuarios.
+  // Admin de organización: su personal (crear y asignar sede) y sus sedes (albergues y acopios).
+  const tabs = isSuperAdmin
+    ? [
+        {
+          id: 'solicitudes',
+          sections: ['solicitudes', 'organizaciones'],
+          label: 'Organizaciones',
+          icon: Building2,
+          badge: pending.length ? formatInteger(pending.length) : undefined,
+          badgeTone: pending.length ? 'danger' : ''
+        },
+        { id: 'emergencias', label: 'Emergencias', icon: AlertTriangle },
+        { id: 'usuarios', label: 'Usuarios', icon: UserPlus }
+      ]
+    : [
+        { id: 'usuarios', sections: ['usuarios', 'asignaciones'], label: 'Personal', icon: UserCheck },
+        { id: 'albergues', sections: ['albergues', 'acopios'], label: 'Sedes', icon: Home }
+      ];
 
   const renderModalActions = () => {
     if (!confirmModal?.created) return null;
@@ -1003,7 +1007,7 @@ export default function AdminView({ user, onRefresh, onPendingChange }) {
     if (c.entity === 'usuarios') {
       return (
         <>
-          {!['SUPER_ADMIN', 'ADMIN', 'ADMIN_ORG'].includes(c.rol) && (
+          {!isSuperAdmin && !['SUPER_ADMIN', 'ADMIN_ORG'].includes(c.rol) && (
             <button
               type="button"
               className="btn btn-primary"

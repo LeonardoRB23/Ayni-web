@@ -240,48 +240,48 @@ export default function LogisticaMacroView({ maestros, user, onGlobalRefresh }) 
 
   const inTransitCount = guias.filter((g) => g.estado === 'EN_TRANSITO').length;
 
-  const tabs = [
-    (access.logistics || access.directShelterDonation) && {
-      id: 'donaciones',
-      label: access.logistics ? 'Donaciones' : 'Recepción directa en albergue',
-      icon: PackagePlus,
-      badge: recent.length ? formatInteger(recent.length) : undefined
-    },
-    access.logistics && {
-      id: 'despacho',
-      label: 'Despachar ayuda',
-      icon: Truck
-    },
-    access.logistics && {
-      id: 'necesidades',
-      label: 'Necesidades prioritarias',
-      icon: Flame,
-      badge: needs.length ? formatInteger(needs.length) : undefined,
-      badgeTone: needs.some((n) => n.nivel_semaforo === 'ROJO')
-        ? 'danger'
-        : needs.length
-        ? 'warning'
-        : ''
-    },
-    {
-      id: 'guias',
-      label: 'Envíos y recepción',
-      icon: PackageCheck,
-      badge: inTransitCount ? formatInteger(inTransitCount) : undefined,
-      badgeTone: inTransitCount ? 'warning' : ''
-    },
-    {
-      id: 'alertas',
-      label: 'Alertas de vencimiento',
-      icon: Clock,
-      badge: alertasFefo.length ? formatInteger(alertasFefo.length) : undefined,
-      badgeTone: alertasFefo.some((a) => a.nivel_alerta_fefo === 'VENCIDO')
-        ? 'danger'
-        : alertasFefo.length
-        ? 'warning'
-        : ''
-    }
-  ];
+  const needsTone = needs.some((n) => n.nivel_semaforo === 'ROJO') ? 'danger' : needs.length ? 'warning' : '';
+  const alertsTone = alertasFefo.some((a) => a.nivel_alerta_fefo === 'VENCIDO')
+    ? 'danger'
+    : alertasFefo.length
+    ? 'warning'
+    : '';
+
+  // Gestor de acopio: recibir donaciones, despachar (viendo qué falta) y seguir sus envíos.
+  // Jefe de albergue: una sola página para recibir guías y donaciones directas.
+  const tabs = access.logistics
+    ? [
+        {
+          id: 'donaciones',
+          label: 'Recibir donaciones',
+          icon: PackagePlus,
+          badge: recent.length ? formatInteger(recent.length) : undefined
+        },
+        {
+          id: 'despacho',
+          sections: ['necesidades', 'despacho'],
+          label: 'Despachar ayuda',
+          icon: Truck,
+          badge: needs.length ? formatInteger(needs.length) : undefined,
+          badgeTone: needsTone
+        },
+        {
+          id: 'guias',
+          sections: ['guias', 'alertas'],
+          label: 'Envíos y vencimientos',
+          icon: PackageCheck,
+          badge: inTransitCount || alertasFefo.length ? formatInteger(inTransitCount + alertasFefo.length) : undefined,
+          badgeTone: alertsTone === 'danger' ? 'danger' : inTransitCount || alertasFefo.length ? 'warning' : ''
+        }
+      ]
+    : [
+        {
+          id: 'guias',
+          sections: access.directShelterDonation ? ['guias', 'donaciones'] : ['guias'],
+          label: 'Recibir envíos',
+          icon: PackageCheck
+        }
+      ];
 
   const feedbackBanner = feedback && (
     <div

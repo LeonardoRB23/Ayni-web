@@ -7,7 +7,7 @@ const { requireAuthStrict } = require('../middleware/auth');
 const { nextCode } = require('../middleware/operations');
 router.use(requireAuthStrict);
 router.use((req, res, next) => {
-  if (req.path === '/auditoria-forense' && !['SUPER_ADMIN', 'ADMIN'].includes(req.user.rol)) {
+  if (req.path === '/auditoria-forense' && req.user.rol !== 'SUPER_ADMIN') {
     return res.status(403).json({ ok: false, error: { title: 'Acceso restringido', message: 'Su perfil no tiene acceso a auditoría.' } });
   }
   next();

@@ -679,30 +679,30 @@ input[readonly] { background: #f2ede7; color: var(--text-secondary); cursor: def
 .catalog-select .catalog__indicator-separator{background-color:#e7ddd5}
 .catalog-select .catalog__dropdown-indicator{color:#75695f;padding:6px 8px}
 
-/* Non-scrollable desktop module workspace with internal tabs */
+/* La página hace scroll normal en cualquier pantalla; el menú lateral y la barra superior quedan fijos.
+   Las tablas largas conservan su propio scroll para no alargar demasiado la página. */
 @media (min-width: 701px) {
-  .app-shell {
-    height: 100vh;
-    overflow: hidden;
-  }
-  .app-shell .main-area {
-    height: 100vh;
-    overflow: hidden;
-  }
   .app-shell .topbar {
-    position: static;
     flex-shrink: 0;
     padding: 0.7rem 1.5rem;
   }
   .app-shell .content-container {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    padding: 0.9rem 1.5rem 1.1rem;
+    padding: 0.9rem 1.5rem 2rem;
     max-width: none;
   }
+}
+.app-shell .module-workspace,
+.app-shell .module-panel,
+.app-shell .panel-card {
+  overflow: visible;
+}
+.app-shell .panel-card > .table-wrap,
+.app-shell .panel-scroll {
+  max-height: 70vh;
+}
+.app-shell .module-panel .ops-map-frame,
+.app-shell .module-panel .ops-canvas {
+  height: clamp(320px, 55vh, 620px);
 }
 
 .module-workspace {

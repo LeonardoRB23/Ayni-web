@@ -3,11 +3,14 @@ const { query } = require('../config/db');
 const legacyRoles = {
   PROMOTOR: 'EMPADRONADOR',
   ALMACENERO: 'GESTOR_ACOPIO',
-  ENCARGADO: 'JEFE_ALBERGUE'
+  ENCARGADO: 'JEFE_ALBERGUE',
+  // Roles fusionados al pasar de 7 a 5 roles
+  ADMIN: 'SUPER_ADMIN',
+  COORDINADOR: 'ADMIN_ORG'
 };
 
 const normalizeRole = (role) => legacyRoles[role] || role;
-const isSuperAdmin = (role) => ['SUPER_ADMIN', 'ADMIN'].includes(normalizeRole(role));
+const isSuperAdmin = (role) => normalizeRole(role) === 'SUPER_ADMIN';
 const isOrgAdmin = (role) => normalizeRole(role) === 'ADMIN_ORG';
 const isAnyAdmin = (role) => isSuperAdmin(role) || isOrgAdmin(role);
 

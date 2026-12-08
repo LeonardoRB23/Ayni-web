@@ -6,20 +6,17 @@ const { allowRoles, orgFilter, deny } = require('../middleware/scope');
 const { searchAddress } = require('../services/geocoding');
 
 const router = express.Router();
-router.use(requireAuthStrict, allowRoles('SUPER_ADMIN', 'ADMIN', 'ADMIN_ORG'));
+router.use(requireAuthStrict, allowRoles('SUPER_ADMIN', 'ADMIN_ORG'));
 
 const allRoles = [
   'SUPER_ADMIN',
   'ADMIN_ORG',
-  'ADMIN',
-  'COORDINADOR',
   'EMPADRONADOR',
   'GESTOR_ACOPIO',
   'JEFE_ALBERGUE'
 ];
 const orgAdminRoles = [
   'ADMIN_ORG',
-  'COORDINADOR',
   'EMPADRONADOR',
   'GESTOR_ACOPIO',
   'JEFE_ALBERGUE'
@@ -122,9 +119,9 @@ router.get('/buscar-direccion', async (req, res, next) => {
 });
 
 // =============================================================================
-// BANDEJA DE SOLICITUDES PENDIENTES (EXCLUSIVO SUPER_ADMIN / ADMIN)
+// BANDEJA DE SOLICITUDES PENDIENTES (EXCLUSIVO SUPER_ADMIN)
 // =============================================================================
-router.get('/solicitudes-pendientes/count', allowRoles('SUPER_ADMIN', 'ADMIN'), async (_req, res, next) => {
+router.get('/solicitudes-pendientes/count', allowRoles('SUPER_ADMIN'), async (_req, res, next) => {
   try {
     const result = await query(
       'SELECT COUNT(*) AS total FROM organizacion WHERE activo = 0 AND eliminado = 0'
@@ -135,7 +132,7 @@ router.get('/solicitudes-pendientes/count', allowRoles('SUPER_ADMIN', 'ADMIN'), 
   }
 });
 
-router.get('/solicitudes-pendientes', allowRoles('SUPER_ADMIN', 'ADMIN'), async (_req, res, next) => {
+router.get('/solicitudes-pendientes', allowRoles('SUPER_ADMIN'), async (_req, res, next) => {
   try {
     const result = await query(
       `SELECT o.id_organizacion,
@@ -173,7 +170,7 @@ router.get('/solicitudes-pendientes', allowRoles('SUPER_ADMIN', 'ADMIN'), async 
   }
 });
 
-router.post('/solicitudes/:id/aprobar', allowRoles('SUPER_ADMIN', 'ADMIN'), async (req, res, next) => {
+router.post('/solicitudes/:id/aprobar', allowRoles('SUPER_ADMIN'), async (req, res, next) => {
   try {
     const idOrg = number(req.params.id, 'organización', 1);
     const info = await withTransaction(async (conn) => {
@@ -214,7 +211,7 @@ router.post('/solicitudes/:id/aprobar', allowRoles('SUPER_ADMIN', 'ADMIN'), asyn
   }
 });
 
-router.post('/solicitudes/:id/rechazar', allowRoles('SUPER_ADMIN', 'ADMIN'), async (req, res, next) => {
+router.post('/solicitudes/:id/rechazar', allowRoles('SUPER_ADMIN'), async (req, res, next) => {
   try {
     const idOrg = number(req.params.id, 'organización', 1);
     const info = await withTransaction(async (conn) => {
@@ -320,7 +317,7 @@ router.get('/catalogos', async (req, res, next) => {
 // =============================================================================
 // GESTIÓN MULTI-TENANT (ESCRITURA CON AISLAMIENTO POR id_organizacion)
 // =============================================================================
-router.post('/organizaciones', allowRoles('SUPER_ADMIN', 'ADMIN'), async (req, res, next) => {
+router.post('/organizaciones', allowRoles('SUPER_ADMIN'), async (req, res, next) => {
   try {
     const b = req.body;
     const ruc = required(b.ruc, 'RUC', 11);
@@ -499,7 +496,7 @@ router.get('/buscar-operativos', async (req, res, next) => {
           AND u.eliminado = 0
           AND o.activo = 1
           AND o.eliminado = 0
-          AND u.rol IN ('COORDINADOR','EMPADRONADOR','GESTOR_ACOPIO','JEFE_ALBERGUE')
+          AND u.rol IN ('EMPADRONADOR','GESTOR_ACOPIO','JEFE_ALBERGUE')
           AND ${orgFilter(req, 'u.id_organizacion')}
           AND (INSTR(UPPER(u.num_documento), UPPER(:q)) > 0 OR INSTR(UPPER(u.nombres || ' ' || u.apellidos), UPPER(:q)) > 0)
         ORDER BY u.nombres, u.apellidos
@@ -531,7 +528,7 @@ router.post('/asignaciones', async (req, res, next) => {
       const userOrg = Number(userRes.rows[0]?.ID_ORGANIZACION);
       if (
         !role ||
-        ['SUPER_ADMIN', 'ADMIN', 'ADMIN_ORG'].includes(role) ||
+        ['SUPER_ADMIN', 'ADMIN_ORG'].includes(role) ||
         (role === 'GESTOR_ACOPIO' && !depot) ||
         (['JEFE_ALBERGUE', 'EMPADRONADOR'].includes(role) && !shelter)
       ) {
@@ -580,7 +577,7 @@ router.post('/asignaciones', async (req, res, next) => {
             AND NVL(fecha_hasta, DATE '9999-12-31') >= :desde`,
         { id: b.id_usuario, hasta: until, desde: from }
       );
-      if (role !== 'COORDINADOR' && overlap.rows[0].TOTAL) {
+      if (overlap.rows[0].TOTAL) {
         invalid('El operador ya tiene un turno que coincide con estas fechas.');
       }
       const result = await conn.execute(

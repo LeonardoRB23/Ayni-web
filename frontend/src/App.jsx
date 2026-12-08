@@ -347,7 +347,9 @@ export default function App() {
         <main className="content-container">
           {!access.admin && !user.asignaciones?.length && (
             <p role="status" className="alert-banner">
-              No tienes una sede con turno vigente. Solicita tu asignación al administrador de tu organización para operar.
+              Todavía no tienes {user.rol === 'GESTOR_ACOPIO' ? 'un centro de acopio' : 'un albergue'} asignado.
+              Pídele al administrador de tu organización que te asigne uno en Administración → Asignar personal.
+              Mientras tanto solo puedes ver el resumen general.
             </p>
           )}
           {access.admin && activeTab === 'admin' && (

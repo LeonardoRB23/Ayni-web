@@ -36,6 +36,8 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
       ? 'cola'
       : access.register
       ? 'empadronar'
+      : access.merge
+      ? 'campanas'
       : 'familias'
   );
   const [campaigns, setCampaigns] = useState([]);
@@ -371,6 +373,9 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
 
   const pendingFamiliesCount = cola.filter((r) => r.estado_ayuda === 'PENDIENTE').length;
 
+  // Empadronador: registrar y consultar familias.
+  // Jefe de albergue: entregar (cola + entregas del día), olla común y stock.
+  // Admin de organización: campañas de ayuda y unión de familias separadas.
   const tabs = [
     access.register && {
       id: 'empadronar',
@@ -379,7 +384,8 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
     },
     access.distribute && {
       id: 'cola',
-      label: 'Cola y entregas',
+      sections: ['cola', 'entregas'],
+      label: 'Entregar ayuda',
       icon: HeartHandshake,
       badge: pendingFamiliesCount ? formatInteger(pendingFamiliesCount) : undefined,
       badgeTone: pendingFamiliesCount ? 'warning' : ''
@@ -390,19 +396,9 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
       icon: Utensils
     },
     access.distribute && {
-      id: 'entregas',
-      label: 'Entregas de hoy',
-      icon: ClipboardCheck
-    },
-    access.distribute && {
       id: 'suministros',
-      label: 'Suministros',
+      label: 'Stock del albergue',
       icon: Boxes
-    },
-    {
-      id: 'familias',
-      label: 'Directorio de familias',
-      icon: Users
     },
     access.merge && {
       id: 'campanas',
@@ -411,9 +407,15 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
     },
     access.merge && {
       id: 'reunificacion',
-      label: 'Reunificación',
+      sections: ['reunificacion', 'familias'],
+      label: 'Familias',
       icon: GitMerge,
       badge: reunificaciones.length ? formatInteger(reunificaciones.length) : undefined
+    },
+    access.register && {
+      id: 'familias',
+      label: 'Familias registradas',
+      icon: Users
     }
   ];
 

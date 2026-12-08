@@ -46,7 +46,7 @@ async function authorizeOperation(req, res, next) {
       if (!global && albergues.length === 1 && !req.body.id_albergue) req.body.id_albergue = albergues[0];
       allowed ||= (orgAdmin || role === 'EMPADRONADOR') && albergues.includes(Number(req.body.id_albergue));
     } else if (path === '/damnificados/fusionar-familias') {
-      allowed ||= orgAdmin || role === 'COORDINADOR';
+      allowed ||= orgAdmin;
       const families = await query(
         `SELECT id_familia, estado_familia FROM familia WHERE id_familia IN (:origin,:destination) AND ${familyFilter(req)}`,
         {

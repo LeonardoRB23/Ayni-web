@@ -5,7 +5,7 @@ const {allowRoles,shelterFilter,depotFilter,familyFilter,deny}=require('../middl
 const {availableInventory}=require('../middleware/inventory');
 const router=express.Router();
 router.use(requireAuthStrict);
-router.get('/inventario/:tipo/:id',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','JEFE_ALBERGUE','GESTOR_ACOPIO'),async(req,res,next)=>{
+router.get('/inventario/:tipo/:id',allowRoles('SUPER_ADMIN','ADMIN_ORG','JEFE_ALBERGUE','GESTOR_ACOPIO'),async(req,res,next)=>{
   try {
     const {tipo}=req.params,id=Number(req.params.id);
     if(!['albergue','acopio'].includes(tipo)||!Number.isSafeInteger(id)||id<1)return deny(res);
@@ -14,7 +14,7 @@ router.get('/inventario/:tipo/:id',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG',
     res.set('Cache-Control','no-store');res.json({ok:true,data:await availableInventory(tipo,id)});
   }catch(error){next(error);}
 });
-router.get('/resumen-acopio',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','GESTOR_ACOPIO'),async(req,res,next)=>{
+router.get('/resumen-acopio',allowRoles('SUPER_ADMIN','ADMIN_ORG','GESTOR_ACOPIO'),async(req,res,next)=>{
   try {
     const sites=await query(`SELECT id_acopio,nombre,capacidad_m3,capacidad_max_kg,peso_actual_kg,volumen_actual_m3 FROM punto_acopio WHERE ${depotFilter(req)}`);
     const counts=await query(`SELECT (SELECT COUNT(*) FROM donacion WHERE ${depotFilter(req)} AND estado='RECIBIDA') AS donaciones,
@@ -24,7 +24,7 @@ router.get('/resumen-acopio',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','GESTO
     res.json({ok:true,sedes:inventory,kpis:counts.rows[0]});
   }catch(error){next(error);}
 });
-router.get('/familias',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR','EMPADRONADOR','JEFE_ALBERGUE'),async(req,res,next)=>{
+router.get('/familias',allowRoles('SUPER_ADMIN','ADMIN_ORG','EMPADRONADOR','JEFE_ALBERGUE'),async(req,res,next)=>{
   try {
     const q=String(req.query.q||'').trim();
     const result=await query(`SELECT f.id_familia,f.codigo_familia,f.estado_familia,f.puntaje_vulnerabilidad,
@@ -39,7 +39,7 @@ router.get('/familias',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR
     res.json({ok:true,data:result.rows});
   } catch(error){next(error);}
 });
-router.post('/semaforos/:id',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR'),async(req,res,next)=>{
+router.post('/semaforos/:id',allowRoles('SUPER_ADMIN','ADMIN_ORG'),async(req,res,next)=>{
   try {
     if(!['ROJO','NARANJA'].includes(req.body.nivel)) return res.status(400).json({ok:false,error:{title:'Nivel inválido',message:'Seleccione rojo o naranja.'}});
     const changed=await withTransaction(async conn=>{
@@ -51,7 +51,7 @@ router.post('/semaforos/:id',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORD
     res.json({ok:true,message:'Alerta manual actualizada.'});
   } catch(error){next(error);}
 });
-router.get('/entregas-hoy',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','JEFE_ALBERGUE'),async(req,res,next)=>{
+router.get('/entregas-hoy',allowRoles('SUPER_ADMIN','ADMIN_ORG','JEFE_ALBERGUE'),async(req,res,next)=>{
   try {
     const result=await query(`SELECT e.id_entrega,f.codigo_familia,e.tipo_entrega,e.fecha_entrega,e.estado
       FROM entrega e JOIN familia f ON f.id_familia=e.id_familia
@@ -65,7 +65,7 @@ const {special,invalid}=require('../services/cycles');
 function emergencyScope(req,column='id_emergencia'){
  return req.scope.global?'1=1':`${column} IN (SELECT id_emergencia FROM albergue WHERE ${shelterFilter(req)})`;
 }
-router.get('/campanas',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR','JEFE_ALBERGUE'),async(req,res,next)=>{
+router.get('/campanas',allowRoles('SUPER_ADMIN','ADMIN_ORG','JEFE_ALBERGUE'),async(req,res,next)=>{
  try {
   const r=await query(`SELECT c.id_ciclo,c.id_emergencia,c.nombre,c.tipo_ayuda,c.estado,TO_CHAR(c.dia_operativo,'YYYY-MM-DD') AS dia_operativo,e.nombre AS emergencia
    FROM ciclo_ayuda c JOIN emergencia e ON e.id_emergencia=c.id_emergencia
@@ -75,7 +75,7 @@ router.get('/campanas',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR
   res.json({ok:true,data:r.rows,hoy:date.rows[0].hoy});
  }catch(e){next(e);}
 });
-router.post('/campanas',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR'),async(req,res,next)=>{
+router.post('/campanas',allowRoles('SUPER_ADMIN','ADMIN_ORG'),async(req,res,next)=>{
  try {
   const b=req.body;if(!special.includes(b.tipo_ayuda)||typeof b.nombre!=='string'||!b.nombre.trim()||b.nombre.trim().length>150)invalid('Indica el nombre y el tipo de campaña.');
   const allowed=await query(`SELECT id_emergencia FROM emergencia WHERE id_emergencia=:id AND estado<>'CERRADA' AND ${emergencyScope(req)}`,{id:Number(b.id_emergencia)});
@@ -90,7 +90,7 @@ router.post('/campanas',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADO
   });res.status(201).json({ok:true,id,message:'Campaña abierta.'});
  }catch(e){next(e);}
 });
-router.post('/campanas/:id/cerrar',allowRoles('SUPER_ADMIN','ADMIN','ADMIN_ORG','COORDINADOR'),async(req,res,next)=>{
+router.post('/campanas/:id/cerrar',allowRoles('SUPER_ADMIN','ADMIN_ORG'),async(req,res,next)=>{
  try {
   const n=await withTransaction(async conn=>(await conn.execute(`UPDATE ciclo_ayuda SET estado='CERRADO',updated_at=SYSTIMESTAMP
     WHERE id_ciclo=:id AND estado='ABIERTO' AND tipo_ayuda IN ('KIT_ABRIGO','KIT_HIGIENE','KIT_SALUD') AND ${emergencyScope(req)}`,{id:Number(req.params.id)})).rowsAffected);
