@@ -36,8 +36,10 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
       ? 'cola'
       : access.register
       ? 'empadronar'
-      : access.merge
+      : access.campaigns
       ? 'campanas'
+      : access.merge
+      ? 'reunificacion'
       : 'familias'
   );
   const [campaigns, setCampaigns] = useState([]);
@@ -45,7 +47,7 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
   const [campaignError, setCampaignError] = useState('');
 
   async function loadCampaigns() {
-    if (!access.distribute && !access.merge) return;
+    if (!access.distribute && !access.campaigns) return;
     try {
       const r = await api.get('/operaciones/campanas');
       setCampaigns(r.data);
@@ -64,7 +66,8 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
   const [deliveryOpen, setDeliveryOpen] = useState(0);
   const [deliveryClose, setDeliveryClose] = useState(0);
   const [mergeClose, setMergeClose] = useState(0);
-  const [albergueSel, setAlbergueSel] = useState(maestros?.albergues?.[0]?.id_albergue || 1);
+  const [familyRevision, setFamilyRevision] = useState(0);
+  const [albergueSel, setAlbergueSel] = useState(maestros?.albergues?.[0]?.id_albergue || '');
   const [cola, setCola] = useState([]);
   const [loadingCola, setLoadingCola] = useState(true);
   const [reunificaciones, setReunificaciones] = useState([]);
@@ -126,6 +129,12 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
     ) {
       setEmpForm((prev) => ({ ...prev, id_albergue: shelters[0].id_albergue }));
     }
+    if (
+      shelters.length > 0 &&
+      !shelters.some((a) => Number(a.id_albergue) === Number(albergueSel))
+    ) {
+      setAlbergueSel(shelters[0].id_albergue);
+    }
   }, [maestros?.albergues]);
   const [integrantesEmp, setIntegrantesEmp] = useState([blankMember(true)]);
 
@@ -139,7 +148,9 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
     setLoadingCola(true);
     try {
       const [resCola, resReun] = await Promise.all([
-        api.get(`/views/cola-prioridad?id_albergue=${albergueSel}`),
+        albergueSel
+          ? api.get(`/views/cola-prioridad?id_albergue=${albergueSel}`)
+          : Promise.resolve({ data: [] }),
         access.merge ? api.get('/views/padron-reunificacion') : Promise.resolve({ data: [] })
       ]);
       const rows = resCola.data || [];
@@ -338,8 +349,9 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
         telefono: '',
         numero_carpa: ''
       });
+      setFamilyRevision((v) => v + 1);
       await cargarColaYReunificaciones();
-      if (onGlobalRefresh) onGlobalRefresh();
+      if (onGlobalRefresh) await onGlobalRefresh();
     } catch (err) {
       setFeedback({
         type: 'error',
@@ -365,6 +377,9 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
       });
       setMergeClose((v) => v + 1);
       setFusForm({ id_familia_origen: 0, id_familia_destino: 0, motivo: '' });
+      setFamilyRevision((v) => v + 1);
+      await cargarColaYReunificaciones();
+      if (onGlobalRefresh) await onGlobalRefresh();
       setConfirmModal({
         title: 'Reunificación familiar confirmada',
         detail: `Fusión #${formatInteger(res.id_fusion)}`,
@@ -374,8 +389,6 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
           { label: 'Motivo', value: motivo }
         ]
       });
-      await cargarColaYReunificaciones();
-      if (onGlobalRefresh) onGlobalRefresh();
     } catch (err) {
       setFeedback({
         type: 'error',
@@ -418,7 +431,7 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
       label: 'Stock del albergue',
       icon: Boxes
     },
-    access.merge && {
+    access.campaigns && {
       id: 'campanas',
       label: 'Campañas',
       icon: Megaphone
@@ -1010,7 +1023,7 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
             );
           }
 
-          if (current === 'campanas' && access.merge) {
+          if (current === 'campanas' && access.campaigns) {
             return <Campaigns data={campaigns} maestros={maestros} onChange={loadCampaigns} />;
           }
 
@@ -1029,69 +1042,88 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
                     </div>
                   </div>
 
-                  <OperationModal
-                    onOpen={() => setFeedback(null)}
-                    closeSignal={mergeClose}
-                    title="Reunificar familias"
-                    feedback={feedback}
-                    busy={loading}
-                  >
-                    <form onSubmit={handleFusionarFamilias}>
-                      <div className="form-section">
-                        <div className="form-section-title">
-                          <span className="form-step-badge">1</span>
-                          <span>Seleccionar registros a unir</span>
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => {
+                        setFamilyRevision((v) => v + 1);
+                        cargarColaYReunificaciones();
+                      }}
+                      disabled={loadingCola}
+                    >
+                      <RefreshCw size={15} /> Actualizar
+                    </button>
+                    <OperationModal
+                      onOpen={() => setFeedback(null)}
+                      closeSignal={mergeClose}
+                      title="Reunificar familias"
+                      feedback={feedback}
+                      busy={loading}
+                    >
+                      <form onSubmit={handleFusionarFamilias}>
+                        <div className="form-section">
+                          <div className="form-section-title">
+                            <span className="form-step-badge">1</span>
+                            <span>Seleccionar registros a unir</span>
+                          </div>
+                          <div className="form-grid" style={{ marginBottom: 0 }}>
+                            <div className="form-group">
+                              <FamilySearch
+                                key={`orig-${familyRevision}`}
+                                label="Registro provisional (origen)"
+                                state="PROVISIONAL"
+                                onSelect={(id) => setFusForm({ ...fusForm, id_familia_origen: id })}
+                              />
+                            </div>
+
+                            <div className="form-group">
+                              <FamilySearch
+                                key={`dest-${familyRevision}`}
+                                label="Familia consolidada (destino)"
+                                state="CONSOLIDADA"
+                                onSelect={(id) => setFusForm({ ...fusForm, id_familia_destino: id })}
+                              />
+                            </div>
+                          </div>
                         </div>
-                        <div className="form-grid" style={{ marginBottom: 0 }}>
-                          <div className="form-group">
-                            <FamilySearch
-                              label="Registro provisional (origen)"
-                              state="PROVISIONAL"
-                              onSelect={(id) => setFusForm({ ...fusForm, id_familia_origen: id })}
+
+                        <div className="form-section">
+                          <div className="form-section-title">
+                            <span className="form-step-badge">2</span>
+                            <span>Sustento de reunificación</span>
+                          </div>
+                          <div className="form-group" style={{ marginBottom: 0 }}>
+                            <label className="field-label-row">¿Por qué se unen estos registros?</label>
+                            <input
+                              type="text"
+                              placeholder="Ej. Reunificación de núcleo familiar separado durante evacuación…"
+                              value={fusForm.motivo}
+                              onChange={(e) => setFusForm({ ...fusForm, motivo: e.target.value })}
+                              required
                             />
                           </div>
-
-                          <div className="form-group">
-                            <FamilySearch
-                              label="Familia consolidada (destino)"
-                              state="CONSOLIDADA"
-                              onSelect={(id) => setFusForm({ ...fusForm, id_familia_destino: id })}
-                            />
-                          </div>
                         </div>
-                      </div>
 
-                      <div className="form-section">
-                        <div className="form-section-title">
-                          <span className="form-step-badge">2</span>
-                          <span>Sustento de reunificación</span>
+                        <div className="form-footer-actions">
+                          <button type="submit" className="btn btn-primary" disabled={loading}>
+                            <GitMerge size={16} />
+                            {loading ? 'Reunificando…' : 'Confirmar reunificación'}
+                          </button>
                         </div>
-                        <div className="form-group" style={{ marginBottom: 0 }}>
-                          <label className="field-label-row">¿Por qué se unen estos registros?</label>
-                          <input
-                            type="text"
-                            placeholder="Ej. Reunificación de núcleo familiar separado durante evacuación…"
-                            value={fusForm.motivo}
-                            onChange={(e) => setFusForm({ ...fusForm, motivo: e.target.value })}
-                            required
-                          />
-                        </div>
-                      </div>
-
-                      <div className="form-footer-actions">
-                        <button type="submit" className="btn btn-primary" disabled={loading}>
-                          <GitMerge size={16} />
-                          {loading ? 'Reunificando…' : 'Confirmar reunificación'}
-                        </button>
-                      </div>
-                    </form>
-                  </OperationModal>
+                      </form>
+                    </OperationModal>
+                  </div>
                 </div>
 
                 {feedbackBanner}
 
                 {loadingCola ? (
                   <TableSkeleton rows={5} cols={4} />
+                ) : !reunificaciones.length ? (
+                  <div className="inline-note" style={{ textAlign: 'center', padding: '1.25rem' }}>
+                    Aún no hay reunificaciones familiares registradas en esta sede.
+                  </div>
                 ) : (
                   <div className="table-wrap">
                     <table>
@@ -1137,7 +1169,7 @@ export default function AtencionHumanitariaView({ maestros, user, onGlobalRefres
             );
           }
 
-          return <FamilyDirectory />;
+          return <FamilyDirectory key={familyRevision} />;
         }}
       </ModuleTabs>
 

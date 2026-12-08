@@ -19,7 +19,8 @@ export function permissions(user) {
     distribute: shelter,
     directShelterDonation: shelter,
     register: user?.rol === 'EMPADRONADOR',
-    merge: orgAdmin,
+    campaigns: orgAdmin,
+    merge: orgAdmin || shelter,
     monitor: admin,
     audit: superAdmin
   };

@@ -8,7 +8,7 @@ router.use(requireAuthStrict);
 router.use((req, res, next) => {
   if (
     (req.path === '/padron-reunificacion' &&
-      !['SUPER_ADMIN', 'ADMIN_ORG'].includes(req.user.rol)) ||
+      !['SUPER_ADMIN', 'ADMIN_ORG', 'JEFE_ALBERGUE'].includes(req.user.rol)) ||
     (req.path === '/kardex-auditable' && req.user.rol !== 'SUPER_ADMIN')
   ) {
     return res.status(403).json({
