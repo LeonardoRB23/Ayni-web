@@ -63,820 +63,492 @@
       <path class="fk-hit" d="M 500.0 3977.0 L 636.0 3977.0 Q 645.0 3977.0 645.0 3968.0 L 645.0 3588.0 Q 645.0 3579.0 636.0 3579.0 L 500.0 3579.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 3977.0 L 636.0 3977.0 Q 645.0 3977.0 645.0 3968.0 L 645.0 3588.0 Q 645.0 3579.0 636.0 3579.0 L 500.0 3579.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 3977.0 L 500.0 3972.0 M 512.0 3977.0 L 500.0 3982.0" /><path class="cf-mark" d="M 508.0 3573.5 L 508.0 3584.5" /></g>
-      <g class="fk-label" transform="translate(645.0, 3778.0)">
-        <rect x="-164.8" y="-10" width="329.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_CICLO, ID_EMERGENCIA → ID_CICLO, ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_1" data-from="FAMILIA" data-to="FUSION_FAMILIA" data-name="FK_FAM_FUS_PAR" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2940.0 1483.0 L 3076.0 1483.0 Q 3085.0 1483.0 3085.0 1492.0 L 3085.0 1766.0 Q 3085.0 1775.0 3076.0 1775.0 L 2940.0 1775.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2940.0 1483.0 L 3076.0 1483.0 Q 3085.0 1483.0 3085.0 1492.0 L 3085.0 1766.0 Q 3085.0 1775.0 3076.0 1775.0 L 2940.0 1775.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2952.0 1483.0 L 2940.0 1478.0 M 2952.0 1483.0 L 2940.0 1488.0" /><path class="cf-mark" d="M 2948.0 1769.5 L 2948.0 1780.5" /></g>
-      <g class="fk-label" transform="translate(3085.0, 1629.0)">
-        <rect x="-232.0" y="-10" width="464.0" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_DESTINO, ID_FAMILIA → ID_FAMILIA_DESTINO, ID_FAMILIA_ORIGEN</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_2" data-from="FUSION_FAMILIA" data-to="FAMILIA" data-name="FK_FUS_DEST" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2940.0 1780.0 L 3089.0 1780.0 Q 3098.0 1780.0 3098.0 1771.0 L 3098.0 1338.0 Q 3098.0 1329.0 3089.0 1329.0 L 2940.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2940.0 1780.0 L 3089.0 1780.0 Q 3098.0 1780.0 3098.0 1771.0 L 3098.0 1338.0 Q 3098.0 1329.0 3089.0 1329.0 L 2940.0 1329.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2952.0 1780.0 L 2940.0 1775.0 M 2952.0 1780.0 L 2940.0 1785.0" /><path class="cf-mark" d="M 2948.0 1323.5 L 2948.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(3098.0, 1554.5)">
-        <rect x="-107.2" y="-10" width="214.4" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_DESTINO → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_3" data-from="FUSION_FAMILIA" data-to="FAMILIA" data-name="FK_FUS_ORIG" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2940.0 1753.0 L 3063.0 1753.0 Q 3072.0 1753.0 3072.0 1744.0 L 3072.0 1343.0 Q 3072.0 1334.0 3063.0 1334.0 L 2940.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2940.0 1753.0 L 3063.0 1753.0 Q 3072.0 1753.0 3072.0 1744.0 L 3072.0 1343.0 Q 3072.0 1334.0 3063.0 1334.0 L 2940.0 1334.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2952.0 1753.0 L 2940.0 1748.0 M 2952.0 1753.0 L 2940.0 1758.0" /><path class="cf-mark" d="M 2948.0 1328.5 L 2948.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(3072.0, 1543.5)">
-        <rect x="-104.0" y="-10" width="208.0" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_ORIGEN → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_4" data-from="FUSION_FAMILIA" data-to="FAMILIA" data-name="FK_FUS_ORIG_DEST" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2940.0 1758.0 L 3102.0 1758.0 Q 3111.0 1758.0 3111.0 1749.0 L 3111.0 1333.0 Q 3111.0 1324.0 3102.0 1324.0 L 2940.0 1324.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2940.0 1758.0 L 3102.0 1758.0 Q 3111.0 1758.0 3111.0 1749.0 L 3111.0 1333.0 Q 3111.0 1324.0 3102.0 1324.0 L 2940.0 1324.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2952.0 1758.0 L 2940.0 1753.0 M 2952.0 1758.0 L 2940.0 1763.0" /><path class="cf-mark" d="M 2948.0 1318.5 L 2948.0 1329.5" /></g>
-      <g class="fk-label" transform="translate(3111.0, 1541.0)">
-        <rect x="-232.0" y="-10" width="464.0" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_ORIGEN, ID_FAMILIA_DESTINO → ID_FAMILIA, ID_FAMILIA_DESTINO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_5" data-from="INTEGRANTE_FAMILIA_HIST" data-to="EMPADRONAMIENTO" data-name="FK_IFH_EMP_ANT_FAM" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1797.0 L 2466.0 1797.0 Q 2475.0 1797.0 2475.0 1788.0 L 2475.0 1360.0 Q 2475.0 1351.0 2466.0 1351.0 L 2330.0 1351.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1797.0 L 2466.0 1797.0 Q 2475.0 1797.0 2475.0 1788.0 L 2475.0 1360.0 Q 2475.0 1351.0 2466.0 1351.0 L 2330.0 1351.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1797.0 L 2330.0 1792.0 M 2342.0 1797.0 L 2330.0 1802.0" /><path class="cf-mark" d="M 2338.0 1345.5 L 2338.0 1356.5" /></g>
-      <g class="fk-label" transform="translate(2475.0, 1574.0)">
-        <rect x="-203.2" y="-10" width="406.4" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_ANT, ID_EMPAD_ANT → ID_FAMILIA, ID_EMPADRONAMIENTO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_6" data-from="INTEGRANTE_FAMILIA_HIST" data-to="EMPADRONAMIENTO" data-name="FK_IFH_EMP_NUE_FAM" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1819.0 L 2479.0 1819.0 Q 2488.0 1819.0 2488.0 1810.0 L 2488.0 1365.0 Q 2488.0 1356.0 2479.0 1356.0 L 2330.0 1356.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1819.0 L 2479.0 1819.0 Q 2488.0 1819.0 2488.0 1810.0 L 2488.0 1365.0 Q 2488.0 1356.0 2479.0 1356.0 L 2330.0 1356.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1819.0 L 2330.0 1814.0 M 2342.0 1819.0 L 2330.0 1824.0" /><path class="cf-mark" d="M 2338.0 1350.5 L 2338.0 1361.5" /></g>
-      <g class="fk-label" transform="translate(2488.0, 1587.5)">
-        <rect x="-203.2" y="-10" width="406.4" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_NUE, ID_EMPAD_NUE → ID_FAMILIA, ID_EMPADRONAMIENTO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_7" data-from="PROVINCIA" data-to="DEPARTAMENTO" data-name="FK_PROV_DEP" style="--edge-color:#0f766e">
       <path class="fk-hit" d="M 500.0 411.0 L 649.0 411.0 Q 658.0 411.0 658.0 402.0 L 658.0 148.0 Q 658.0 139.0 649.0 139.0 L 500.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 411.0 L 649.0 411.0 Q 658.0 411.0 658.0 402.0 L 658.0 148.0 Q 658.0 139.0 649.0 139.0 L 500.0 139.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#0f766e" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 411.0 L 500.0 406.0 M 512.0 411.0 L 500.0 416.0" /><path class="cf-mark" d="M 508.0 133.5 L 508.0 144.5" /></g>
-      <g class="fk-label" transform="translate(658.0, 275.0)">
-        <rect x="-120.0" y="-10" width="240.0" height="20" rx="6" fill="#1e293b" stroke="#0f766e" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">COD_DEPARTAMENTO → COD_DEPARTAMENTO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_8" data-from="ALBERGUE" data-to="ORGANIZACION" data-name="FK_ALB_ORG" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 1400.0 1373.0 L 1264.0 1373.0 Q 1255.0 1373.0 1255.0 1364.0 L 1255.0 1081.0 Q 1255.0 1075.0 1261.0 1075.0 L 1261.0 1075.0 Q 1267.0 1075.0 1267.0 1069.0 L 1267.0 148.0 Q 1267.0 139.0 1276.0 139.0 L 1400.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 1373.0 L 1264.0 1373.0 Q 1255.0 1373.0 1255.0 1364.0 L 1255.0 1081.0 Q 1255.0 1075.0 1261.0 1075.0 L 1261.0 1075.0 Q 1267.0 1075.0 1267.0 1069.0 L 1267.0 148.0 Q 1267.0 139.0 1276.0 139.0 L 1400.0 139.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 1373.0 L 1400.0 1368.0 M 1388.0 1373.0 L 1400.0 1378.0" /><path class="cf-mark" d="M 1392.0 133.5 L 1392.0 144.5" /></g>
-      <g class="fk-label" transform="translate(1261.0, 1075.0)">
-        <rect x="-113.6" y="-10" width="227.2" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ORGANIZACION → ID_ORGANIZACION</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_9" data-from="ASIGNACION_ALBERGUE" data-to="ALBERGUE" data-name="FK_ASIG_ALB" style="--edge-color:#047857">
       <path class="fk-hit" d="M 1400.0 2595.0 L 1252.0 2595.0 Q 1243.0 2595.0 1243.0 2586.0 L 1243.0 2284.0 Q 1243.0 2275.0 1252.0 2275.0 L 1270.0 2275.0 Q 1279.0 2275.0 1279.0 2266.0 L 1279.0 1338.0 Q 1279.0 1329.0 1288.0 1329.0 L 1400.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 2595.0 L 1252.0 2595.0 Q 1243.0 2595.0 1243.0 2586.0 L 1243.0 2284.0 Q 1243.0 2275.0 1252.0 2275.0 L 1270.0 2275.0 Q 1279.0 2275.0 1279.0 2266.0 L 1279.0 1338.0 Q 1279.0 1329.0 1288.0 1329.0 L 1400.0 1329.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 2595.0 L 1400.0 2590.0 M 1388.0 2595.0 L 1400.0 2600.0" /><path class="cf-mark" d="M 1392.0 1323.5 L 1392.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(1261.0, 2275.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE → ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_10" data-from="ASIGNACION_OPERADOR" data-to="PUNTO_ACOPIO" data-name="FK_ASIGOP_ACO" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 500.0 1885.0 L 623.0 1885.0 Q 632.0 1885.0 632.0 1876.0 L 632.0 1338.0 Q 632.0 1329.0 641.0 1329.0 L 790.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 1885.0 L 623.0 1885.0 Q 632.0 1885.0 632.0 1876.0 L 632.0 1338.0 Q 632.0 1329.0 641.0 1329.0 L 790.0 1329.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 1885.0 L 500.0 1880.0 M 512.0 1885.0 L 500.0 1890.0" /><path class="cf-mark" d="M 782.0 1323.5 L 782.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(632.0, 1607.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ACOPIO → ID_ACOPIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_11" data-from="BENEFICIO_PERSONA" data-to="ENTREGA" data-name="FK_BEN_ENT_CICLO_FAM" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1400.0 3955.0 L 1238.0 3955.0 Q 1229.0 3955.0 1229.0 3946.0 L 1229.0 3588.0 Q 1229.0 3579.0 1220.0 3579.0 L 1110.0 3579.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 3955.0 L 1238.0 3955.0 Q 1229.0 3955.0 1229.0 3946.0 L 1229.0 3588.0 Q 1229.0 3579.0 1220.0 3579.0 L 1110.0 3579.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 3955.0 L 1400.0 3950.0 M 1388.0 3955.0 L 1400.0 3960.0" /><path class="cf-mark" d="M 1118.0 3573.5 L 1118.0 3584.5" /></g>
-      <g class="fk-label" transform="translate(1229.0, 3767.0)">
-        <rect x="-222.4" y="-10" width="444.8" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ENTREGA, ID_CICLO, ID_FAMILIA → ID_ENTREGA, ID_CICLO, ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_12" data-from="DETALLE_ASIGNACION" data-to="ASIGNACION_ALBERGUE" data-name="FK_DASIG_ASIG_ACO" style="--edge-color:#047857">
       <path class="fk-hit" d="M 2010.0 2551.0 L 1874.0 2551.0 Q 1865.0 2551.0 1865.0 2542.0 L 1865.0 2538.0 Q 1865.0 2529.0 1856.0 2529.0 L 1720.0 2529.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2010.0 2551.0 L 1874.0 2551.0 Q 1865.0 2551.0 1865.0 2542.0 L 1865.0 2538.0 Q 1865.0 2529.0 1856.0 2529.0 L 1720.0 2529.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1998.0 2551.0 L 2010.0 2546.0 M 1998.0 2551.0 L 2010.0 2556.0" /><path class="cf-mark" d="M 1728.0 2523.5 L 1728.0 2534.5" /></g>
-      <g class="fk-label" transform="translate(1865.0, 2540.0)">
-        <rect x="-254.4" y="-10" width="508.8" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ASIGNACION, ID_ACOPIO, ID_ALBERGUE → ID_ASIGNACION, ID_ACOPIO, ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_13" data-from="DETALLE_CONSUMO" data-to="CONSUMO_INTERNO" data-name="FK_DCON_CON_ALB" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 790.0 4065.0 L 680.0 4065.0 Q 671.0 4065.0 671.0 4056.0 L 671.0 3920.0 Q 671.0 3911.0 662.0 3911.0 L 500.0 3911.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 790.0 4065.0 L 680.0 4065.0 Q 671.0 4065.0 671.0 4056.0 L 671.0 3920.0 Q 671.0 3911.0 662.0 3911.0 L 500.0 3911.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 778.0 4065.0 L 790.0 4060.0 M 778.0 4065.0 L 790.0 4070.0" /><path class="cf-mark" d="M 508.0 3905.5 L 508.0 3916.5" /></g>
-      <g class="fk-label" transform="translate(671.0, 3988.0)">
-        <rect x="-164.8" y="-10" width="329.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_CONSUMO, ID_ALBERGUE → ID_CONSUMO, ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_14" data-from="DETALLE_DONACION" data-to="DONACION" data-name="FK_DDON_DNC_ACO" style="--edge-color:#047857">
       <path class="fk-hit" d="M 790.0 2551.0 L 628.0 2551.0 Q 619.0 2551.0 619.0 2542.0 L 619.0 2538.0 Q 619.0 2529.0 610.0 2529.0 L 500.0 2529.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 790.0 2551.0 L 628.0 2551.0 Q 619.0 2551.0 619.0 2542.0 L 619.0 2538.0 Q 619.0 2529.0 610.0 2529.0 L 500.0 2529.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 778.0 2551.0 L 790.0 2546.0 M 778.0 2551.0 L 790.0 2556.0" /><path class="cf-mark" d="M 508.0 2523.5 L 508.0 2534.5" /></g>
-      <g class="fk-label" transform="translate(619.0, 2540.0)">
-        <rect x="-158.4" y="-10" width="316.8" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DONACION, ID_ACOPIO → ID_DONACION, ID_ACOPIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_15" data-from="DETALLE_ENTREGA" data-to="ENTREGA" data-name="FK_DENT_ENT_ALB" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1400.0 3601.0 L 1302.5 3601.0 Q 1294.0 3601.0 1294.0 3592.5 L 1294.0 3592.5 Q 1294.0 3584.0 1285.5 3584.0 L 1110.0 3584.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 3601.0 L 1302.5 3601.0 Q 1294.0 3601.0 1294.0 3592.5 L 1294.0 3592.5 Q 1294.0 3584.0 1285.5 3584.0 L 1110.0 3584.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 3601.0 L 1400.0 3596.0 M 1388.0 3601.0 L 1400.0 3606.0" /><path class="cf-mark" d="M 1118.0 3578.5 L 1118.0 3589.5" /></g>
-      <g class="fk-label" transform="translate(1294.0, 3592.5)">
-        <rect x="-164.8" y="-10" width="329.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ENTREGA, ID_ALBERGUE → ID_ENTREGA, ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_16" data-from="DISTRIBUCION_LOTE" data-to="DETALLE_ASIGNACION" data-name="FK_DL_DASIG_ALB_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2330.0 3645.0 L 2454.0 3645.0 Q 2463.0 3645.0 2463.0 3636.0 L 2463.0 3344.0 Q 2463.0 3335.0 2472.0 3335.0 L 2490.0 3335.0 Q 2499.0 3335.0 2499.0 3326.0 L 2499.0 2538.0 Q 2499.0 2529.0 2490.0 2529.0 L 2330.0 2529.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 3645.0 L 2454.0 3645.0 Q 2463.0 3645.0 2463.0 3636.0 L 2463.0 3344.0 Q 2463.0 3335.0 2472.0 3335.0 L 2490.0 3335.0 Q 2499.0 3335.0 2499.0 3326.0 L 2499.0 2538.0 Q 2499.0 2529.0 2490.0 2529.0 L 2330.0 2529.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 3645.0 L 2330.0 3640.0 M 2342.0 3645.0 L 2330.0 3650.0" /><path class="cf-mark" d="M 2338.0 2523.5 L 2338.0 2534.5" /></g>
-      <g class="fk-label" transform="translate(2481.0, 3335.0)">
-        <rect x="-280.0" y="-10" width="560.0" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_ASIGNACION, ID_ALBERGUE, ID_INSUMO → ID_DET_ASIGNACION, ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_17" data-from="DISTRIBUCION_LOTE" data-to="DETALLE_ENTREGA" data-name="FK_DL_DENT_ALB_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2010.0 3601.0 L 1887.0 3601.0 Q 1878.0 3601.0 1878.0 3592.0 L 1878.0 3588.0 Q 1878.0 3579.0 1869.0 3579.0 L 1720.0 3579.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2010.0 3601.0 L 1887.0 3601.0 Q 1878.0 3601.0 1878.0 3592.0 L 1878.0 3588.0 Q 1878.0 3579.0 1869.0 3579.0 L 1720.0 3579.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1998.0 3601.0 L 2010.0 3596.0 M 1998.0 3601.0 L 2010.0 3606.0" /><path class="cf-mark" d="M 1728.0 3573.5 L 1728.0 3584.5" /></g>
-      <g class="fk-label" transform="translate(1878.0, 3590.0)">
-        <rect x="-260.8" y="-10" width="521.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_ENTREGA, ID_ALBERGUE, ID_INSUMO → ID_DET_ENTREGA, ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_18" data-from="DISTRITO" data-to="PROVINCIA" data-name="FK_DIST_PROV" style="--edge-color:#0f766e">
       <path class="fk-hit" d="M 790.0 161.0 L 693.0 161.0 Q 684.0 161.0 684.0 170.0 L 684.0 380.0 Q 684.0 389.0 675.0 389.0 L 500.0 389.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 790.0 161.0 L 693.0 161.0 Q 684.0 161.0 684.0 170.0 L 684.0 380.0 Q 684.0 389.0 675.0 389.0 L 500.0 389.0" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#0f766e" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 778.0 161.0 L 790.0 156.0 M 778.0 161.0 L 790.0 166.0" /><path class="cf-mark" d="M 508.0 383.5 L 508.0 394.5" /></g>
-      <g class="fk-label" transform="translate(684.0, 275.0)">
-        <rect x="-100.8" y="-10" width="201.6" height="20" rx="6" fill="#1e293b" stroke="#0f766e" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">COD_PROVINCIA → COD_PROVINCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_19" data-from="DONACION" data-to="EMERGENCIA" data-name="FK_DNC_EMERG" style="--edge-color:#047857">
       <path class="fk-hit" d="M 180.0 2617.0 L 94.0 2617.0 Q 85.0 2617.0 85.0 2608.0 L 85.0 2292.0 Q 85.0 2286.0 91.0 2286.0 L 91.0 2286.0 Q 97.0 2286.0 97.0 2280.0 L 97.0 1338.0 Q 97.0 1329.0 106.0 1329.0 L 180.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 180.0 2617.0 L 94.0 2617.0 Q 85.0 2617.0 85.0 2608.0 L 85.0 2292.0 Q 85.0 2286.0 91.0 2286.0 L 91.0 2286.0 Q 97.0 2286.0 97.0 2280.0 L 97.0 1338.0 Q 97.0 1329.0 106.0 1329.0 L 180.0 1329.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 168.0 2617.0 L 180.0 2612.0 M 168.0 2617.0 L 180.0 2622.0" /><path class="cf-mark" d="M 172.0 1323.5 L 172.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(91.0, 2286.0)">
-        <rect x="-126.4" y="-10" width="252.8" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_EMERGENCIA_DESTINO → ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_20" data-from="EMPADRONAMIENTO" data-to="ALBERGUE" data-name="FK_EMP_ALB_EMERG" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2010.0 1373.0 L 1861.0 1373.0 Q 1852.0 1373.0 1852.0 1364.0 L 1852.0 1338.0 Q 1852.0 1329.0 1843.0 1329.0 L 1720.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2010.0 1373.0 L 1861.0 1373.0 Q 1852.0 1373.0 1852.0 1364.0 L 1852.0 1338.0 Q 1852.0 1329.0 1843.0 1329.0 L 1720.0 1329.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1998.0 1373.0 L 2010.0 1368.0 M 1998.0 1373.0 L 2010.0 1378.0" /><path class="cf-mark" d="M 1728.0 1323.5 L 1728.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(1852.0, 1351.0)">
-        <rect x="-184.0" y="-10" width="368.0" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE, ID_EMERGENCIA → ID_ALBERGUE, ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_21" data-from="EMPADRONAMIENTO" data-to="FAMILIA" data-name="FK_EMP_FAMILIA" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1346.0 L 2440.5 1346.0 Q 2449.0 1346.0 2449.0 1337.5 L 2449.0 1337.5 Q 2449.0 1329.0 2457.5 1329.0 L 2620.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1346.0 L 2440.5 1346.0 Q 2449.0 1346.0 2449.0 1337.5 L 2449.0 1337.5 Q 2449.0 1329.0 2457.5 1329.0 L 2620.0 1329.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1346.0 L 2330.0 1341.0 M 2342.0 1346.0 L 2330.0 1351.0" /><path class="cf-mark" d="M 2612.0 1323.5 L 2612.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(2449.0, 1337.5)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_22" data-from="EMPADRONAMIENTO" data-to="USUARIO" data-name="FK_EMP_PROMOTOR" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1417.0 L 2502.0 1417.0 Q 2511.0 1417.0 2511.0 1408.0 L 2511.0 1095.0 Q 2511.0 1086.0 2502.0 1086.0 L 2448.0 1086.0 Q 2439.0 1086.0 2439.0 1077.0 L 2439.0 148.0 Q 2439.0 139.0 2430.0 139.0 L 2330.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1417.0 L 2502.0 1417.0 Q 2511.0 1417.0 2511.0 1408.0 L 2511.0 1095.0 Q 2511.0 1086.0 2502.0 1086.0 L 2448.0 1086.0 Q 2439.0 1086.0 2439.0 1077.0 L 2439.0 148.0 Q 2439.0 139.0 2430.0 139.0 L 2330.0 139.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1417.0 L 2330.0 1412.0 M 2342.0 1417.0 L 2330.0 1422.0" /><path class="cf-mark" d="M 2338.0 133.5 L 2338.0 144.5" /></g>
-      <g class="fk-label" transform="translate(2475.0, 1086.0)">
-        <rect x="-84.8" y="-10" width="169.6" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_PROMOTOR → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_23" data-from="ENTREGA" data-to="CICLO_AYUDA" data-name="FK_ENT_CICLO_EMERG" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 790.0 3689.0 L 615.0 3689.0 Q 606.0 3689.0 606.0 3680.0 L 606.0 3593.0 Q 606.0 3584.0 597.0 3584.0 L 500.0 3584.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 790.0 3689.0 L 615.0 3689.0 Q 606.0 3689.0 606.0 3680.0 L 606.0 3593.0 Q 606.0 3584.0 597.0 3584.0 L 500.0 3584.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 778.0 3689.0 L 790.0 3684.0 M 778.0 3689.0 L 790.0 3694.0" /><path class="cf-mark" d="M 508.0 3578.5 L 508.0 3589.5" /></g>
-      <g class="fk-label" transform="translate(606.0, 3636.5)">
-        <rect x="-164.8" y="-10" width="329.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_CICLO, ID_EMERGENCIA → ID_CICLO, ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_24" data-from="INSUMO" data-to="CATEGORIA_INSUMO" data-name="FK_INS_CAT" style="--edge-color:#b45309">
       <path class="fk-hit" d="M 3230.0 183.0 L 3068.0 183.0 Q 3059.0 183.0 3059.0 174.0 L 3059.0 148.0 Q 3059.0 139.0 3050.0 139.0 L 2940.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 183.0 L 3068.0 183.0 Q 3059.0 183.0 3059.0 174.0 L 3059.0 148.0 Q 3059.0 139.0 3050.0 139.0 L 2940.0 139.0" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b45309" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 183.0 L 3230.0 178.0 M 3218.0 183.0 L 3230.0 188.0" /><path class="cf-mark" d="M 2948.0 133.5 L 2948.0 144.5" /></g>
-      <g class="fk-label" transform="translate(3059.0, 161.0)">
-        <rect x="-94.4" y="-10" width="188.8" height="20" rx="6" fill="#1e293b" stroke="#b45309" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_CATEGORIA → ID_CATEGORIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_25" data-from="INSUMO" data-to="UNIDAD_MEDIDA" data-name="FK_INS_UNI" style="--edge-color:#b45309">
       <path class="fk-hit" d="M 3230.0 205.0 L 3133.0 205.0 Q 3124.0 205.0 3124.0 214.0 L 3124.0 440.0 Q 3124.0 449.0 3115.0 449.0 L 2940.0 449.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 205.0 L 3133.0 205.0 Q 3124.0 205.0 3124.0 214.0 L 3124.0 440.0 Q 3124.0 449.0 3115.0 449.0 L 2940.0 449.0" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b45309" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 205.0 L 3230.0 200.0 M 3218.0 205.0 L 3230.0 210.0" /><path class="cf-mark" d="M 2948.0 443.5 L 2948.0 454.5" /></g>
-      <g class="fk-label" transform="translate(3124.0, 327.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#b45309" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_UNIDAD → ID_UNIDAD</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_26" data-from="INTEGRANTE" data-to="FAMILIA" data-name="FK_INT_FAMILIA" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 3230.0 1351.0 L 3052.0 1351.0 Q 3046.0 1351.0 3046.0 1345.0 L 3046.0 1345.0 Q 3046.0 1339.0 3040.0 1339.0 L 2940.0 1339.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 1351.0 L 3052.0 1351.0 Q 3046.0 1351.0 3046.0 1345.0 L 3046.0 1345.0 Q 3046.0 1339.0 3040.0 1339.0 L 2940.0 1339.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 1351.0 L 3230.0 1346.0 M 3218.0 1351.0 L 3230.0 1356.0" /><path class="cf-mark" d="M 2948.0 1333.5 L 2948.0 1344.5" /></g>
-      <g class="fk-label" transform="translate(3046.0, 1345.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_27" data-from="INTEGRANTE_FAMILIA_HIST" data-to="FAMILIA" data-name="FK_IFH_FAM_ANT" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1802.0 L 2518.0 1802.0 Q 2527.0 1802.0 2527.0 1793.0 L 2527.0 1343.0 Q 2527.0 1334.0 2536.0 1334.0 L 2620.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1802.0 L 2518.0 1802.0 Q 2527.0 1802.0 2527.0 1793.0 L 2527.0 1343.0 Q 2527.0 1334.0 2536.0 1334.0 L 2620.0 1334.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1802.0 L 2330.0 1797.0 M 2342.0 1802.0 L 2330.0 1807.0" /><path class="cf-mark" d="M 2612.0 1328.5 L 2612.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(2527.0, 1568.0)">
-        <rect x="-94.4" y="-10" width="188.8" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_ANT → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_28" data-from="INTEGRANTE_FAMILIA_HIST" data-to="FAMILIA" data-name="FK_IFH_FAM_NUE" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1824.0 L 2414.0 1824.0 Q 2423.0 1824.0 2423.0 1815.0 L 2423.0 1333.0 Q 2423.0 1324.0 2432.0 1324.0 L 2620.0 1324.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1824.0 L 2414.0 1824.0 Q 2423.0 1824.0 2423.0 1815.0 L 2423.0 1333.0 Q 2423.0 1324.0 2432.0 1324.0 L 2620.0 1324.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1824.0 L 2330.0 1819.0 M 2342.0 1824.0 L 2330.0 1829.0" /><path class="cf-mark" d="M 2612.0 1318.5 L 2612.0 1329.5" /></g>
-      <g class="fk-label" transform="translate(2423.0, 1574.0)">
-        <rect x="-94.4" y="-10" width="188.8" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA_NUE → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_29" data-from="INTEGRANTE_FAMILIA_HIST" data-to="USUARIO" data-name="FK_IFH_USU" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1907.0 L 2526.0 1907.0 Q 2535.0 1907.0 2535.0 1898.0 L 2535.0 1073.0 Q 2535.0 1064.0 2526.0 1064.0 L 2424.0 1064.0 Q 2415.0 1064.0 2415.0 1055.0 L 2415.0 153.0 Q 2415.0 144.0 2406.0 144.0 L 2330.0 144.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1907.0 L 2526.0 1907.0 Q 2535.0 1907.0 2535.0 1898.0 L 2535.0 1073.0 Q 2535.0 1064.0 2526.0 1064.0 L 2424.0 1064.0 Q 2415.0 1064.0 2415.0 1055.0 L 2415.0 153.0 Q 2415.0 144.0 2406.0 144.0 L 2330.0 144.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1907.0 L 2330.0 1902.0 M 2342.0 1907.0 L 2330.0 1912.0" /><path class="cf-mark" d="M 2338.0 138.5 L 2338.0 149.5" /></g>
-      <g class="fk-label" transform="translate(2475.0, 1064.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_30" data-from="PUNTO_ACOPIO" data-to="DISTRITO" data-name="FK_ACO_DIST" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 790.0 1373.0 L 702.0 1373.0 Q 693.0 1373.0 693.0 1364.0 L 693.0 1106.0 Q 693.0 1097.0 684.0 1097.0 L 606.0 1097.0 Q 597.0 1097.0 597.0 1088.0 L 597.0 148.0 Q 597.0 139.0 606.0 139.0 L 790.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 790.0 1373.0 L 702.0 1373.0 Q 693.0 1373.0 693.0 1364.0 L 693.0 1106.0 Q 693.0 1097.0 684.0 1097.0 L 606.0 1097.0 Q 597.0 1097.0 597.0 1088.0 L 597.0 148.0 Q 597.0 139.0 606.0 139.0 L 790.0 139.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 778.0 1373.0 L 790.0 1368.0 M 778.0 1373.0 L 790.0 1378.0" /><path class="cf-mark" d="M 782.0 133.5 L 782.0 144.5" /></g>
-      <g class="fk-label" transform="translate(645.0, 1097.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DISTRITO → ID_DISTRITO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_31" data-from="SEMAFORO_INSUMO" data-to="STOCK_ALBERGUE" data-name="FK_SEM_STALB" style="--edge-color:#047857">
       <path class="fk-hit" d="M 3230.0 2551.0 L 3146.0 2551.0 Q 3137.0 2551.0 3137.0 2542.0 L 3137.0 2538.0 Q 3137.0 2529.0 3128.0 2529.0 L 2940.0 2529.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 2551.0 L 3146.0 2551.0 Q 3137.0 2551.0 3137.0 2542.0 L 3137.0 2538.0 Q 3137.0 2529.0 3128.0 2529.0 L 2940.0 2529.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 2551.0 L 3230.0 2546.0 M 3218.0 2551.0 L 3230.0 2556.0" /><path class="cf-mark" d="M 2948.0 2523.5 L 2948.0 2534.5" /></g>
-      <g class="fk-label" transform="translate(3137.0, 2540.0)">
-        <rect x="-158.4" y="-10" width="316.8" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE, ID_INSUMO → ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_32" data-from="STOCK_ACOPIO" data-to="PUNTO_ACOPIO" data-name="FK_STACO_ACO" style="--edge-color:#047857">
       <path class="fk-hit" d="M 790.0 2927.0 L 714.0 2927.0 Q 705.0 2927.0 705.0 2918.0 L 705.0 2273.0 Q 705.0 2264.0 696.0 2264.0 L 594.0 2264.0 Q 585.0 2264.0 585.0 2255.0 L 585.0 1343.0 Q 585.0 1334.0 594.0 1334.0 L 790.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 790.0 2927.0 L 714.0 2927.0 Q 705.0 2927.0 705.0 2918.0 L 705.0 2273.0 Q 705.0 2264.0 696.0 2264.0 L 594.0 2264.0 Q 585.0 2264.0 585.0 2255.0 L 585.0 1343.0 Q 585.0 1334.0 594.0 1334.0 L 790.0 1334.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 778.0 2927.0 L 790.0 2922.0 M 778.0 2927.0 L 790.0 2932.0" /><path class="cf-mark" d="M 782.0 1328.5 L 782.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(645.0, 2264.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ACOPIO → ID_ACOPIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_33" data-from="USUARIO" data-to="ORGANIZACION" data-name="FK_USU_ORG" style="--edge-color:#4338ca">
       <path class="fk-hit" d="M 2010.0 161.0 L 1900.0 161.0 Q 1891.0 161.0 1891.0 152.0 L 1891.0 148.0 Q 1891.0 139.0 1882.0 139.0 L 1720.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2010.0 161.0 L 1900.0 161.0 Q 1891.0 161.0 1891.0 152.0 L 1891.0 148.0 Q 1891.0 139.0 1882.0 139.0 L 1720.0 139.0" fill="none" stroke="#4338ca" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#4338ca" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1998.0 161.0 L 2010.0 156.0 M 1998.0 161.0 L 2010.0 166.0" /><path class="cf-mark" d="M 1728.0 133.5 L 1728.0 144.5" /></g>
-      <g class="fk-label" transform="translate(1891.0, 150.0)">
-        <rect x="-113.6" y="-10" width="227.2" height="20" rx="6" fill="#1e293b" stroke="#4338ca" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ORGANIZACION → ID_ORGANIZACION</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_34" data-from="ALBERGUE" data-to="DISTRITO" data-name="FK_ALB_DIST" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 1400.0 1417.0 L 1228.0 1417.0 Q 1219.0 1417.0 1219.0 1408.0 L 1219.0 1062.0 Q 1219.0 1053.0 1228.0 1053.0 L 1294.0 1053.0 Q 1303.0 1053.0 1303.0 1044.0 L 1303.0 148.0 Q 1303.0 139.0 1294.0 139.0 L 1110.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 1417.0 L 1228.0 1417.0 Q 1219.0 1417.0 1219.0 1408.0 L 1219.0 1062.0 Q 1219.0 1053.0 1228.0 1053.0 L 1294.0 1053.0 Q 1303.0 1053.0 1303.0 1044.0 L 1303.0 148.0 Q 1303.0 139.0 1294.0 139.0 L 1110.0 139.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 1417.0 L 1400.0 1412.0 M 1388.0 1417.0 L 1400.0 1422.0" /><path class="cf-mark" d="M 1118.0 133.5 L 1118.0 144.5" /></g>
-      <g class="fk-label" transform="translate(1261.0, 1053.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DISTRITO → ID_DISTRITO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_35" data-from="ALBERGUE" data-to="EMERGENCIA" data-name="FK_ALB_EMERG" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 1400.0 1351.0 L 1216.0 1351.0 Q 1207.0 1351.0 1207.0 1342.0 L 1207.0 1117.0 Q 1207.0 1108.0 1198.0 1108.0 L 726.0 1108.0 Q 717.0 1108.0 717.0 1117.0 L 717.0 1320.0 Q 717.0 1329.0 708.0 1329.0 L 500.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 1351.0 L 1216.0 1351.0 Q 1207.0 1351.0 1207.0 1342.0 L 1207.0 1117.0 Q 1207.0 1108.0 1198.0 1108.0 L 726.0 1108.0 Q 717.0 1108.0 717.0 1117.0 L 717.0 1320.0 Q 717.0 1329.0 708.0 1329.0 L 500.0 1329.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 1351.0 L 1400.0 1346.0 M 1388.0 1351.0 L 1400.0 1356.0" /><path class="cf-mark" d="M 508.0 1323.5 L 508.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(962.0, 1108.0)">
-        <rect x="-100.8" y="-10" width="201.6" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_EMERGENCIA → ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_36" data-from="ALBERGUE" data-to="USUARIO" data-name="FK_ALB_ENC" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 1720.0 1395.0 L 1832.0 1395.0 Q 1841.0 1395.0 1841.0 1386.0 L 1841.0 1051.0 Q 1841.0 1042.0 1850.0 1042.0 L 1892.0 1042.0 Q 1901.0 1042.0 1901.0 1033.0 L 1901.0 148.0 Q 1901.0 139.0 1910.0 139.0 L 2010.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1720.0 1395.0 L 1832.0 1395.0 Q 1841.0 1395.0 1841.0 1386.0 L 1841.0 1051.0 Q 1841.0 1042.0 1850.0 1042.0 L 1892.0 1042.0 Q 1901.0 1042.0 1901.0 1033.0 L 1901.0 148.0 Q 1901.0 139.0 1910.0 139.0 L 2010.0 139.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1732.0 1395.0 L 1720.0 1390.0 M 1732.0 1395.0 L 1720.0 1400.0" /><path class="cf-mark" d="M 2002.0 133.5 L 2002.0 144.5" /></g>
-      <g class="fk-label" transform="translate(1871.0, 1042.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ENCARGADO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_37" data-from="ASIGNACION_ALBERGUE" data-to="PUNTO_ACOPIO" data-name="FK_ASIG_ACO" style="--edge-color:#047857">
       <path class="fk-hit" d="M 1400.0 2573.0 L 1324.0 2573.0 Q 1315.0 2573.0 1315.0 2564.0 L 1315.0 2306.0 Q 1315.0 2297.0 1306.0 2297.0 L 1204.0 2297.0 Q 1195.0 2297.0 1195.0 2288.0 L 1195.0 1338.0 Q 1195.0 1329.0 1186.0 1329.0 L 1110.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 2573.0 L 1324.0 2573.0 Q 1315.0 2573.0 1315.0 2564.0 L 1315.0 2306.0 Q 1315.0 2297.0 1306.0 2297.0 L 1204.0 2297.0 Q 1195.0 2297.0 1195.0 2288.0 L 1195.0 1338.0 Q 1195.0 1329.0 1186.0 1329.0 L 1110.0 1329.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 2573.0 L 1400.0 2568.0 M 1388.0 2573.0 L 1400.0 2578.0" /><path class="cf-mark" d="M 1118.0 1323.5 L 1118.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(1255.0, 2297.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ACOPIO → ID_ACOPIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_38" data-from="ASIGNACION_OPERADOR" data-to="ALBERGUE" data-name="FK_ASIGOP_ALB" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 500.0 1863.0 L 564.0 1863.0 Q 573.0 1863.0 573.0 1854.0 L 573.0 1128.0 Q 573.0 1119.0 582.0 1119.0 L 1318.0 1119.0 Q 1327.0 1119.0 1327.0 1128.0 L 1327.0 1325.0 Q 1327.0 1334.0 1336.0 1334.0 L 1400.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 1863.0 L 564.0 1863.0 Q 573.0 1863.0 573.0 1854.0 L 573.0 1128.0 Q 573.0 1119.0 582.0 1119.0 L 1318.0 1119.0 Q 1327.0 1119.0 1327.0 1128.0 L 1327.0 1325.0 Q 1327.0 1334.0 1336.0 1334.0 L 1400.0 1334.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 1863.0 L 500.0 1858.0 M 512.0 1863.0 L 500.0 1868.0" /><path class="cf-mark" d="M 1392.0 1328.5 L 1392.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(950.0, 1119.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE → ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_39" data-from="BENEFICIO_PERSONA" data-to="CONSUMO_INTERNO" data-name="FK_BEN_CON_CICLO" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1400.0 3977.0 L 1192.0 3977.0 Q 1183.0 3977.0 1183.0 3968.0 L 1183.0 3355.0 Q 1183.0 3346.0 1174.0 3346.0 L 738.0 3346.0 Q 729.0 3346.0 729.0 3355.0 L 729.0 3907.0 Q 729.0 3916.0 720.0 3916.0 L 500.0 3916.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1400.0 3977.0 L 1192.0 3977.0 Q 1183.0 3977.0 1183.0 3968.0 L 1183.0 3355.0 Q 1183.0 3346.0 1174.0 3346.0 L 738.0 3346.0 Q 729.0 3346.0 729.0 3355.0 L 729.0 3907.0 Q 729.0 3916.0 720.0 3916.0 L 500.0 3916.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1388.0 3977.0 L 1400.0 3972.0 M 1388.0 3977.0 L 1400.0 3982.0" /><path class="cf-mark" d="M 508.0 3910.5 L 508.0 3921.5" /></g>
-      <g class="fk-label" transform="translate(956.0, 3346.0)">
-        <rect x="-145.6" y="-10" width="291.2" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_CONSUMO, ID_CICLO → ID_CONSUMO, ID_CICLO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_40" data-from="CICLO_AYUDA" data-to="EMERGENCIA" data-name="FK_CICLO_EMERG" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 180.0 3601.0 L 82.0 3601.0 Q 73.0 3601.0 73.0 3592.0 L 73.0 3333.0 Q 73.0 3324.0 82.0 3324.0 L 100.0 3324.0 Q 109.0 3324.0 109.0 3315.0 L 109.0 1343.0 Q 109.0 1334.0 118.0 1334.0 L 180.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 180.0 3601.0 L 82.0 3601.0 Q 73.0 3601.0 73.0 3592.0 L 73.0 3333.0 Q 73.0 3324.0 82.0 3324.0 L 100.0 3324.0 Q 109.0 3324.0 109.0 3315.0 L 109.0 1343.0 Q 109.0 1334.0 118.0 1334.0 L 180.0 1334.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 168.0 3601.0 L 180.0 3596.0 M 168.0 3601.0 L 180.0 3606.0" /><path class="cf-mark" d="M 172.0 1328.5 L 172.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(91.0, 3324.0)">
-        <rect x="-100.8" y="-10" width="201.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_EMERGENCIA → ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_41" data-from="DETALLE_ASIGNACION" data-to="DETALLE_DONACION" data-name="FK_DASIG_DDON_ACO" style="--edge-color:#047857">
       <path class="fk-hit" d="M 2010.0 2573.0 L 1838.0 2573.0 Q 1829.0 2573.0 1829.0 2564.0 L 1829.0 2262.0 Q 1829.0 2253.0 1820.0 2253.0 L 1348.0 2253.0 Q 1339.0 2253.0 1339.0 2262.0 L 1339.0 2520.0 Q 1339.0 2529.0 1330.0 2529.0 L 1110.0 2529.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2010.0 2573.0 L 1838.0 2573.0 Q 1829.0 2573.0 1829.0 2564.0 L 1829.0 2262.0 Q 1829.0 2253.0 1820.0 2253.0 L 1348.0 2253.0 Q 1339.0 2253.0 1339.0 2262.0 L 1339.0 2520.0 Q 1339.0 2529.0 1330.0 2529.0 L 1110.0 2529.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1998.0 2573.0 L 2010.0 2568.0 M 1998.0 2573.0 L 2010.0 2578.0" /><path class="cf-mark" d="M 1118.0 2523.5 L 1118.0 2534.5" /></g>
-      <g class="fk-label" transform="translate(1584.0, 2253.0)">
-        <rect x="-254.4" y="-10" width="508.8" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_DONACION, ID_ACOPIO, ID_INSUMO → ID_DET_DONACION, ID_ACOPIO, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_42" data-from="DISTRIBUCION_LOTE" data-to="DETALLE_CONSUMO" data-name="FK_DL_DCON_ALB_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2010.0 3623.0 L 1922.0 3623.0 Q 1913.0 3623.0 1913.0 3614.0 L 1913.0 3366.0 Q 1913.0 3357.0 1904.0 3357.0 L 1180.0 3357.0 Q 1171.0 3357.0 1171.0 3366.0 L 1171.0 4034.0 Q 1171.0 4043.0 1162.0 4043.0 L 1110.0 4043.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2010.0 3623.0 L 1922.0 3623.0 Q 1913.0 3623.0 1913.0 3614.0 L 1913.0 3366.0 Q 1913.0 3357.0 1904.0 3357.0 L 1180.0 3357.0 Q 1171.0 3357.0 1171.0 3366.0 L 1171.0 4034.0 Q 1171.0 4043.0 1162.0 4043.0 L 1110.0 4043.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1998.0 3623.0 L 2010.0 3618.0 M 1998.0 3623.0 L 2010.0 3628.0" /><path class="cf-mark" d="M 1118.0 4037.5 L 1118.0 4048.5" /></g>
-      <g class="fk-label" transform="translate(1542.0, 3357.0)">
-        <rect x="-260.8" y="-10" width="521.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_CONSUMO, ID_ALBERGUE, ID_INSUMO → ID_DET_CONSUMO, ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_43" data-from="DONACION" data-to="PUNTO_ACOPIO" data-name="FK_DNC_ACOPIO" style="--edge-color:#047857">
       <path class="fk-hit" d="M 500.0 2595.0 L 552.0 2595.0 Q 561.0 2595.0 561.0 2586.0 L 561.0 2317.0 Q 561.0 2308.0 570.0 2308.0 L 732.0 2308.0 Q 741.0 2308.0 741.0 2299.0 L 741.0 1333.0 Q 741.0 1324.0 750.0 1324.0 L 790.0 1324.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 2595.0 L 552.0 2595.0 Q 561.0 2595.0 561.0 2586.0 L 561.0 2317.0 Q 561.0 2308.0 570.0 2308.0 L 732.0 2308.0 Q 741.0 2308.0 741.0 2299.0 L 741.0 1333.0 Q 741.0 1324.0 750.0 1324.0 L 790.0 1324.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 2595.0 L 500.0 2590.0 M 512.0 2595.0 L 500.0 2600.0" /><path class="cf-mark" d="M 782.0 1318.5 L 782.0 1329.5" /></g>
-      <g class="fk-label" transform="translate(651.0, 2308.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ACOPIO → ID_ACOPIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_44" data-from="EMERGENCIA" data-to="DISTRITO" data-name="FK_EMERG_DIST" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 500.0 1417.0 L 540.0 1417.0 Q 549.0 1417.0 549.0 1408.0 L 549.0 1040.0 Q 549.0 1031.0 558.0 1031.0 L 744.0 1031.0 Q 753.0 1031.0 753.0 1022.0 L 753.0 153.0 Q 753.0 144.0 762.0 144.0 L 790.0 144.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 1417.0 L 540.0 1417.0 Q 549.0 1417.0 549.0 1408.0 L 549.0 1040.0 Q 549.0 1031.0 558.0 1031.0 L 744.0 1031.0 Q 753.0 1031.0 753.0 1022.0 L 753.0 153.0 Q 753.0 144.0 762.0 144.0 L 790.0 144.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 1417.0 L 500.0 1412.0 M 512.0 1417.0 L 500.0 1422.0" /><path class="cf-mark" d="M 782.0 138.5 L 782.0 149.5" /></g>
-      <g class="fk-label" transform="translate(651.0, 1031.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DISTRITO → ID_DISTRITO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_45" data-from="FUSION_FAMILIA" data-to="USUARIO" data-name="FK_FUS_USU" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2620.0 1819.0 L 2556.0 1819.0 Q 2547.0 1819.0 2547.0 1810.0 L 2547.0 1139.0 Q 2547.0 1130.0 2538.0 1130.0 L 2412.0 1130.0 Q 2403.0 1130.0 2403.0 1121.0 L 2403.0 143.0 Q 2403.0 134.0 2394.0 134.0 L 2330.0 134.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 1819.0 L 2556.0 1819.0 Q 2547.0 1819.0 2547.0 1810.0 L 2547.0 1139.0 Q 2547.0 1130.0 2538.0 1130.0 L 2412.0 1130.0 Q 2403.0 1130.0 2403.0 1121.0 L 2403.0 143.0 Q 2403.0 134.0 2394.0 134.0 L 2330.0 134.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 1819.0 L 2620.0 1814.0 M 2608.0 1819.0 L 2620.0 1824.0" /><path class="cf-mark" d="M 2338.0 128.5 L 2338.0 139.5" /></g>
-      <g class="fk-label" transform="translate(2475.0, 1130.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_46" data-from="INTEGRANTE_FAMILIA_HIST" data-to="INTEGRANTE" data-name="FK_IFH_INT" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2330.0 1775.0 L 2550.0 1775.0 Q 2559.0 1775.0 2559.0 1766.0 L 2559.0 1029.0 Q 2559.0 1020.0 2568.0 1020.0 L 3028.0 1020.0 Q 3037.0 1020.0 3037.0 1029.0 L 3037.0 1320.0 Q 3037.0 1329.0 3046.0 1329.0 L 3230.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2330.0 1775.0 L 2550.0 1775.0 Q 2559.0 1775.0 2559.0 1766.0 L 2559.0 1029.0 Q 2559.0 1020.0 2568.0 1020.0 L 3028.0 1020.0 Q 3037.0 1020.0 3037.0 1029.0 L 3037.0 1320.0 Q 3037.0 1329.0 3046.0 1329.0 L 3230.0 1329.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2342.0 1775.0 L 2330.0 1770.0 M 2342.0 1775.0 L 2330.0 1780.0" /><path class="cf-mark" d="M 3222.0 1323.5 L 3222.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(2798.0, 1020.0)">
-        <rect x="-100.8" y="-10" width="201.6" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INTEGRANTE → ID_INTEGRANTE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_47" data-from="MOVIMIENTO_INVENTARIO" data-to="DETALLE_ASIGNACION" data-name="FK_MOV_DASIG_ACO_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3755.0 L 2400.0 3755.0 Q 2391.0 3755.0 2391.0 3746.0 L 2391.0 3322.0 Q 2391.0 3313.0 2400.0 3313.0 L 2562.0 3313.0 Q 2571.0 3313.0 2571.0 3304.0 L 2571.0 2543.0 Q 2571.0 2534.0 2562.0 2534.0 L 2330.0 2534.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3755.0 L 2400.0 3755.0 Q 2391.0 3755.0 2391.0 3746.0 L 2391.0 3322.0 Q 2391.0 3313.0 2400.0 3313.0 L 2562.0 3313.0 Q 2571.0 3313.0 2571.0 3304.0 L 2571.0 2543.0 Q 2571.0 2534.0 2562.0 2534.0 L 2330.0 2534.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3755.0 L 2620.0 3750.0 M 2608.0 3755.0 L 2620.0 3760.0" /><path class="cf-mark" d="M 2338.0 2528.5 L 2338.0 2539.5" /></g>
-      <g class="fk-label" transform="translate(2481.0, 3313.0)">
-        <rect x="-267.2" y="-10" width="534.4" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_ASIGNACION, ID_ACOPIO, ID_INSUMO → ID_DET_ASIGNACION, ID_ACOPIO, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_48" data-from="MOVIMIENTO_INVENTARIO" data-to="DETALLE_ASIGNACION" data-name="FK_MOV_DASIG_ALB_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3760.0 L 2388.0 3760.0 Q 2379.0 3760.0 2379.0 3751.0 L 2379.0 3377.0 Q 2379.0 3368.0 2388.0 3368.0 L 2574.0 3368.0 Q 2583.0 3368.0 2583.0 3359.0 L 2583.0 2533.0 Q 2583.0 2524.0 2574.0 2524.0 L 2330.0 2524.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3760.0 L 2388.0 3760.0 Q 2379.0 3760.0 2379.0 3751.0 L 2379.0 3377.0 Q 2379.0 3368.0 2388.0 3368.0 L 2574.0 3368.0 Q 2583.0 3368.0 2583.0 3359.0 L 2583.0 2533.0 Q 2583.0 2524.0 2574.0 2524.0 L 2330.0 2524.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3760.0 L 2620.0 3755.0 M 2608.0 3760.0 L 2620.0 3765.0" /><path class="cf-mark" d="M 2338.0 2518.5 L 2338.0 2529.5" /></g>
-      <g class="fk-label" transform="translate(2481.0, 3368.0)">
-        <rect x="-280.0" y="-10" width="560.0" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_ASIGNACION, ID_ALBERGUE, ID_INSUMO → ID_DET_ASIGNACION, ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_49" data-from="MOVIMIENTO_INVENTARIO" data-to="DETALLE_ENTREGA" data-name="FK_MOV_DENT_ALB_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3777.0 L 2376.0 3777.0 Q 2367.0 3777.0 2367.0 3768.0 L 2367.0 3311.0 Q 2367.0 3302.0 2358.0 3302.0 L 1826.0 3302.0 Q 1817.0 3302.0 1817.0 3311.0 L 1817.0 3575.0 Q 1817.0 3584.0 1808.0 3584.0 L 1720.0 3584.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3777.0 L 2376.0 3777.0 Q 2367.0 3777.0 2367.0 3768.0 L 2367.0 3311.0 Q 2367.0 3302.0 2358.0 3302.0 L 1826.0 3302.0 Q 1817.0 3302.0 1817.0 3311.0 L 1817.0 3575.0 Q 1817.0 3584.0 1808.0 3584.0 L 1720.0 3584.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3777.0 L 2620.0 3772.0 M 2608.0 3777.0 L 2620.0 3782.0" /><path class="cf-mark" d="M 1728.0 3578.5 L 1728.0 3589.5" /></g>
-      <g class="fk-label" transform="translate(2092.0, 3302.0)">
-        <rect x="-260.8" y="-10" width="521.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_ENTREGA, ID_ALBERGUE, ID_INSUMO → ID_DET_ENTREGA, ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_50" data-from="PUNTO_ACOPIO" data-to="ORGANIZACION" data-name="FK_ACO_ORG" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 1110.0 1351.0 L 1342.0 1351.0 Q 1351.0 1351.0 1351.0 1342.0 L 1351.0 1150.0 Q 1351.0 1141.0 1342.0 1141.0 L 1168.0 1141.0 Q 1159.0 1141.0 1159.0 1132.0 L 1159.0 153.0 Q 1159.0 144.0 1168.0 144.0 L 1400.0 144.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 1351.0 L 1342.0 1351.0 Q 1351.0 1351.0 1351.0 1342.0 L 1351.0 1150.0 Q 1351.0 1141.0 1342.0 1141.0 L 1168.0 1141.0 Q 1159.0 1141.0 1159.0 1132.0 L 1159.0 153.0 Q 1159.0 144.0 1168.0 144.0 L 1400.0 144.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 1351.0 L 1110.0 1346.0 M 1122.0 1351.0 L 1110.0 1356.0" /><path class="cf-mark" d="M 1392.0 138.5 L 1392.0 149.5" /></g>
-      <g class="fk-label" transform="translate(1255.0, 1141.0)">
-        <rect x="-113.6" y="-10" width="227.2" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ORGANIZACION → ID_ORGANIZACION</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_51" data-from="ASIGNACION_ALBERGUE" data-to="USUARIO" data-name="FK_ASIG_USUDESP" style="--edge-color:#047857">
       <path class="fk-hit" d="M 1720.0 2727.0 L 1916.0 2727.0 Q 1925.0 2727.0 1925.0 2718.0 L 1925.0 2251.0 Q 1925.0 2242.0 1916.0 2242.0 L 1814.0 2242.0 Q 1805.0 2242.0 1805.0 2233.0 L 1805.0 153.0 Q 1805.0 144.0 1814.0 144.0 L 2010.0 144.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1720.0 2727.0 L 1916.0 2727.0 Q 1925.0 2727.0 1925.0 2718.0 L 1925.0 2251.0 Q 1925.0 2242.0 1916.0 2242.0 L 1814.0 2242.0 Q 1805.0 2242.0 1805.0 2233.0 L 1805.0 153.0 Q 1805.0 144.0 1814.0 144.0 L 2010.0 144.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1732.0 2727.0 L 1720.0 2722.0 M 1732.0 2727.0 L 1720.0 2732.0" /><path class="cf-mark" d="M 2002.0 138.5 L 2002.0 149.5" /></g>
-      <g class="fk-label" transform="translate(1865.0, 2242.0)">
-        <rect x="-110.4" y="-10" width="220.8" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO_DESPACHA → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_52" data-from="ASIGNACION_ALBERGUE" data-to="USUARIO" data-name="FK_ASIG_USUREC" style="--edge-color:#047857">
       <path class="fk-hit" d="M 1720.0 2749.0 L 1928.0 2749.0 Q 1937.0 2749.0 1937.0 2740.0 L 1937.0 2328.0 Q 1937.0 2319.0 1928.0 2319.0 L 1802.0 2319.0 Q 1793.0 2319.0 1793.0 2310.0 L 1793.0 143.0 Q 1793.0 134.0 1802.0 134.0 L 2010.0 134.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1720.0 2749.0 L 1928.0 2749.0 Q 1937.0 2749.0 1937.0 2740.0 L 1937.0 2328.0 Q 1937.0 2319.0 1928.0 2319.0 L 1802.0 2319.0 Q 1793.0 2319.0 1793.0 2310.0 L 1793.0 143.0 Q 1793.0 134.0 1802.0 134.0 L 2010.0 134.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1732.0 2749.0 L 1720.0 2744.0 M 1732.0 2749.0 L 1720.0 2754.0" /><path class="cf-mark" d="M 2002.0 128.5 L 2002.0 139.5" /></g>
-      <g class="fk-label" transform="translate(1865.0, 2319.0)">
-        <rect x="-104.0" y="-10" width="208.0" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO_RECIBE → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_53" data-from="DONACION" data-to="ALBERGUE" data-name="FK_DNC_ALB_EMERG" style="--edge-color:#047857">
       <path class="fk-hit" d="M 500.0 2639.0 L 528.0 2639.0 Q 537.0 2639.0 537.0 2630.0 L 537.0 2240.0 Q 537.0 2231.0 546.0 2231.0 L 1354.0 2231.0 Q 1363.0 2231.0 1363.0 2222.0 L 1363.0 1333.0 Q 1363.0 1324.0 1372.0 1324.0 L 1400.0 1324.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 2639.0 L 528.0 2639.0 Q 537.0 2639.0 537.0 2630.0 L 537.0 2240.0 Q 537.0 2231.0 546.0 2231.0 L 1354.0 2231.0 Q 1363.0 2231.0 1363.0 2222.0 L 1363.0 1333.0 Q 1363.0 1324.0 1372.0 1324.0 L 1400.0 1324.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 2639.0 L 500.0 2634.0 M 512.0 2639.0 L 500.0 2644.0" /><path class="cf-mark" d="M 1392.0 1318.5 L 1392.0 1329.5" /></g>
-      <g class="fk-label" transform="translate(950.0, 2231.0)">
-        <rect x="-235.2" y="-10" width="470.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE_DESTINO, ID_EMERGENCIA_DESTINO → ID_ALBERGUE, ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_54" data-from="INTEGRANTE" data-to="NACIONALIDAD" data-name="FK_INT_NACIONALIDAD" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 3230.0 1505.0 L 3154.0 1505.0 Q 3145.0 1505.0 3145.0 1496.0 L 3145.0 1018.0 Q 3145.0 1009.0 3136.0 1009.0 L 2604.0 1009.0 Q 2595.0 1009.0 2595.0 1000.0 L 2595.0 612.0 Q 2595.0 603.0 2586.0 603.0 L 2330.0 603.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 1505.0 L 3154.0 1505.0 Q 3145.0 1505.0 3145.0 1496.0 L 3145.0 1018.0 Q 3145.0 1009.0 3136.0 1009.0 L 2604.0 1009.0 Q 2595.0 1009.0 2595.0 1000.0 L 2595.0 612.0 Q 2595.0 603.0 2586.0 603.0 L 2330.0 603.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 1505.0 L 3230.0 1500.0 M 3218.0 1505.0 L 3230.0 1510.0" /><path class="cf-mark" d="M 2338.0 597.5 L 2338.0 608.5" /></g>
-      <g class="fk-label" transform="translate(2870.0, 1009.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">NACIONALIDAD → CODIGO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_55" data-from="MOVIMIENTO_INVENTARIO" data-to="DETALLE_CONSUMO" data-name="FK_MOV_DCON_ALB_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3799.0 L 2364.0 3799.0 Q 2355.0 3799.0 2355.0 3790.0 L 2355.0 3388.0 Q 2355.0 3379.0 2346.0 3379.0 L 1156.0 3379.0 Q 1147.0 3379.0 1147.0 3388.0 L 1147.0 4039.0 Q 1147.0 4048.0 1138.0 4048.0 L 1110.0 4048.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3799.0 L 2364.0 3799.0 Q 2355.0 3799.0 2355.0 3790.0 L 2355.0 3388.0 Q 2355.0 3379.0 2346.0 3379.0 L 1156.0 3379.0 Q 1147.0 3379.0 1147.0 3388.0 L 1147.0 4039.0 Q 1147.0 4048.0 1138.0 4048.0 L 1110.0 4048.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3799.0 L 2620.0 3794.0 M 2608.0 3799.0 L 2620.0 3804.0" /><path class="cf-mark" d="M 1118.0 4042.5 L 1118.0 4053.5" /></g>
-      <g class="fk-label" transform="translate(1751.0, 3379.0)">
-        <rect x="-260.8" y="-10" width="521.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_CONSUMO, ID_ALBERGUE, ID_INSUMO → ID_DET_CONSUMO, ID_ALBERGUE, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_56" data-from="PUNTO_ACOPIO" data-to="USUARIO" data-name="FK_ACO_RESP" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 1110.0 1395.0 L 1366.0 1395.0 Q 1375.0 1395.0 1375.0 1386.0 L 1375.0 1161.0 Q 1375.0 1152.0 1384.0 1152.0 L 1940.0 1152.0 Q 1949.0 1152.0 1949.0 1143.0 L 1949.0 158.0 Q 1949.0 149.0 1958.0 149.0 L 2010.0 149.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 1395.0 L 1366.0 1395.0 Q 1375.0 1395.0 1375.0 1386.0 L 1375.0 1161.0 Q 1375.0 1152.0 1384.0 1152.0 L 1940.0 1152.0 Q 1949.0 1152.0 1949.0 1143.0 L 1949.0 158.0 Q 1949.0 149.0 1958.0 149.0 L 2010.0 149.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 1395.0 L 1110.0 1390.0 M 1122.0 1395.0 L 1110.0 1400.0" /><path class="cf-mark" d="M 2002.0 143.5 L 2002.0 154.5" /></g>
-      <g class="fk-label" transform="translate(1662.0, 1152.0)">
-        <rect x="-94.4" y="-10" width="188.8" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_RESPONSABLE → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_57" data-from="STOCK_ALBERGUE" data-to="ALBERGUE" data-name="FK_STALB_ALB" style="--edge-color:#047857">
       <path class="fk-hit" d="M 2620.0 2529.0 L 2606.0 2529.0 Q 2597.0 2529.0 2597.0 2520.0 L 2597.0 2339.0 Q 2597.0 2330.0 2588.0 2330.0 L 1790.0 2330.0 Q 1781.0 2330.0 1781.0 2321.0 L 1781.0 1343.0 Q 1781.0 1334.0 1772.0 1334.0 L 1720.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 2529.0 L 2606.0 2529.0 Q 2597.0 2529.0 2597.0 2520.0 L 2597.0 2339.0 Q 2597.0 2330.0 2588.0 2330.0 L 1790.0 2330.0 Q 1781.0 2330.0 1781.0 2321.0 L 1781.0 1343.0 Q 1781.0 1334.0 1772.0 1334.0 L 1720.0 1334.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 2529.0 L 2620.0 2524.0 M 2608.0 2529.0 L 2620.0 2534.0" /><path class="cf-mark" d="M 1728.0 1328.5 L 1728.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(2189.0, 2330.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE → ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_58" data-from="STOCK_ALBERGUE" data-to="INSUMO" data-name="FK_STALB_INS" style="--edge-color:#047857">
       <path class="fk-hit" d="M 2940.0 2551.0 L 3016.0 2551.0 Q 3025.0 2551.0 3025.0 2542.0 L 3025.0 2229.0 Q 3025.0 2220.0 3034.0 2220.0 L 3148.0 2220.0 Q 3157.0 2220.0 3157.0 2211.0 L 3157.0 148.0 Q 3157.0 139.0 3166.0 139.0 L 3230.0 139.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2940.0 2551.0 L 3016.0 2551.0 Q 3025.0 2551.0 3025.0 2542.0 L 3025.0 2229.0 Q 3025.0 2220.0 3034.0 2220.0 L 3148.0 2220.0 Q 3157.0 2220.0 3157.0 2211.0 L 3157.0 148.0 Q 3157.0 139.0 3166.0 139.0 L 3230.0 139.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2952.0 2551.0 L 2940.0 2546.0 M 2952.0 2551.0 L 2940.0 2556.0" /><path class="cf-mark" d="M 3222.0 133.5 L 3222.0 144.5" /></g>
-      <g class="fk-label" transform="translate(3091.0, 2220.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INSUMO → ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_59" data-from="ASIGNACION_OPERADOR" data-to="USUARIO" data-name="FK_ASIGOP_USU" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 500.0 1841.0 L 756.0 1841.0 Q 765.0 1841.0 765.0 1832.0 L 765.0 1007.0 Q 765.0 998.0 774.0 998.0 L 1952.0 998.0 Q 1961.0 998.0 1961.0 989.0 L 1961.0 142.0 Q 1961.0 133.0 1970.0 133.0 L 2010.0 133.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 1841.0 L 756.0 1841.0 Q 765.0 1841.0 765.0 1832.0 L 765.0 1007.0 Q 765.0 998.0 774.0 998.0 L 1952.0 998.0 Q 1961.0 998.0 1961.0 989.0 L 1961.0 142.0 Q 1961.0 133.0 1970.0 133.0 L 2010.0 133.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 1841.0 L 500.0 1836.0 M 512.0 1841.0 L 500.0 1846.0" /><path class="cf-mark" d="M 2002.0 127.5 L 2002.0 138.5" /></g>
-      <g class="fk-label" transform="translate(1363.0, 998.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_60" data-from="BENEFICIO_PERSONA" data-to="FAMILIA" data-name="FK_BEN_FAM" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1720.0 3911.0 L 1760.0 3911.0 Q 1769.0 3911.0 1769.0 3902.0 L 1769.0 3300.0 Q 1769.0 3291.0 1778.0 3291.0 L 2344.0 3291.0 Q 2353.0 3291.0 2353.0 3282.0 L 2353.0 1348.0 Q 2353.0 1339.0 2362.0 1339.0 L 2620.0 1339.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1720.0 3911.0 L 1760.0 3911.0 Q 1769.0 3911.0 1769.0 3902.0 L 1769.0 3300.0 Q 1769.0 3291.0 1778.0 3291.0 L 2344.0 3291.0 Q 2353.0 3291.0 2353.0 3282.0 L 2353.0 1348.0 Q 2353.0 1339.0 2362.0 1339.0 L 2620.0 1339.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1732.0 3911.0 L 1720.0 3906.0 M 1732.0 3911.0 L 1720.0 3916.0" /><path class="cf-mark" d="M 2612.0 1333.5 L 2612.0 1344.5" /></g>
-      <g class="fk-label" transform="translate(2061.0, 3291.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_FAMILIA → ID_FAMILIA</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_61" data-from="CONSUMO_INTERNO" data-to="ALBERGUE" data-name="FK_CON_ALB_EMERG" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 500.0 3933.0 L 516.0 3933.0 Q 525.0 3933.0 525.0 3924.0 L 525.0 3399.0 Q 525.0 3390.0 534.0 3390.0 L 1126.0 3390.0 Q 1135.0 3390.0 1135.0 3381.0 L 1135.0 1348.0 Q 1135.0 1339.0 1144.0 1339.0 L 1400.0 1339.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 3933.0 L 516.0 3933.0 Q 525.0 3933.0 525.0 3924.0 L 525.0 3399.0 Q 525.0 3390.0 534.0 3390.0 L 1126.0 3390.0 Q 1135.0 3390.0 1135.0 3381.0 L 1135.0 1348.0 Q 1135.0 1339.0 1144.0 1339.0 L 1400.0 1339.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 3933.0 L 500.0 3928.0 M 512.0 3933.0 L 500.0 3938.0" /><path class="cf-mark" d="M 1392.0 1333.5 L 1392.0 1344.5" /></g>
-      <g class="fk-label" transform="translate(830.0, 3390.0)">
-        <rect x="-184.0" y="-10" width="368.0" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE, ID_EMERGENCIA → ID_ALBERGUE, ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_62" data-from="DONACION" data-to="DONANTE" data-name="FK_DNC_DONANTE" style="--edge-color:#047857">
       <path class="fk-hit" d="M 500.0 2573.0 L 758.0 2573.0 Q 767.0 2573.0 767.0 2564.0 L 767.0 2350.0 Q 767.0 2341.0 776.0 2341.0 L 1368.0 2341.0 Q 1377.0 2341.0 1377.0 2332.0 L 1377.0 546.0 Q 1377.0 537.0 1386.0 537.0 L 1400.0 537.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 2573.0 L 758.0 2573.0 Q 767.0 2573.0 767.0 2564.0 L 767.0 2350.0 Q 767.0 2341.0 776.0 2341.0 L 1368.0 2341.0 Q 1377.0 2341.0 1377.0 2332.0 L 1377.0 546.0 Q 1377.0 537.0 1386.0 537.0 L 1400.0 537.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 2573.0 L 500.0 2568.0 M 512.0 2573.0 L 500.0 2578.0" /><path class="cf-mark" d="M 1392.0 531.5 L 1392.0 542.5" /></g>
-      <g class="fk-label" transform="translate(1072.0, 2341.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DONANTE → ID_DONANTE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_63" data-from="EMERGENCIA" data-to="USUARIO" data-name="FK_EMERG_USU" style="--edge-color:#b91c1c">
       <path class="fk-hit" d="M 500.0 1527.0 L 514.0 1527.0 Q 523.0 1527.0 523.0 1518.0 L 523.0 1172.0 Q 523.0 1163.0 532.0 1163.0 L 1964.0 1163.0 Q 1973.0 1163.0 1973.0 1154.0 L 1973.0 163.0 Q 1973.0 154.0 1982.0 154.0 L 2010.0 154.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 1527.0 L 514.0 1527.0 Q 523.0 1527.0 523.0 1518.0 L 523.0 1172.0 Q 523.0 1163.0 532.0 1163.0 L 1964.0 1163.0 Q 1973.0 1163.0 1973.0 1154.0 L 1973.0 163.0 Q 1973.0 154.0 1982.0 154.0 L 2010.0 154.0" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#b91c1c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 1527.0 L 500.0 1522.0 M 512.0 1527.0 L 500.0 1532.0" /><path class="cf-mark" d="M 2002.0 148.5 L 2002.0 159.5" /></g>
-      <g class="fk-label" transform="translate(1248.0, 1163.0)">
-        <rect x="-97.6" y="-10" width="195.2" height="20" rx="6" fill="#1e293b" stroke="#b91c1c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO_CREA → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_64" data-from="ENTREGA" data-to="EMPADRONAMIENTO" data-name="FK_ENT_EMP_FAM_ALB" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1110.0 3601.0 L 1124.0 3601.0 Q 1133.0 3601.0 1133.0 3592.0 L 1133.0 3289.0 Q 1133.0 3280.0 1142.0 3280.0 L 1748.0 3280.0 Q 1757.0 3280.0 1757.0 3271.0 L 1757.0 1338.0 Q 1757.0 1329.0 1766.0 1329.0 L 2010.0 1329.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 3601.0 L 1124.0 3601.0 Q 1133.0 3601.0 1133.0 3592.0 L 1133.0 3289.0 Q 1133.0 3280.0 1142.0 3280.0 L 1748.0 3280.0 Q 1757.0 3280.0 1757.0 3271.0 L 1757.0 1338.0 Q 1757.0 1329.0 1766.0 1329.0 L 2010.0 1329.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 3601.0 L 1110.0 3596.0 M 1122.0 3601.0 L 1110.0 3606.0" /><path class="cf-mark" d="M 2002.0 1323.5 L 2002.0 1334.5" /></g>
-      <g class="fk-label" transform="translate(1445.0, 3280.0)">
-        <rect x="-388.8" y="-10" width="777.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_EMPADRONAMIENTO, ID_FAMILIA, ID_ALBERGUE, ID_EMERGENCIA → ID_EMPADRONAMIENTO, ID_FAMILIA, ID_ALBERGUE, ID_EMERGENCIA</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_65" data-from="FAMILIA" data-to="DISTRITO" data-name="FK_FAM_DIST" style="--edge-color:#6d28d9">
       <path class="fk-hit" d="M 2620.0 1373.0 L 2606.0 1373.0 Q 2597.0 1373.0 2597.0 1364.0 L 2597.0 996.0 Q 2597.0 987.0 2588.0 987.0 L 1386.0 987.0 Q 1377.0 987.0 1377.0 978.0 L 1377.0 153.0 Q 1377.0 144.0 1368.0 144.0 L 1110.0 144.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 1373.0 L 2606.0 1373.0 Q 2597.0 1373.0 2597.0 1364.0 L 2597.0 996.0 Q 2597.0 987.0 2588.0 987.0 L 1386.0 987.0 Q 1377.0 987.0 1377.0 978.0 L 1377.0 153.0 Q 1377.0 144.0 1368.0 144.0 L 1110.0 144.0" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#6d28d9" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 1373.0 L 2620.0 1368.0 M 2608.0 1373.0 L 2620.0 1378.0" /><path class="cf-mark" d="M 1118.0 138.5 L 1118.0 149.5" /></g>
-      <g class="fk-label" transform="translate(1987.0, 987.0)">
-        <rect x="-110.4" y="-10" width="220.8" height="20" rx="6" fill="#1e293b" stroke="#6d28d9" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DISTRITO_ORIGEN → ID_DISTRITO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_66" data-from="MOVIMIENTO_INVENTARIO" data-to="ALBERGUE" data-name="FK_MOV_ALB" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3667.0 L 2362.0 3667.0 Q 2353.0 3667.0 2353.0 3658.0 L 2353.0 3410.0 Q 2353.0 3401.0 2344.0 3401.0 L 1994.0 3401.0 Q 1985.0 3401.0 1985.0 3392.0 L 1985.0 1333.0 Q 1985.0 1324.0 1976.0 1324.0 L 1720.0 1324.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3667.0 L 2362.0 3667.0 Q 2353.0 3667.0 2353.0 3658.0 L 2353.0 3410.0 Q 2353.0 3401.0 2344.0 3401.0 L 1994.0 3401.0 Q 1985.0 3401.0 1985.0 3392.0 L 1985.0 1333.0 Q 1985.0 1324.0 1976.0 1324.0 L 1720.0 1324.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3667.0 L 2620.0 3662.0 M 2608.0 3667.0 L 2620.0 3672.0" /><path class="cf-mark" d="M 1728.0 1318.5 L 1728.0 1329.5" /></g>
-      <g class="fk-label" transform="translate(2169.0, 3401.0)">
-        <rect x="-88.0" y="-10" width="176.0" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ALBERGUE → ID_ALBERGUE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-def" data-id="fk_67" data-from="MOVIMIENTO_INVENTARIO" data-to="DETALLE_DONACION" data-name="FK_MOV_DDON_ACO_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3733.0 L 2606.0 3733.0 Q 2597.0 3733.0 2597.0 3724.0 L 2597.0 3278.0 Q 2597.0 3269.0 2588.0 3269.0 L 1142.0 3269.0 Q 1133.0 3269.0 1133.0 3260.0 L 1133.0 2543.0 Q 1133.0 2534.0 1124.0 2534.0 L 1110.0 2534.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3733.0 L 2606.0 3733.0 Q 2597.0 3733.0 2597.0 3724.0 L 2597.0 3278.0 Q 2597.0 3269.0 2588.0 3269.0 L 1142.0 3269.0 Q 1133.0 3269.0 1133.0 3260.0 L 1133.0 2543.0 Q 1133.0 2534.0 1124.0 2534.0 L 1110.0 2534.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3733.0 L 2620.0 3728.0 M 2608.0 3733.0 L 2620.0 3738.0" /><path class="cf-mark" d="M 1118.0 2528.5 L 1118.0 2539.5" /></g>
-      <g class="fk-label" transform="translate(1865.0, 3269.0)">
-        <rect x="-254.4" y="-10" width="508.8" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_DET_DONACION, ID_ACOPIO, ID_INSUMO → ID_DET_DONACION, ID_ACOPIO, ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_68" data-from="MOVIMIENTO_INVENTARIO" data-to="INSUMO" data-name="FK_MOV_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2940.0 3623.0 L 3004.0 3623.0 Q 3013.0 3623.0 3013.0 3614.0 L 3013.0 3421.0 Q 3013.0 3412.0 3022.0 3412.0 L 3160.0 3412.0 Q 3169.0 3412.0 3169.0 3403.0 L 3169.0 153.0 Q 3169.0 144.0 3178.0 144.0 L 3230.0 144.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2940.0 3623.0 L 3004.0 3623.0 Q 3013.0 3623.0 3013.0 3614.0 L 3013.0 3421.0 Q 3013.0 3412.0 3022.0 3412.0 L 3160.0 3412.0 Q 3169.0 3412.0 3169.0 3403.0 L 3169.0 153.0 Q 3169.0 144.0 3178.0 144.0 L 3230.0 144.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2952.0 3623.0 L 2940.0 3618.0 M 2952.0 3623.0 L 2940.0 3628.0" /><path class="cf-mark" d="M 3222.0 138.5 L 3222.0 149.5" /></g>
-      <g class="fk-label" transform="translate(3091.0, 3412.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INSUMO → ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_69" data-from="MOVIMIENTO_INVENTARIO" data-to="USUARIO" data-name="FK_MOV_USU" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3843.0 L 2362.0 3843.0 Q 2353.0 3843.0 2353.0 3834.0 L 2353.0 3267.0 Q 2353.0 3258.0 2362.0 3258.0 L 2588.0 3258.0 Q 2597.0 3258.0 2597.0 3249.0 L 2597.0 158.0 Q 2597.0 149.0 2588.0 149.0 L 2330.0 149.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3843.0 L 2362.0 3843.0 Q 2353.0 3843.0 2353.0 3834.0 L 2353.0 3267.0 Q 2353.0 3258.0 2362.0 3258.0 L 2588.0 3258.0 Q 2597.0 3258.0 2597.0 3249.0 L 2597.0 158.0 Q 2597.0 149.0 2588.0 149.0 L 2330.0 149.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3843.0 L 2620.0 3838.0 M 2608.0 3843.0 L 2620.0 3848.0" /><path class="cf-mark" d="M 2338.0 143.5 L 2338.0 154.5" /></g>
-      <g class="fk-label" transform="translate(2475.0, 3258.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_70" data-from="SEMAFORO_INSUMO" data-to="USUARIO" data-name="FK_SEM_USU" style="--edge-color:#047857">
       <path class="fk-hit" d="M 3230.0 2661.0 L 3010.0 2661.0 Q 3001.0 2661.0 3001.0 2652.0 L 3001.0 2218.0 Q 3001.0 2209.0 2992.0 2209.0 L 2362.0 2209.0 Q 2353.0 2209.0 2353.0 2200.0 L 2353.0 142.0 Q 2353.0 133.0 2344.0 133.0 L 2330.0 133.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 2661.0 L 3010.0 2661.0 Q 3001.0 2661.0 3001.0 2652.0 L 3001.0 2218.0 Q 3001.0 2209.0 2992.0 2209.0 L 2362.0 2209.0 Q 2353.0 2209.0 2353.0 2200.0 L 2353.0 142.0 Q 2353.0 133.0 2344.0 133.0 L 2330.0 133.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 2661.0 L 3230.0 2656.0 M 3218.0 2661.0 L 3230.0 2666.0" /><path class="cf-mark" d="M 2338.0 127.5 L 2338.0 138.5" /></g>
-      <g class="fk-label" transform="translate(2677.0, 2209.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_71" data-from="BENEFICIO_PERSONA" data-to="INTEGRANTE" data-name="FK_BEN_INT" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1720.0 3889.0 L 1736.0 3889.0 Q 1745.0 3889.0 1745.0 3880.0 L 1745.0 3432.0 Q 1745.0 3423.0 1754.0 3423.0 L 3172.0 3423.0 Q 3181.0 3423.0 3181.0 3414.0 L 3181.0 1343.0 Q 3181.0 1334.0 3190.0 1334.0 L 3230.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1720.0 3889.0 L 1736.0 3889.0 Q 1745.0 3889.0 1745.0 3880.0 L 1745.0 3432.0 Q 1745.0 3423.0 1754.0 3423.0 L 3172.0 3423.0 Q 3181.0 3423.0 3181.0 3414.0 L 3181.0 1343.0 Q 3181.0 1334.0 3190.0 1334.0 L 3230.0 1334.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1732.0 3889.0 L 1720.0 3884.0 M 1732.0 3889.0 L 1720.0 3894.0" /><path class="cf-mark" d="M 3222.0 1328.5 L 3222.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(2463.0, 3423.0)">
-        <rect x="-100.8" y="-10" width="201.6" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INTEGRANTE → ID_INTEGRANTE</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_72" data-from="DONACION" data-to="USUARIO" data-name="FK_DNC_USUREC" style="--edge-color:#047857">
       <path class="fk-hit" d="M 500.0 2771.0 L 758.0 2771.0 Q 767.0 2771.0 767.0 2762.0 L 767.0 2361.0 Q 767.0 2352.0 776.0 2352.0 L 1978.0 2352.0 Q 1987.0 2352.0 1987.0 2343.0 L 1987.0 142.0 Q 1987.0 133.0 1996.0 133.0 L 2010.0 133.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 2771.0 L 758.0 2771.0 Q 767.0 2771.0 767.0 2762.0 L 767.0 2361.0 Q 767.0 2352.0 776.0 2352.0 L 1978.0 2352.0 Q 1987.0 2352.0 1987.0 2343.0 L 1987.0 142.0 Q 1987.0 133.0 1996.0 133.0 L 2010.0 133.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 2771.0 L 500.0 2766.0 M 512.0 2771.0 L 500.0 2776.0" /><path class="cf-mark" d="M 2002.0 127.5 L 2002.0 138.5" /></g>
-      <g class="fk-label" transform="translate(1377.0, 2352.0)">
-        <rect x="-104.0" y="-10" width="208.0" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO_RECIBE → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_73" data-from="ENTREGA" data-to="USUARIO" data-name="FK_ENT_USU" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1110.0 3821.0 L 1368.0 3821.0 Q 1377.0 3821.0 1377.0 3812.0 L 1377.0 3256.0 Q 1377.0 3247.0 1386.0 3247.0 L 1734.0 3247.0 Q 1743.0 3247.0 1743.0 3238.0 L 1743.0 168.0 Q 1743.0 159.0 1752.0 159.0 L 2010.0 159.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 3821.0 L 1368.0 3821.0 Q 1377.0 3821.0 1377.0 3812.0 L 1377.0 3256.0 Q 1377.0 3247.0 1386.0 3247.0 L 1734.0 3247.0 Q 1743.0 3247.0 1743.0 3238.0 L 1743.0 168.0 Q 1743.0 159.0 1752.0 159.0 L 2010.0 159.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 3821.0 L 1110.0 3816.0 M 1122.0 3821.0 L 1110.0 3826.0" /><path class="cf-mark" d="M 2002.0 153.5 L 2002.0 164.5" /></g>
-      <g class="fk-label" transform="translate(1560.0, 3247.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_74" data-from="MOVIMIENTO_INVENTARIO" data-to="PUNTO_ACOPIO" data-name="FK_MOV_ACO" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 2620.0 3645.0 L 2606.0 3645.0 Q 2597.0 3645.0 2597.0 3636.0 L 2597.0 3443.0 Q 2597.0 3434.0 2588.0 3434.0 L 1142.0 3434.0 Q 1133.0 3434.0 1133.0 3425.0 L 1133.0 1343.0 Q 1133.0 1334.0 1124.0 1334.0 L 1110.0 1334.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 2620.0 3645.0 L 2606.0 3645.0 Q 2597.0 3645.0 2597.0 3636.0 L 2597.0 3443.0 Q 2597.0 3434.0 2588.0 3434.0 L 1142.0 3434.0 Q 1133.0 3434.0 1133.0 3425.0 L 1133.0 1343.0 Q 1133.0 1334.0 1124.0 1334.0 L 1110.0 1334.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 2608.0 3645.0 L 2620.0 3640.0 M 2608.0 3645.0 L 2620.0 3650.0" /><path class="cf-mark" d="M 1118.0 1328.5 L 1118.0 1339.5" /></g>
-      <g class="fk-label" transform="translate(1865.0, 3434.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_ACOPIO → ID_ACOPIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_75" data-from="SOLICITUD_OPERACION" data-to="USUARIO" data-name="FK_SOL_USU" style="--edge-color:#334155">
       <path class="fk-hit" d="M 3230.0 3913.0 L 2998.0 3913.0 Q 2989.0 3913.0 2989.0 3904.0 L 2989.0 3245.0 Q 2989.0 3236.0 2980.0 3236.0 L 2362.0 3236.0 Q 2353.0 3236.0 2353.0 3227.0 L 2353.0 163.0 Q 2353.0 154.0 2344.0 154.0 L 2330.0 154.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 3230.0 3913.0 L 2998.0 3913.0 Q 2989.0 3913.0 2989.0 3904.0 L 2989.0 3245.0 Q 2989.0 3236.0 2980.0 3236.0 L 2362.0 3236.0 Q 2353.0 3236.0 2353.0 3227.0 L 2353.0 163.0 Q 2353.0 154.0 2344.0 154.0 L 2330.0 154.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#334155" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 3218.0 3913.0 L 3230.0 3908.0 M 3218.0 3913.0 L 3230.0 3918.0" /><path class="cf-mark" d="M 2338.0 148.5 L 2338.0 159.5" /></g>
-      <g class="fk-label" transform="translate(2671.0, 3236.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge fk-user" data-id="fk_76" data-from="CONSUMO_INTERNO" data-to="USUARIO" data-name="FK_CON_USU" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 500.0 4109.0 L 514.0 4109.0 Q 523.0 4109.0 523.0 4100.0 L 523.0 3454.0 Q 523.0 3445.0 532.0 3445.0 L 1978.0 3445.0 Q 1987.0 3445.0 1987.0 3436.0 L 1987.0 142.0 Q 1987.0 133.0 1996.0 133.0 L 2010.0 133.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 500.0 4109.0 L 514.0 4109.0 Q 523.0 4109.0 523.0 4100.0 L 523.0 3454.0 Q 523.0 3445.0 532.0 3445.0 L 1978.0 3445.0 Q 1987.0 3445.0 1987.0 3436.0 L 1987.0 142.0 Q 1987.0 133.0 1996.0 133.0 L 2010.0 133.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 512.0 4109.0 L 500.0 4104.0 M 512.0 4109.0 L 500.0 4114.0" /><path class="cf-mark" d="M 2002.0 127.5 L 2002.0 138.5" /></g>
-      <g class="fk-label" transform="translate(1255.0, 3445.0)">
-        <rect x="-81.6" y="-10" width="163.2" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_USUARIO → ID_USUARIO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_77" data-from="DETALLE_DONACION" data-to="INSUMO" data-name="FK_DDON_INS" style="--edge-color:#047857">
       <path class="fk-hit" d="M 1110.0 2595.0 L 1368.0 2595.0 Q 1377.0 2595.0 1377.0 2586.0 L 1377.0 2207.0 Q 1377.0 2198.0 1386.0 2198.0 L 3184.0 2198.0 Q 3193.0 2198.0 3193.0 2189.0 L 3193.0 143.0 Q 3193.0 134.0 3202.0 134.0 L 3230.0 134.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 2595.0 L 1368.0 2595.0 Q 1377.0 2595.0 1377.0 2586.0 L 1377.0 2207.0 Q 1377.0 2198.0 1386.0 2198.0 L 3184.0 2198.0 Q 3193.0 2198.0 3193.0 2189.0 L 3193.0 143.0 Q 3193.0 134.0 3202.0 134.0 L 3230.0 134.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 2595.0 L 1110.0 2590.0 M 1122.0 2595.0 L 1110.0 2600.0" /><path class="cf-mark" d="M 3222.0 128.5 L 3222.0 139.5" /></g>
-      <g class="fk-label" transform="translate(2285.0, 2198.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INSUMO → ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_78" data-from="DETALLE_ENTREGA" data-to="INSUMO" data-name="FK_DENT_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1720.0 3645.0 L 1734.0 3645.0 Q 1743.0 3645.0 1743.0 3636.0 L 1743.0 3234.0 Q 1743.0 3225.0 1752.0 3225.0 L 2968.0 3225.0 Q 2977.0 3225.0 2977.0 3216.0 L 2977.0 158.0 Q 2977.0 149.0 2986.0 149.0 L 3230.0 149.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1720.0 3645.0 L 1734.0 3645.0 Q 1743.0 3645.0 1743.0 3636.0 L 1743.0 3234.0 Q 1743.0 3225.0 1752.0 3225.0 L 2968.0 3225.0 Q 2977.0 3225.0 2977.0 3216.0 L 2977.0 158.0 Q 2977.0 149.0 2986.0 149.0 L 3230.0 149.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1732.0 3645.0 L 1720.0 3640.0 M 1732.0 3645.0 L 1720.0 3650.0" /><path class="cf-mark" d="M 3222.0 143.5 L 3222.0 154.5" /></g>
-      <g class="fk-label" transform="translate(2360.0, 3225.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INSUMO → ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_79" data-from="ENTREGA" data-to="INTEGRANTE" data-name="FK_ENT_RECEP" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1110.0 3711.0 L 1124.0 3711.0 Q 1133.0 3711.0 1133.0 3702.0 L 1133.0 3465.0 Q 1133.0 3456.0 1142.0 3456.0 L 3196.0 3456.0 Q 3205.0 3456.0 3205.0 3447.0 L 3205.0 1333.0 Q 3205.0 1324.0 3214.0 1324.0 L 3230.0 1324.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 3711.0 L 1124.0 3711.0 Q 1133.0 3711.0 1133.0 3702.0 L 1133.0 3465.0 Q 1133.0 3456.0 1142.0 3456.0 L 3196.0 3456.0 Q 3205.0 3456.0 3205.0 3447.0 L 3205.0 1333.0 Q 3205.0 1324.0 3214.0 1324.0 L 3230.0 1324.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 3711.0 L 1110.0 3706.0 M 1122.0 3711.0 L 1110.0 3716.0" /><path class="cf-mark" d="M 3222.0 1318.5 L 3222.0 1329.5" /></g>
-      <g class="fk-label" transform="translate(2169.0, 3456.0)">
-        <rect x="-129.6" y="-10" width="259.2" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INTEGRANTE_RECEPTOR → ID_INTEGRANTE</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_80" data-from="STOCK_ACOPIO" data-to="INSUMO" data-name="FK_STACO_INS" style="--edge-color:#047857">
       <path class="fk-hit" d="M 1110.0 2949.0 L 1368.0 2949.0 Q 1377.0 2949.0 1377.0 2940.0 L 1377.0 2372.0 Q 1377.0 2363.0 1386.0 2363.0 L 2956.0 2363.0 Q 2965.0 2363.0 2965.0 2354.0 L 2965.0 142.0 Q 2965.0 133.0 2974.0 133.0 L 3230.0 133.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 2949.0 L 1368.0 2949.0 Q 1377.0 2949.0 1377.0 2940.0 L 1377.0 2372.0 Q 1377.0 2363.0 1386.0 2363.0 L 2956.0 2363.0 Q 2965.0 2363.0 2965.0 2354.0 L 2965.0 142.0 Q 2965.0 133.0 2974.0 133.0 L 3230.0 133.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#047857" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 2949.0 L 1110.0 2944.0 M 1122.0 2949.0 L 1110.0 2954.0" /><path class="cf-mark" d="M 3222.0 127.5 L 3222.0 138.5" /></g>
-      <g class="fk-label" transform="translate(2171.0, 2363.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#047857" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INSUMO → ID_INSUMO</text>
-      </g>
     </g>
 
     <g class="fk-edge" data-id="fk_81" data-from="DETALLE_CONSUMO" data-to="INSUMO" data-name="FK_DCON_INS" style="--edge-color:#c2410c">
       <path class="fk-hit" d="M 1110.0 4109.0 L 1124.0 4109.0 Q 1133.0 4109.0 1133.0 4100.0 L 1133.0 3223.0 Q 1133.0 3214.0 1142.0 3214.0 L 3198.0 3214.0 Q 3207.0 3214.0 3207.0 3205.0 L 3207.0 163.0 Q 3207.0 154.0 3216.0 154.0 L 3230.0 154.0" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="M 1110.0 4109.0 L 1124.0 4109.0 Q 1133.0 4109.0 1133.0 4100.0 L 1133.0 3223.0 Q 1133.0 3214.0 1142.0 3214.0 L 3198.0 3214.0 Q 3207.0 3214.0 3207.0 3205.0 L 3207.0 163.0 Q 3207.0 154.0 3216.0 154.0 L 3230.0 154.0" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       <g class="fk-marks" stroke="#c2410c" stroke-width="1.6" fill="none" stroke-linecap="round"><path class="cf-mark" d="M 1122.0 4109.0 L 1110.0 4104.0 M 1122.0 4109.0 L 1110.0 4114.0" /><path class="cf-mark" d="M 3222.0 148.5 L 3222.0 159.5" /></g>
-      <g class="fk-label" transform="translate(2170.0, 3214.0)">
-        <rect x="-75.2" y="-10" width="150.4" height="20" rx="6" fill="#1e293b" stroke="#c2410c" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">ID_INSUMO → ID_INSUMO</text>
-      </g>
     </g></g>
   <g id="layer-tables">
     <g class="table-node" data-table="DEPARTAMENTO" data-domain="D1">

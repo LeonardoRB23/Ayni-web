@@ -491,17 +491,11 @@ function buildSvgContent(standalone = false) {
   const edgeGroups = routedEdges
     .map((e) => {
       const dash = e.deferrable ? ' stroke-dasharray="6 4"' : '';
-      const labelText = `${e.fromCols.join(', ')} → ${e.toCols.join(', ')}`;
-      const pillW = Math.max(90, labelText.length * 6.4 + 16);
       return `
     <g class="fk-edge${e.isUserRef ? ' fk-user' : ''}${e.deferrable ? ' fk-def' : ''}" data-id="${e.id}" data-from="${e.from}" data-to="${e.to}" data-name="${esc(e.name)}" style="--edge-color:${e.color}">
       <path class="fk-hit" d="${e.d}" fill="none" stroke="transparent" stroke-width="12" />
       <path class="fk-path" d="${e.d}" fill="none" stroke="${e.color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"${dash} />
       <g class="fk-marks" stroke="${e.color}" stroke-width="1.6" fill="none" stroke-linecap="round">${crowFootSvg(e)}</g>
-      <g class="fk-label" transform="translate(${e.labelX.toFixed(1)}, ${e.labelY.toFixed(1)})">
-        <rect x="${(-pillW / 2).toFixed(1)}" y="-10" width="${pillW.toFixed(1)}" height="20" rx="6" fill="#1e293b" stroke="${e.color}" stroke-width="1.2" />
-        <text x="0" y="3.8" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">${esc(labelText)}</text>
-      </g>
     </g>`;
     })
     .join('\n');
@@ -752,7 +746,6 @@ const htmlContent = `<!DOCTYPE html>
     </div>
 
     <div class="btn-group">
-      <button class="tbtn" id="btnLabels">Etiquetas FK</button>
       <button class="tbtn" id="btnClearSel" style="display:none">Limpiar selección (Esc)</button>
     </div>
 
@@ -891,12 +884,6 @@ function setEdgeMode(mode) {
 modeBtns.all.onclick = () => setEdgeMode('all');
 modeBtns.noUser.onclick = () => setEdgeMode('noUser');
 modeBtns.selOnly.onclick = () => setEdgeMode('selOnly');
-
-const btnLabels = document.getElementById('btnLabels');
-btnLabels.onclick = () => {
-  btnLabels.classList.toggle('active');
-  svg.classList.toggle('show-all-labels', btnLabels.classList.contains('active'));
-};
 
 // Barra de dominios
 const domainBar = document.getElementById('domainBar');
