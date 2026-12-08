@@ -119,22 +119,22 @@ for (const d of DOMAINS) {
   for (const t of d.tables) domainByTable[t] = d;
 }
 
-// Geometría de tarjetas y cuadrícula amplia (sin cruces ni solapamientos)
+// Geometría de tarjetas y cuadrícula extra amplia para líneas súper espaciadas
 const TABLE_W = 320;
 const HEADER_H = 38;
 const ROW_H = 22;
 const FOOT_PAD = 10;
-const COL_GAP = 160; // amplio corredor vertical para líneas ortogonales
-const MARGIN_X = 110;
+const COL_GAP = 290; // corredor vertical generoso entre columnas
+const MARGIN_X = 180;
 const colX = (c) => MARGIN_X + c * (TABLE_W + COL_GAP);
 
 function tableHeight(name) {
   return HEADER_H + tables[name].columns.length * ROW_H + FOOT_PAD;
 }
 
-// Posiciones explícitas (columna + apilado vertical por tier)
-const TIER_Y = [170, 1210, 2260, 3150];
-const GAP_Y = 64;
+// Posiciones explícitas (sin banner superior, amplios corredores de 320px entre tiers)
+const TIER_Y = [90, 1280, 2480, 3530];
+const GAP_Y = 76;
 
 const pos = {};
 function placeCol(tier, col, list, customGap = GAP_Y) {
@@ -203,20 +203,20 @@ const domainBoxes = DOMAINS.map((d) => {
   return { ...d, x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 });
 
-const CANVAS_W = Math.max(...domainBoxes.map((b) => b.x + b.w)) + 130;
-const CANVAS_H = Math.max(...domainBoxes.map((b) => b.y + b.h)) + 140;
+const CANVAS_W = Math.max(...domainBoxes.map((b) => b.x + b.w)) + 200;
+const CANVAS_H = Math.max(...domainBoxes.map((b) => b.y + b.h)) + 160;
 
-// Corredores horizontales (entre tiers) y verticales (entre columnas)
+// Corredores horizontales centrados entre cada par de tiers (espacio libre ~300px)
 const H_CORRIDORS = [
-  1065, // entre Tier 0 y Tier 1
-  2110, // entre Tier 1 y Tier 2
-  3015  // entre Tier 2 y Tier 3
+  1075, // entre Tier 0 (max ~895) y Tier 1 (min 1226)
+  2275, // entre Tier 1 (max ~2105) y Tier 2 (min 2426)
+  3335  // entre Tier 2 (max ~3180) y Tier 3 (min 3476)
 ];
 
 function vCorridorX(betweenLeftCol) {
   // betweenLeftCol = -1 (izquierda de col 0), 0..4 (entre col c y c+1), 5 (derecha de col 5)
-  if (betweenLeftCol < 0) return MARGIN_X - 65;
-  if (betweenLeftCol >= 5) return colX(5) + TABLE_W + 65;
+  if (betweenLeftCol < 0) return MARGIN_X - 95;
+  if (betweenLeftCol >= 5) return colX(5) + TABLE_W + 95;
   return colX(betweenLeftCol) + TABLE_W + COL_GAP / 2;
 }
 
@@ -229,18 +229,30 @@ function colRowY(tableName, colName) {
 }
 
 // =============================================================================
-// ENRUTADOR ORTOGONAL CON CARRILES SEPARADOS (EVITA SUPERPOSICIÓN DE LÍNEAS)
+// ENRUTADOR ORTOGONAL CON CARRILES AMPLIAMENTE SEPARADOS
 // =============================================================================
 const vLaneCount = new Map();
 const hLaneCount = new Map();
+const portArrivalCount = new Map();
 
-function allocLane(map, key, step = 6, maxSpan = 56) {
+function allocLane(map, key, step = 12, maxSpan = 126) {
   const n = map.get(key) || 0;
   map.set(key, n + 1);
   if (n === 0) return 0;
   const mag = Math.ceil(n / 2) * step;
   const sign = n % 2 === 1 ? 1 : -1;
   return Math.max(-maxSpan, Math.min(maxSpan, sign * mag));
+}
+
+function spreadPortY(tableName, side, baseY) {
+  const key = `${tableName}:${side}:${Math.round(baseY / 6)}`;
+  const n = portArrivalCount.get(key) || 0;
+  portArrivalCount.set(key, n + 1);
+  if (n === 0) return baseY;
+  const mag = Math.ceil(n / 2) * 5;
+  const sign = n % 2 === 1 ? 1 : -1;
+  const p = pos[tableName];
+  return Math.max(p.y + HEADER_H + 5, Math.min(p.y + p.h - 8, baseY + sign * mag));
 }
 
 function buildRoundedOrthoPath(points, radius = 9) {
@@ -299,20 +311,21 @@ const sortedFks = [...fks].sort((a, b) => {
 const routedEdges = sortedFks.map((fk, idx) => {
   const src = pos[fk.from];
   const dst = pos[fk.to];
-  const y1 = colRowY(fk.from, fk.fromCols[0]);
-  const y2 = colRowY(fk.to, fk.toCols[0]);
+  const rawY1 = colRowY(fk.from, fk.fromCols[0]);
+  const rawY2 = colRowY(fk.to, fk.toCols[0]);
 
   let exitSide, enterSide;
   let pts = [];
-  const stub = 18;
 
   if (src.col === dst.col && src.tier === dst.tier) {
     // Misma columna, mismo tier (apiladas verticalmente): conector limpio por el lado derecho
     exitSide = 'R';
     enterSide = 'R';
+    const y1 = spreadPortY(fk.from, exitSide, rawY1);
+    const y2 = spreadPortY(fk.to, enterSide, rawY2);
     const x1 = src.x + src.w;
     const x2 = dst.x + dst.w;
-    const laneX = vCorridorX(src.col) + allocLane(vLaneCount, `same-${src.tier}-${src.col}`, 7, 52);
+    const laneX = vCorridorX(src.col) + allocLane(vLaneCount, `v${src.col}`, 13, 120);
     pts = [
       [x1, y1],
       [laneX, y1],
@@ -324,9 +337,11 @@ const routedEdges = sortedFks.map((fk, idx) => {
     if (src.col < dst.col) {
       exitSide = 'R';
       enterSide = 'L';
+      const y1 = spreadPortY(fk.from, exitSide, rawY1);
+      const y2 = spreadPortY(fk.to, enterSide, rawY2);
       const x1 = src.x + src.w;
       const x2 = dst.x;
-      const midX = vCorridorX(src.col) + allocLane(vLaneCount, `adj-${src.tier}-${src.col}`, 7, 52);
+      const midX = vCorridorX(src.col) + allocLane(vLaneCount, `v${src.col}`, 13, 120);
       pts = [
         [x1, y1],
         [midX, y1],
@@ -336,9 +351,11 @@ const routedEdges = sortedFks.map((fk, idx) => {
     } else {
       exitSide = 'L';
       enterSide = 'R';
+      const y1 = spreadPortY(fk.from, exitSide, rawY1);
+      const y2 = spreadPortY(fk.to, enterSide, rawY2);
       const x1 = src.x;
       const x2 = dst.x + dst.w;
-      const midX = vCorridorX(dst.col) + allocLane(vLaneCount, `adj-${src.tier}-${dst.col}`, 7, 52);
+      const midX = vCorridorX(dst.col) + allocLane(vLaneCount, `v${dst.col}`, 13, 120);
       pts = [
         [x1, y1],
         [midX, y1],
@@ -351,14 +368,16 @@ const routedEdges = sortedFks.map((fk, idx) => {
     const dirRight = dst.col > src.col;
     exitSide = dirRight ? 'R' : 'L';
     enterSide = dirRight ? 'L' : 'R';
+    const y1 = spreadPortY(fk.from, exitSide, rawY1);
+    const y2 = spreadPortY(fk.to, enterSide, rawY2);
     const x1 = exitSide === 'R' ? src.x + src.w : src.x;
     const x2 = enterSide === 'R' ? dst.x + dst.w : dst.x;
     const v1Idx = exitSide === 'R' ? src.col : src.col - 1;
     const v2Idx = enterSide === 'R' ? dst.col : dst.col - 1;
-    const vx1 = vCorridorX(v1Idx) + allocLane(vLaneCount, `t${src.tier}-v${v1Idx}`, 5, 58);
-    const vx2 = vCorridorX(v2Idx) + allocLane(vLaneCount, `t${dst.tier}-v${v2Idx}`, 5, 58);
+    const vx1 = vCorridorX(v1Idx) + allocLane(vLaneCount, `v${v1Idx}`, 12, 122);
+    const vx2 = vCorridorX(v2Idx) + allocLane(vLaneCount, `v${v2Idx}`, 12, 122);
     const hIdx = src.tier === 0 ? 0 : src.tier - 1;
-    const hy = H_CORRIDORS[hIdx] + allocLane(hLaneCount, `h${hIdx}`, 5, 48);
+    const hy = H_CORRIDORS[hIdx] + allocLane(hLaneCount, `h${hIdx}`, 11, 130);
     pts = [
       [x1, y1],
       [vx1, y1],
@@ -369,25 +388,28 @@ const routedEdges = sortedFks.map((fk, idx) => {
     ];
   } else {
     // Distinto tier: ruta limpia por corredor vertical -> autopista horizontal -> corredor vertical destino
-    const goRight = dst.col >= src.col;
-    exitSide = goRight ? 'R' : 'L';
-    enterSide = goRight ? 'L' : 'R';
+    const goRight = dst.col > src.col;
     if (src.col === dst.col) {
-      exitSide = 'L';
-      enterSide = 'L';
+      exitSide = src.col >= 3 ? 'R' : 'L';
+      enterSide = exitSide;
+    } else {
+      exitSide = goRight ? 'R' : 'L';
+      enterSide = goRight ? 'L' : 'R';
     }
+    const y1 = spreadPortY(fk.from, exitSide, rawY1);
+    const y2 = spreadPortY(fk.to, enterSide, rawY2);
     const x1 = exitSide === 'R' ? src.x + src.w : src.x;
     const x2 = enterSide === 'R' ? dst.x + dst.w : dst.x;
     const v1Idx = exitSide === 'R' ? src.col : src.col - 1;
     const v2Idx = enterSide === 'R' ? dst.col : dst.col - 1;
-    const vx1 = vCorridorX(v1Idx) + allocLane(vLaneCount, `v${v1Idx}`, 5, 58);
-    const vx2 = vCorridorX(v2Idx) + allocLane(vLaneCount, `v${v2Idx}`, 5, 58);
+    const vx1 = vCorridorX(v1Idx) + allocLane(vLaneCount, `v${v1Idx}`, 12, 122);
+    const vx2 = vCorridorX(v2Idx) + allocLane(vLaneCount, `v${v2Idx}`, 12, 122);
 
     // Elegir autopista horizontal entre los tiers
     const hIdx = src.tier > dst.tier ? src.tier - 1 : src.tier;
-    const hy = H_CORRIDORS[Math.min(H_CORRIDORS.length - 1, Math.max(0, hIdx))] + allocLane(hLaneCount, `h${hIdx}`, 5, 52);
+    const hy = H_CORRIDORS[Math.min(H_CORRIDORS.length - 1, Math.max(0, hIdx))] + allocLane(hLaneCount, `h${hIdx}`, 11, 130);
 
-    if (Math.abs(vx1 - vx2) < 8) {
+    if (Math.abs(vx1 - vx2) < 10) {
       pts = [
         [x1, y1],
         [vx1, y1],
@@ -525,20 +547,6 @@ function buildSvgContent(standalone = false) {
     })
     .join('\n');
 
-  const titleBanner = `
-  <g class="diagram-banner">
-    <rect x="${MARGIN_X - 28}" y="22" width="${CANVAS_W - 2 * MARGIN_X + 24}" height="74" rx="16" fill="#0f172a" />
-    <text x="${MARGIN_X}" y="53" fill="#ffffff" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="800">AYNI WEB · MODELO FÍSICO DE BASE DE DATOS (ORACLE AI DATABASE 26ai)</text>
-    <text x="${MARGIN_X}" y="77" fill="#cbd5e1" font-family="Inter, Segoe UI, sans-serif" font-size="12.5">37 Tablas Físicas (3FN + Desnormalización Controlada) · 82 Llaves Foráneas · 6 Vistas · 5 Funciones · 15 Triggers · 4 Paquetes PL/SQL</text>
-    <g transform="translate(${CANVAS_W - 640}, 42)" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#e2e8f0">
-      <rect x="0" y="-12" width="24" height="15" rx="3.5" fill="#fef3c7"/><text x="12" y="-1" text-anchor="middle" fill="#92400e" font-weight="700">PK</text><text x="31" y="-1">Clave Primaria</text>
-      <rect x="135" y="-12" width="24" height="15" rx="3.5" fill="#e0e7ff"/><text x="147" y="-1" text-anchor="middle" fill="#3730a3" font-weight="700">FK</text><text x="166" y="-1">Clave Foránea</text>
-      <line x1="275" y1="-5" x2="312" y2="-5" stroke="#38bdf8" stroke-width="2" /><text x="320" y="-1">FK Inmediata</text>
-      <line x1="415" y1="-5" x2="452" y2="-5" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" /><text x="460" y="-1">FK Deferrable</text>
-      <text x="0" y="22" fill="#94a3b8">* NOT NULL  ·  Notación Crow's Foot:  —| (1 padre)  ──&lt; (N hijo)</text>
-    </g>
-  </g>`;
-
   const svgStyle = standalone
     ? `<style>
         .fk-edge .fk-path, .fk-edge .fk-marks { opacity: 0.48; }
@@ -555,7 +563,6 @@ function buildSvgContent(standalone = false) {
   </defs>
   <rect width="${CANVAS_W}" height="${CANVAS_H}" fill="#f6f4f0" />
   <rect width="${CANVAS_W}" height="${CANVAS_H}" fill="url(#dot-grid)" opacity="0.65" />
-  ${titleBanner}
   <g id="layer-domains">${domainGroups}</g>
   <g id="layer-edges">${edgeGroups}</g>
   <g id="layer-tables">${tableGroups}</g>
