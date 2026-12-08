@@ -503,6 +503,8 @@ input:focus, select:focus, textarea:focus {
 :root { color-scheme: light; --red: #b3261e; --orange: #915600; --green: #166b50; --purple: #75509b; }
 .app-shell .sidebar { overflow-y: auto; }
 .app-shell .brand-logo, .login-card .brand-logo { flex-shrink: 0; background: #a32517; box-shadow: none; border-radius: 12px; }
+.brand-logo.brand-logo--image { background: transparent !important; border-radius: 50% !important; overflow: hidden; padding: 0; box-shadow: 0 3px 10px rgba(163, 37, 23, 0.2); }
+.brand-logo-img { width: 112%; height: 112%; object-fit: cover; display: block; flex-shrink: 0; }
 .app-shell .brand-title { letter-spacing: -.04em; }
 .app-shell .nav-btn { min-height: 46px; border-radius: 12px; }
 .app-shell .nav-btn.active { box-shadow: inset 3px 0 #a32517; }

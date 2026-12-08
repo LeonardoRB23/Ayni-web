@@ -52,8 +52,12 @@ export default function LoginView({ onLoginSuccess, onNavigate }) {
       <div className="login-card">
         <a href="#inicio" style={{ display: 'inline-block', color: 'var(--accent)', marginBottom: '1rem' }}>← Volver al inicio</a>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
-          <div className="brand-logo" style={{ width: 48, height: 48, fontSize: '1.25rem' }}>
-            AY
+          <div className="brand-logo brand-logo--image" style={{ width: 52, height: 52 }}>
+            <img
+              src={`${import.meta.env.BASE_URL}assets/ayni-logo.jpg`}
+              alt="Logo Ayni"
+              className="brand-logo-img"
+            />
           </div>
           <div>
             <h1 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Te damos la bienvenida</h1>

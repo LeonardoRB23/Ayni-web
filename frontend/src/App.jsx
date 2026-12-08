@@ -211,7 +211,13 @@ export default function App() {
     <div className="app-shell">
       <aside className={menuOpen ? 'sidebar expanded' : 'sidebar'}>
         <div className="brand-box">
-          <div className="brand-logo">AY</div>
+          <div className="brand-logo brand-logo--image">
+            <img
+              src={`${import.meta.env.BASE_URL}assets/ayni-logo.jpg`}
+              alt="Logo Ayni"
+              className="brand-logo-img"
+            />
+          </div>
           <div>
             <div className="brand-title">Ayni-web</div>
             <div className="brand-sub">Plataforma humanitaria</div>
